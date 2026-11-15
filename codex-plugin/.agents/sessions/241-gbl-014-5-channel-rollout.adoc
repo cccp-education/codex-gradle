@@ -1,0 +1,75 @@
+= Session 241 — GBL-014-5 / GBL-014-4 / GBL-013-10 : rollout du canal, hygiène JitPack, Node 26 (codex)
+:toc:
+
+:_date_: 2026-11-15
+:_borough_: Brooklyn (codex-gradle, N2)
+:_session_precedente_: 240 (EAGER : publication JitPack canal unique)
+:_statut_: ✅ rollout livré, CI verte
+
+== Contexte
+
+Session globale 229 (2026-11-15). Trois chantiers transverses touchant le
+borough :
+
+. **GBL-014-5** — le canal de publication devient une **propriété du build**
+   (`-Pchannel`, défaut `jitpack`), jamais une branche. Un tag `vX.Y.Z` sert le
+   même commit sur les deux canaux.
+. **GBL-014-4** — shim `conventions-plugin` `0.0.17|0.0.18 → 0.0.19`, puis
+   hygiène du dépôt JitPack en `dependencyResolutionManagement`.
+. **GBL-013-10** — dernière LTS Node : actions `node24`-natives et image CI
+   `cccp-ci-base` rebâtie sur Node 26.13.1.
+
+Cadrages : `.agents/CADRAGE_EPIC_GBL_014_DUAL_CHANNEL.adoc` et
+`.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc` (racine workspace).
+
+== Changements
+
+* `7f6e8f0` — **GBL-014-5** : `settings.gradle.kts` (racine **et**
+  `codex-plugin`) conditionnels sur
+  `providers.gradleProperty("channel").getOrElse("jitpack")` ; dépôt JitPack +
+  shim `useModule(...)` **seulement** en `jitpack` ; `ci/run.sh` passe
+  `-Pchannel="$channel"` sur les jobs `fast`/`test`
+  (`publishToMavenLocal` puis `check`). Note : codex n'enregistre pas
+  `verifyChannel` (le sous-build n'applique pas `.publishing` directement).
+* `939b05e` — **GBL-014-4 (hygiène)** : le `maven("https://jitpack.io")`
+  inconditionnel du `dependencyResolutionManagement` (sous-build) est rendu
+  conditionnel au canal.
+* `c6340a1` — **GBL-014-4** : shim `conventions-plugin` `0.0.18 → 0.0.19`
+  (racine + sous-build).
+* `9c35d80` — **GBL-013-10** : `actions/checkout@v4 → v7` et
+  `gradle/actions/setup-gradle@v4 → v6` (`test.yml`).
+* `53d25a6` — **GBL-013-10** : image `cccp-ci-base` re-pinée
+  `sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f`
+  (Node 26.13.1).
+* Aucun code de production modifié ; aucun test exécuté en local
+  (Local = Build, Tests = CI).
+
+== Preuves CI
+
+| Commit | Workflow | Run | Résultat
+| `7f6e8f0` | `Test` | `43660583819` | ✅
+| `939b05e` | `Test` | `43665851798` | ✅
+| `c6340a1` | `Test` | `43672563626` | ✅
+| `9c35d80` | `Test` | `43685751864` | ✅
+| `53d25a6` | `Test` | `43690076253` | ✅
+
+Zéro secret, zéro publication, zéro bump de version.
+
+== Fichiers touchés
+
+* `settings.gradle.kts`
+* `codex-plugin/settings.gradle.kts`
+* `ci/run.sh`
+* `.github/workflows/test.yml`
+
+== Reste à faire (transverse, hors borough)
+
+* **`bakery`** — dette du catalogue relabellé `0.0.136` (revertée : les tags
+  JitPack de `document`/`codebase`/`graphify`/`plantuml` ne pointent pas les
+  commits Central du même numéro).
+* **`container-provision-plugin`** et racines agrégateurs : aucune gate
+  `verifyChannel`.
+* **Sonatype 130791** — republication `central` après le reset du 2026-12-01
+  (GBL-014 US-6/US-7).
+* **GBL-013 US-7** — workflows `office` bloqués (secrets + image privée).
+* Côté codex : aucun EPIC ouvert — maintenance à la demande du pilote.

@@ -16,3 +16,14 @@
 * Rapport `.agents/sessions/239-gbl-013-wave2.adoc`.
 
 * Session 240 — EAGER : publication JitPack canal unique (AGENT/PROMPT_REPRISE alignés ; Central/Portal retirés) — 2026-11-14.
+
+== S-241 — GBL-014-5 rollout du canal + GBL-014-4 + GBL-013-10 ✅
+
+* Settings channel-conditionnels (`-Pchannel`, défaut `jitpack`) racine et
+  sous-build ; dépôt JitPack + shim `useModule(...)` seulement en `jitpack`.
+* `ci/run.sh` : `-Pchannel` ; shim conventions `0.0.19` ; hygiène DRM
+  (`939b05e`).
+* Actions `node24`-natives + image `cccp-ci-base` Node 26.13.1
+  (`sha256:03ead378…`).
+* CI `Test` verte sur les 5 commits (`43660583819`→`43690076253`).
+* Rapport `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.

@@ -1,36 +1,21 @@
-= PROMPT_REPRISE — Codex — Session 240
-:session: 240
-:date: 2026-11-14
+= PROMPT_REPRISE — Codex — Session 241
+:session: 241
+:date: 2026-11-15
 :status: PRET
-:mission: Aucun EPIC ouvert — maintenance à la demande du pilote ; canal public = JitPack uniquement (CNV-17).
+:etat: S-241 — **GBL-014-5 rollout + GBL-014-4 + GBL-013-10** ✅ — settings channel-conditionnels (`-Pchannel`, défaut `jitpack`), shim conventions `0.0.19`, hygiène du DRM (`939b05e`), actions `node24`-natives, image `cccp-ci-base` Node 26.13.1. CI `Test` verte sur les 5 commits.
+:mission: Aucun EPIC ouvert — maintenance à la demande du pilote ; canal = propriété `-Pchannel` (défaut `jitpack`).
 
-== Session 239 (TERMINÉE) — GBL-013 vague 2 : CI sur l'image de runtime
+== Session 241 (TERMINÉE) — rollout du canal + Node 26
 
-* `ci/run.sh` (`fast`/`test` = `publishToMavenLocal` puis `check`).
-* `test.yml` épinglé sur `cccpeducation/cccp-ci-base@sha256:4722c1bc…` ;
-  `setup-java` et `defaults.working-directory` supprimés.
-* Run `43501419129` **VERT** (commit `85e0699`). Rapport
-  `.agents/sessions/239-gbl-013-wave2.adoc`.
-
-== Session 238 (TERMINÉE) — CNV-17 : JitPack canal unique
-
-* Décision pilote S-045 : JitPack = canal **unique** des artefacts publics
-  (`foundry/private/**` et `office/**` exclus) — un artefact = un canal = un nom
-  = une version.
-* `codebase-plugin` (`0.0.18`) et contrats N0 (`ocr-contracts`,
-  `codebase-contracts`, `runtime-contracts`) en coordonnées JitPack `0.0.136` ;
-  plateforme BOM `0.0.136` ; `CodexPluginPublicationTest` aligné sur la
-  coordonnée JitPack ; version injectée `ws.versions.workspace.bom`.
-* Correctif ktlint (`chain-method-continuation`).
-* **CI verte** : `Test` `43474991765` (commit `d9409201`).
-* Rapport `.agents/sessions/238-cnv-17-jitpack-channel.adoc`.
-
-== Session 237 (TERMINÉE) — `MEM-WARN-ZERO` US-1 (`codex`)
-
-* 11 délégués dépréciés `val x by tasks.registering(Test::class)` →
-  `tasks.register<Test>("x") { }` (Gradle 9.6 → 10 ; 33 warnings CI → 0).
-* Tâches Cucumber dédiées inchangées (graphe, filtres, propriétés,
-  `shouldRunAfter`). Rapport `.agents/sessions/237-mem-warn-zero-us1-codex.adoc`.
+* `7f6e8f0` — settings channel-conditionnels (racine + `codex-plugin`) ;
+  dépôt JitPack + shim `useModule(...)` seulement en `jitpack` ;
+  `ci/run.sh` passe `-Pchannel` (`publishToMavenLocal` puis `check`).
+* `939b05e` — hygiène : `maven("https://jitpack.io")` du DRM conditionnel.
+* `c6340a1` — shim `conventions-plugin` `0.0.19`.
+* `9c35d80` / `53d25a6` — actions `node24`-natives + image
+  `cccp-ci-base@sha256:03ead378…` (Node 26.13.1).
+* **CI `Test` verte** sur les 5 commits. Rapport
+  `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
 
 == Quick Start
 ----
@@ -39,21 +24,22 @@ git status --porcelain -- src/    # vide ? → règle EAGER
 ./gradlew compileKotlin compileTestKotlin   # projet racine = codex-plugin
 ----
 
-== ✅ Bloc C TERMINÉ 4/4 (C-4 clôturé S-233)
+== État acquis
 
-* *C-1 (S-228)* drift MEMPHIS + baseline · *C-2 (S-229)* split-brain
-  `DocumentChunk` · *C-3 (S-232)* désync gouvernance + tests CI · *C-4 (S-233)*
-  pollution TOC au chunking. *Bloc A* ✅ (CB-PAGE-PROVENANCE 5/5) · *Bloc B* ✅
-  (publication 0.0.12). La séquence pilote **C → A → B est close**.
+* **Bloc C TERMINÉ 4/4** (C-1 S-228, C-2 S-229, C-3 S-232, C-4 S-233) ·
+  **Bloc A** ✅ (CB-PAGE-PROVENANCE 5/5) · **Bloc B** ✅ (publication 0.0.12).
+  La séquence pilote **C → A → B est close**.
 
 == Contexte technique
 
 * Build autonome : `cd codex-plugin && ./gradlew ...` (JDK 25). Version locale
-  **0.0.12**. Conventions 0.0.17. N0/BOM JitPack `0.0.136`.
-* `check` = projet racine `codex-plugin` (PAS `:codex-plugin:check`) et exécute
-  **tous** les runners `cucumberTest*` (11).
+  **0.0.12**. Conventions **0.0.19**. N0/BOM JitPack `0.0.136`.
+* Canal : `-Pchannel` (`jitpack` défaut, `central` opt-in après reset
+  2026-12-01). Jamais de branche de canal.
+* `check` = projet racine `codex-plugin` et exécute **tous** les runners
+  `cucumberTest*` (11).
 * Pièges : mavenLocal partagé entre boroughs (course S-226) — vérifier par
-  stash. Un artefact JitPack est **relabellé au tag du dépôt** (une version par
+  stash. Un artefact JitPack est relabellé au tag du dépôt (une version par
   dépôt) ; un artefact Central est immuable.
 
 == Règles absolues
@@ -61,17 +47,18 @@ git status --porcelain -- src/    # vide ? → règle EAGER
 * Baby-step TDD/BDD/DDD strict (RED → GREEN → REFACTOR), 1 fichier à la fois.
 * **Local = Build, Tests = CI** : compiler/builder en local seulement ;
   `test`/`cucumberTest`/`check` s'exécutent en CI après push.
-* Git autorisé — zéro secret commité. Publication = JitPack (CNV-17).
+* Git autorisé — zéro secret commité. Publication = canal `-Pchannel`.
 * Vérifier le working tree avant toute mission (`git status`).
 * **Hors scope** : EPICs de traduction engageant un LLM (consigne pilote).
 
 == Candidats (accord pilote requis)
 
 * `MEM-WARN-ZERO` F2 (`buildDir` déprécié, côté MEMPHIS).
-* MEMPHIS resync releases ; dormants (capsule gems JRuby, slider hygiène).
+* Dette `bakery` (relabel `0.0.136`) ; Sonatype 130791 ; GBL-013 US-7.
 
 == References
 
-* `.agents/sessions/238-cnv-17-jitpack-channel.adoc` (rapport S-238)
-* `.agents/sessions/237-mem-warn-zero-us1-codex.adoc`
-* `conventions-gradle/conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`
+* `.agents/sessions/241-gbl-014-5-channel-rollout.adoc` (rapport S-241)
+* `.agents/sessions/240-eager-publication-jitpack-only.adoc`
+* `.agents/CADRAGE_EPIC_GBL_014_DUAL_CHANNEL.adoc` (racine workspace)
+* `.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc` (racine workspace)

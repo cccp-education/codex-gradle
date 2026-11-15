@@ -3947,3 +3947,14 @@ supprimé. Run `43501419129` **VERT** (commit `85e0699`). Rapport
 Alignement EAGER : JitPack canal unique ; Maven Central/Sonatype et
 Gradle Plugin Portal **retirés**. Aucun code, aucun test, aucune
 publication. Rapport `.agents/sessions/240-eager-publication-jitpack-only.adoc`.
+
+== Session 241 — GBL-014-5 rollout du canal + GBL-014-4 + GBL-013-10 — 2026-11-15
+
+Session globale 229. `settings.gradle.kts` (racine + sous-build) conditionnels
+sur `-Pchannel` (`jitpack` par défaut) : dépôt JitPack + shim `useModule(...)`
+**seulement** en `jitpack` ; `ci/run.sh` passe `-Pchannel` (`publishToMavenLocal`
+puis `check`) ; hygiène du `dependencyResolutionManagement` (`939b05e`) ; shim
+conventions `0.0.19` (`c6340a1`) ; actions `node24`-natives (`9c35d80`) et
+image `cccp-ci-base` `sha256:03ead378…` (Node 26.13.1, `53d25a6`). **CI `Test`
+verte** sur les 5 commits. Zéro code métier, zéro bump, zéro publication, zéro
+secret. Rapport `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.

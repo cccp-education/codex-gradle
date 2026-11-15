@@ -1440,3 +1440,14 @@ version injectée `ws.versions.workspace.bom`. CI verte `43474991765` (commit
 `d9409201`). Zéro bump, zéro publication. Rapport
 `.agents/sessions/238-cnv-17-jitpack-channel.adoc`. EPIC transversal :
 `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
+
+== Session 241 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
+
+_Note de gouvernance (aucune US créée)._ Rollout du canal (GBL-014-5) :
+`settings.gradle.kts` (racine + `codex-plugin`) conditionnels sur `-Pchannel`
+(défaut `jitpack`) — dépôt JitPack + shim `useModule(...)` seulement en
+`jitpack` ; `ci/run.sh` passe `-Pchannel`. GBL-014-4 : shim conventions `0.0.19`
+et hygiène du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
+`cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1).
+**✅ TERMINÉ (S-241)** — CI `Test` verte sur les 5 commits. Rapport
+`.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
