@@ -34,7 +34,7 @@ version =
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
-val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 dependencies {
     // Import BOM — CNV-16: the JitPack BOM POM is not a valid *platform*
