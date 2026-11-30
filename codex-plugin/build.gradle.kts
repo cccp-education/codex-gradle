@@ -31,12 +31,21 @@ version =
     ws.versions.codex.plugin
         .get()
 
+// GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
+// `dependencyManagement` (not a valid platform) so the platform coordinate is
+// channel-projected (same pattern as bakery-gradle).
+val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+
 dependencies {
     // Import BOM — CNV-16: the JitPack BOM POM is not a valid *platform*
     // (rewritten as plain dependencies, no module metadata), so the platform
     // stays on the last Maven Central release; the guard's injected value is the
     // same literal (no drift).
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    if (centralChannel) {
+        implementation(platform("education.cccp:workspace-bom:0.0.139"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
 
     implementation(libs.kotlinx.serialization.json)
 
@@ -57,17 +66,17 @@ dependencies {
     // implementation(libs.koog.agents)
 
     // N0 codebase contracts — source unique de vérité (ContextChannel, ChannelBudget, CompositeContext, CompositeContextConfig)
-    implementation("com.github.cccp-education.workspace-bom:codebase-contracts:0.0.136")
+    implementation(ws.codebase.contracts)
 
     // N1 codebase socle — RAG store (RagVectorStore + StoreStatements + RetrieveResult + DocumentChunk + IngestIndexing).
     // EPIC CDX-RAG-3: codex delegates the vector store to the N1 socle (single N2->N1 edge).
-    implementation(libs.codebase.plugin)
+    implementation(ws.codebase.plugin)
 
     // N0 runtime contracts — SessionMemoryContract + LearnerProfile (CDX-RC-04 pont RAG session memory)
-    implementation("com.github.cccp-education.workspace-bom:runtime-contracts:0.0.136")
+    implementation(ws.runtime.contracts)
 
     // N0 OCR contracts — cross-borough port (EPIC CDX-OCR-CONTRACTS US-2 typealiases)
-    implementation(libs.ocr.contracts)
+    implementation(ws.ocr.contracts)
 
     // RAG/Embedding — ONNX pgvector (R2DBC)
     implementation(libs.langchain4j)
