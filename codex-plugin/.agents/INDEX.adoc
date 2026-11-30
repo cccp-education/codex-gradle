@@ -207,3 +207,7 @@ Publication JitPack de codex-plugin 0.0.12. JitPack : 0.0.12 — POM/jar HTTP 20
 Alignement EAGER (AGENT/PROMPT_REPRISE) : JitPack canal unique ;
 Central/Portal retirés. Zéro code. Rapport
 `.agents/sessions/240-eager-publication-jitpack-only.adoc`.
+
+== Session 242 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.

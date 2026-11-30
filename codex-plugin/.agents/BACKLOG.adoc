@@ -1,243 +1,243 @@
-= Backlog — Brooklyn (codex-gradle)
-:description: Backlog de publication Maven Central — EPIC PUB
+= Backlog â Brooklyn (codex-gradle)
+:description: Backlog de publication Maven Central â EPIC PUB
 :date: 2026-06-08
 :toc: left
 :sectnums:
 
-_Dernière mise à jour : 2026-10-02 (session 231 — **BLOC B (publication N1→N2) ✅ — codex-plugin 0.0.12 Central**. Mission S-231 du `PROMPT_REPRISE` : prérequis dur de la preuve CI de l'US-2 (S-230). Accord pilote explicite. Ordre DAG : **N0 MEMPHIS** BOM/catalog `0.0.61`→`0.0.62` (`codebase-plugin 0.0.17` + `codex-plugin 0.0.12`, bundle `7baf6567`) → **B-2 codex** pins `0.0.50`→`0.0.62` + toml `codebase-plugin 0.0.17`/`codex-plugin 0.0.12` + Central bundle `79d0ad3d`. Propagation repo1 HTTP 200 ×4. `compileKotlin`/`compileTestKotlin` VERT contre codebase 0.0.17 (avec `pages`), `publishToMavenLocal` → 0.0.12. **La CI codex peut compiler à nouveau → preuve CI US-2 débloquée.** Zéro secret.) Antérieur session 230 — **CB-PAGE-PROVENANCE US-2 TERMINÉE — EPIC A clos 5/5 US**. Mission S-271 du `PROMPT_REPRISE` codebase (Queens) : ouvrir le borough codex pour le dernier volet cross-borough. Baby-step DDD/TDD/BDD strict, 3 niveaux. **RED prouvé localement** (`Unresolved reference 'PageProvenanceAttacher'` ×15, puis `'pageProvenanceFile'`/`'attachPages'`). **GREEN** : noyau pur `codex.provenance.PageProvenanceAttacher` (jointure **exacte** SHA-256 `ChunkPageProvenance.chunkId` ↔ `DocumentChunk.id`, préserve les pages existantes, dégrade silencieux sans allocation) + `CodexIngestTask.pageProvenanceFile` (`@InputFiles` tolérante, pattern S-221) + seam `internal attachPages` + `CodexPlugin` wiring défaut `build/codex/page-provenance.json`. **BDD** : `codex_page_provenance.feature` `@provenance` +2 scénarios (transport exact + dégradé silencieux) traversant le **vrai** `ingestInto` via fake in-memory (pattern S-102/S-214). Gates locaux (Local = Build) : compileKotlin/compileTestKotlin VERT, validatePlugins VERT, assemble VERT, publishToMavenLocal VERT (0.0.11). Tests = CI. **CI codex ressuscitée** (3 verrous de configuration levés : JDK 25, `working-directory: codex-plugin`, fallback nmcp `?: ""` — miroir codebase S-269) — elle **un-masque un blocage réel** : le `codebase-plugin:0.0.16` **Central** (publié S-264, avant US-1) n'a pas `pages`, la CI codex échoue à `:compileKotlin`. => **bloc B (publication N1→N2) devient le prérequis dur de la preuve CI de US-2**. Zéro bump, zéro publication Central (accord pilote requis), zéro secret. CI codebase (Queens) **VERTE** Fast 1m48s + Full 21m12s.)_
+_DerniÃ¨re mise Ã  jour : 2026-10-02 (session 231 â **BLOC B (publication N1âN2) â â codex-plugin 0.0.12 Central**. Mission S-231 du `PROMPT_REPRISE` : prÃ©requis dur de la preuve CI de l'US-2 (S-230). Accord pilote explicite. Ordre DAG : **N0 MEMPHIS** BOM/catalog `0.0.61`â`0.0.62` (`codebase-plugin 0.0.17` + `codex-plugin 0.0.12`, bundle `7baf6567`) â **B-2 codex** pins `0.0.50`â`0.0.62` + toml `codebase-plugin 0.0.17`/`codex-plugin 0.0.12` + Central bundle `79d0ad3d`. Propagation repo1 HTTP 200 Ã4. `compileKotlin`/`compileTestKotlin` VERT contre codebase 0.0.17 (avec `pages`), `publishToMavenLocal` â 0.0.12. **La CI codex peut compiler Ã  nouveau â preuve CI US-2 dÃ©bloquÃ©e.** ZÃ©ro secret.) AntÃ©rieur session 230 â **CB-PAGE-PROVENANCE US-2 TERMINÃE â EPIC A clos 5/5 US**. Mission S-271 du `PROMPT_REPRISE` codebase (Queens) : ouvrir le borough codex pour le dernier volet cross-borough. Baby-step DDD/TDD/BDD strict, 3 niveaux. **RED prouvÃ© localement** (`Unresolved reference 'PageProvenanceAttacher'` Ã15, puis `'pageProvenanceFile'`/`'attachPages'`). **GREEN** : noyau pur `codex.provenance.PageProvenanceAttacher` (jointure **exacte** SHA-256 `ChunkPageProvenance.chunkId` â `DocumentChunk.id`, prÃ©serve les pages existantes, dÃ©grade silencieux sans allocation) + `CodexIngestTask.pageProvenanceFile` (`@InputFiles` tolÃ©rante, pattern S-221) + seam `internal attachPages` + `CodexPlugin` wiring dÃ©faut `build/codex/page-provenance.json`. **BDD** : `codex_page_provenance.feature` `@provenance` +2 scÃ©narios (transport exact + dÃ©gradÃ© silencieux) traversant le **vrai** `ingestInto` via fake in-memory (pattern S-102/S-214). Gates locaux (Local = Build) : compileKotlin/compileTestKotlin VERT, validatePlugins VERT, assemble VERT, publishToMavenLocal VERT (0.0.11). Tests = CI. **CI codex ressuscitÃ©e** (3 verrous de configuration levÃ©s : JDK 25, `working-directory: codex-plugin`, fallback nmcp `?: ""` â miroir codebase S-269) â elle **un-masque un blocage rÃ©el** : le `codebase-plugin:0.0.16` **Central** (publiÃ© S-264, avant US-1) n'a pas `pages`, la CI codex Ã©choue Ã  `:compileKotlin`. => **bloc B (publication N1âN2) devient le prÃ©requis dur de la preuve CI de US-2**. ZÃ©ro bump, zÃ©ro publication Central (accord pilote requis), zÃ©ro secret. CI codebase (Queens) **VERTE** Fast 1m48s + Full 21m12s.)_
 
 '''
-== ✅ SÉQUENCE PILOTE C → A → B (ordonnancement S-227) — TERMINÉE (C 4/4 · A 5/5 · B ✅)
+== â SÃQUENCE PILOTE C â A â B (ordonnancement S-227) â TERMINÃE (C 4/4 Â· A 5/5 Â· B â)
 
-_Décision pilote S-227 : exécuter dans l'ordre **C** (maintenance) → **A**
-(EPIC CB-PAGE-PROVENANCE) → **B** (publication). Chaque bloc = plusieurs
-sessions distinctes (3 à 4). Plan détaillé : `CADRAGE_ROADMAP_S227_C_A_B.adoc`.
-**Clôture S-233 : les trois blocs sont TERMINÉS — séquence close.**_
+_DÃ©cision pilote S-227 : exÃ©cuter dans l'ordre **C** (maintenance) â **A**
+(EPIC CB-PAGE-PROVENANCE) â **B** (publication). Chaque bloc = plusieurs
+sessions distinctes (3 Ã  4). Plan dÃ©taillÃ© : `CADRAGE_ROADMAP_S227_C_A_B.adoc`.
+**ClÃ´ture S-233 : les trois blocs sont TERMINÃS â sÃ©quence close.**_
 
 [cols="1,1,1,2,1", options="header"]
 |===
 | Bloc | Sessions | Nb | Contenu | Statut
 
-| C — Maintenance
-| S-228 · S-229 · S-232 · S-233
+| C â Maintenance
+| S-228 Â· S-229 Â· S-232 Â· S-233
 | 4
-| C-1 drift MEMPHIS 0.0.49→0.0.50 + baseline verte · C-2 split-brain
-  `DocumentChunk` (prérequis A-1) · C-3 dead code N1 + 8 désync gouvernance +
-  6 tests CI · C-4 pollution TOC chunking + clôture C
-| ✅ TERMINÉ 4/4 — C-1 ✅ (S-228) ; C-2 ✅ (S-229) ; C-3 ✅ (S-232) ; C-4 ✅ (S-233)
+| C-1 drift MEMPHIS 0.0.49â0.0.50 + baseline verte Â· C-2 split-brain
+  `DocumentChunk` (prÃ©requis A-1) Â· C-3 dead code N1 + 8 dÃ©sync gouvernance +
+  6 tests CI Â· C-4 pollution TOC chunking + clÃ´ture C
+| â TERMINÃ 4/4 â C-1 â (S-228) ; C-2 â (S-229) ; C-3 â (S-232) ; C-4 â (S-233)
 
-| A — CB-PAGE-PROVENANCE
-| S-232 · S-233 · S-234 · S-235
+| A â CB-PAGE-PROVENANCE
+| S-232 Â· S-233 Â· S-234 Â· S-235
 | 4
-| US-1 N1 transport · US-2 N2 transport · US-3 N1 exposition · US-4 BDD
-| ✅ TERMINÉ 5/5 US — **délivré hors ordre** : US-1/US-3/US-4 côté Queens
-  (codebase S-265/S-267/S-269, session parallèle) ; **US-2 côté codex
-  (S-230, cette session)**. Le prérequis C-2 était satisfait (S-229).
+| US-1 N1 transport Â· US-2 N2 transport Â· US-3 N1 exposition Â· US-4 BDD
+| â TERMINÃ 5/5 US â **dÃ©livrÃ© hors ordre** : US-1/US-3/US-4 cÃ´tÃ© Queens
+  (codebase S-265/S-267/S-269, session parallÃ¨le) ; **US-2 cÃ´tÃ© codex
+  (S-230, cette session)**. Le prÃ©requis C-2 Ã©tait satisfait (S-229).
 
-| B — Publication
-| S-236 · S-237 · S-238
+| B â Publication
+| S-236 Â· S-237 Â· S-238
 | 3
-| B-1 codebase-first (N1) · B-2 codex-plugin 0.0.12 · B-3 propagation
+| B-1 codebase-first (N1) Â· B-2 codex-plugin 0.0.12 Â· B-3 propagation
   repo1 + alignement consommateurs + dogfooding backfill
-| ✅ TERMINÉ (S-231 codex + S-272 Queens) — B-1 `codebase-plugin 0.0.17`
-  Central (bundle `7d5a340d`) · N0 MEMPHIS BOM/catalog `0.0.62`
-  (bundle `7baf6567`) · B-2 `codex-plugin 0.0.12` (bundle `79d0ad3d`) ·
-  propagation repo1 HTTP 200 ×4. La preuve CI de l'US-2 est débloquée.
+| â TERMINÃ (S-231 codex + S-272 Queens) â B-1 `codebase-plugin 0.0.17`
+  Central (bundle `7d5a340d`) Â· N0 MEMPHIS BOM/catalog `0.0.62`
+  (bundle `7baf6567`) Â· B-2 `codex-plugin 0.0.12` (bundle `79d0ad3d`) Â·
+  propagation repo1 HTTP 200 Ã4. La preuve CI de l'US-2 est dÃ©bloquÃ©e.
 |===
 
-*Pourquoi C avant A* : (1) baseline non verte à HEAD (drift C-1 prouvé
-S-227) ; (2) C-2 supprime le doublon `DocumentChunk` — sans lui, le champ
+*Pourquoi C avant A* : (1) baseline non verte Ã  HEAD (drift C-1 prouvÃ©
+S-227) ; (2) C-2 supprime le doublon `DocumentChunk` â sans lui, le champ
 `pages` de A-1 serait maintenu dans deux types.
-*Note S-230* : le bloc A a été délivré **hors ordre strict** — les US N1
-(Queens) par une session codebase parallèle, l'US N2 (codex) par la présente
-session. Le bloc C reste ouvert (C-3/C-4). L'ordre C→A→B reste la référence
-pour la clôture de C et la publication B.
-*Clôture S-233* : **bloc C TERMINÉ 4/4** — la séquence pilote **C → A → B est
-close** (C S-228/229/232/233 · A S-230 · B S-231).
-*Pourquoi A avant B* : B publie le contenu produit par A (0.0.11 est déjà
-Central, rien à republier avant).
+*Note S-230* : le bloc A a Ã©tÃ© dÃ©livrÃ© **hors ordre strict** â les US N1
+(Queens) par une session codebase parallÃ¨le, l'US N2 (codex) par la prÃ©sente
+session. Le bloc C reste ouvert (C-3/C-4). L'ordre CâAâB reste la rÃ©fÃ©rence
+pour la clÃ´ture de C et la publication B.
+*ClÃ´ture S-233* : **bloc C TERMINÃ 4/4** â la sÃ©quence pilote **C â A â B est
+close** (C S-228/229/232/233 Â· A S-230 Â· B S-231).
+*Pourquoi A avant B* : B publie le contenu produit par A (0.0.11 est dÃ©jÃ 
+Central, rien Ã  republier avant).
 
 '''
-== ✅ EPIC SÉQUENCE-C — EPIC Maintenance (4 sous-tâches, prérequis et dette) — TERMINÉ 4/4
+== â EPIC SÃQUENCE-C â EPIC Maintenance (4 sous-tÃ¢ches, prÃ©requis et dette) â TERMINÃ 4/4
 
-_Statut_ : ✅ TERMINÉ 4/4 — C-1 ✅ (S-228) ; C-2 ✅ (S-229) ; C-3 ✅ (S-232) ; C-4 ✅ (S-233). **A (CB-PAGE-PROVENANCE) ✅ TERMINÉ S-230 (hors ordre)** ; **B (publication) ✅ TERMINÉ S-231**. Séquence C → A → B close.
-_Doc_ : `CADRAGE_ROADMAP_S227_C_A_B.adoc` § Option C.
+_Statut_ : â TERMINÃ 4/4 â C-1 â (S-228) ; C-2 â (S-229) ; C-3 â (S-232) ; C-4 â (S-233). **A (CB-PAGE-PROVENANCE) â TERMINÃ S-230 (hors ordre)** ; **B (publication) â TERMINÃ S-231**. SÃ©quence C â A â B close.
+_Doc_ : `CADRAGE_ROADMAP_S227_C_A_B.adoc` Â§ Option C.
 
 [cols="1,3,1", options="header"]
 |===
-| Sous-tâche | Description | Statut
+| Sous-tÃ¢che | Description | Statut
 
 | C-1 (S-228)
-| Drift MEMPHIS — une session parallèle S-227 (`c756b33`) a publié
+| Drift MEMPHIS â une session parallÃ¨le S-227 (`c756b33`) a publiÃ©
   BOM/catalog **0.0.50** + `codebase-plugin 0.0.16` ; le pin codex
   (`settings.gradle.kts` `workspace-catalog:0.0.49`, `build.gradle.kts`
-  `workspace-bom:0.0.49`) est périmé → garde `CodexPluginPublicationTest`
-  **RED à HEAD** (`1 failed`, `AssertionError:54`, prouvé S-227). Bump pins
-  0.0.49 → 0.0.50, garde 3/3 VERTE, `check` VERT 1393 tests 0 FAIL.
+  `workspace-bom:0.0.49`) est pÃ©rimÃ© â garde `CodexPluginPublicationTest`
+  **RED Ã  HEAD** (`1 failed`, `AssertionError:54`, prouvÃ© S-227). Bump pins
+  0.0.49 â 0.0.50, garde 3/3 VERTE, `check` VERT 1393 tests 0 FAIL.
   Audit secondaire : toml local `codebase = "0.0.12"` vs catalog 0.0.16
   (contrainte BOM, aucune garde).
-| ✅ TERMINÉ (S-228)
+| â TERMINÃ (S-228)
 
 | C-2 (S-229)
-| **Split-brain `DocumentChunk`** — `codex.tasks.DocumentChunk`
+| **Split-brain `DocumentChunk`** â `codex.tasks.DocumentChunk`
   (`ChunkDocumentTask.kt:34`) et `codebase.store.DocumentChunk`
-  (`DocumentChunk.kt:23`) étaient deux data classes identiques (migration
-  verbatim RAG-1). Data class codex **supprimée** + 7 fichiers prod + 12
-  tests basculés vers le type N1 (codex dépend de `libs.codebase.plugin`),
-  pattern RAG-3. Driver `DocumentChunkUnificationTest` RED → GREEN +
-  characterization `ChunkDocumentJsonContractTest` 3/3 (byte-compatibilité
-  `chunks.json`). `check` VERT 1397 tests 0 FAIL. **A-1 débloqué.**
-| ✅ TERMINÉ (S-229)
+  (`DocumentChunk.kt:23`) Ã©taient deux data classes identiques (migration
+  verbatim RAG-1). Data class codex **supprimÃ©e** + 7 fichiers prod + 12
+  tests basculÃ©s vers le type N1 (codex dÃ©pend de `libs.codebase.plugin`),
+  pattern RAG-3. Driver `DocumentChunkUnificationTest` RED â GREEN +
+  characterization `ChunkDocumentJsonContractTest` 3/3 (byte-compatibilitÃ©
+  `chunks.json`). `check` VERT 1397 tests 0 FAIL. **A-1 dÃ©bloquÃ©.**
+| â TERMINÃ (S-229)
 
 | C-3 (S-232)
-| **(A) Dead code N1** — `StoreStatements.insertChunk()` (5 binds) +
-  `IngestIndexing.assignLocalIndices` déjà supprimés S-268 (constat S-225 #4,
-  zéro appelant prod). **(B) 8 désync gouvernance codex corrigées** :
-  `SESSION_PROCEDURE.adoc` (`:codex-plugin` → `compileKotlin`, chemins
+| **(A) Dead code N1** â `StoreStatements.insertChunk()` (5 binds) +
+  `IngestIndexing.assignLocalIndices` dÃ©jÃ  supprimÃ©s S-268 (constat S-225 #4,
+  zÃ©ro appelant prod). **(B) 8 dÃ©sync gouvernance codex corrigÃ©es** :
+  `SESSION_PROCEDURE.adoc` (`:codex-plugin` â `compileKotlin`, chemins
   `codex-plugin/.agents/sessions/`, `codex-plugin/src/main/kotlin/codex/`,
-  version dérivée `ws.versions.codex.plugin` 0.0.12), `SESSION_CHECKLIST.adoc:8`,
-  `INDEX.adoc:22` (règle COMMITS/GIT **autorisés** 2026-09-17), `AGENT.adoc` §
+  version dÃ©rivÃ©e `ws.versions.codex.plugin` 0.0.12), `SESSION_CHECKLIST.adoc:8`,
+  `INDEX.adoc:22` (rÃ¨gle COMMITS/GIT **autorisÃ©s** 2026-09-17), `AGENT.adoc` Â§
   Fichiers (mono-projet, `codex-plugin/src/`, catalogue), `README.md` badges
   0.0.12/BOM 0.0.62/codebase-contracts 0.0.2 + JDK 25 + `./gradlew check`.
-  **(C) 6 tests CI préexistants masqués corrigés** (but tangible = **CI codex
-  verte**) : `CodexPluginPublicationTest` ×2 (version injectée par Gradle via
+  **(C) 6 tests CI prÃ©existants masquÃ©s corrigÃ©s** (but tangible = **CI codex
+  verte**) : `CodexPluginPublicationTest` Ã2 (version injectÃ©e par Gradle via
   `systemProperty`, pattern graphify D5-RACE / bakery BKY-CI-ISOLATION),
   `TesseractOcrEngineTest` (`assumeTrue` binaire absent du runner),
-  `PageProvenanceResolverTest` + `CollectPageProvenanceTaskTest` ×2 (fixture
-  TOC S-270 réalignée sur le chunk `Organiser le contenu du scénario`).
-  Zéro publication, zéro bump.
-| ✅ TERMINÉ (S-232)
+  `PageProvenanceResolverTest` + `CollectPageProvenanceTaskTest` Ã2 (fixture
+  TOC S-270 rÃ©alignÃ©e sur le chunk `Organiser le contenu du scÃ©nario`).
+  ZÃ©ro publication, zÃ©ro bump.
+| â TERMINÃ (S-232)
 
 | C-4 (S-233)
-| **Pollution TOC chunking + clôture C** — 99 `sectionPath` / 387 portent des
-  dot leaders au run FPA (S-216). **Décision N2, pas N1** : la CI résout
-  `codebase-plugin` depuis Central — toute modif N1 forcerait une publication
-  + bump BOM (incompatible « zéro publication »). `codex.tasks.TocNoiseDetector`
-  (objet pur N2) superpose sa détection au `DoubtPolicy` N1. **Signal étroit** :
-  titre (`#`–`######`) à suite de ≥ 4 points = entrée TOC ; ellipse `...`,
-  coordonnées `3.3.6`, prose pointée **non** flaggées. Mesure corpus FPA réel :
-  **33 chunks flaggés** (81–132 chars), **0 substantiel** ; les 66 chunks
-  « ancêtre TOC pollué » au contenu réel restent retrievables. Exposition
-  **`doubtful`** (zéro re-chunking, zéro re-vectorisation). `CodexIngestTask
-  .ingestInto` → `TocNoiseDetector.markDoubt`. 12 UT + 3 FT seam + characterization
-  (synthétique CI + corpus réel skip-guardé) + BDD `@toc-noise` 6 scénarios +
-  11e runner `cucumberTestTocNoise`. Zéro publication, zéro bump.
-| ✅ TERMINÉ (S-233)
+| **Pollution TOC chunking + clÃ´ture C** â 99 `sectionPath` / 387 portent des
+  dot leaders au run FPA (S-216). **DÃ©cision N2, pas N1** : la CI rÃ©sout
+  `codebase-plugin` depuis Central â toute modif N1 forcerait une publication
+  + bump BOM (incompatible Â« zÃ©ro publication Â»). `codex.tasks.TocNoiseDetector`
+  (objet pur N2) superpose sa dÃ©tection au `DoubtPolicy` N1. **Signal Ã©troit** :
+  titre (`#`â`######`) Ã  suite de â¥ 4 points = entrÃ©e TOC ; ellipse `...`,
+  coordonnÃ©es `3.3.6`, prose pointÃ©e **non** flaggÃ©es. Mesure corpus FPA rÃ©el :
+  **33 chunks flaggÃ©s** (81â132 chars), **0 substantiel** ; les 66 chunks
+  Â« ancÃªtre TOC polluÃ© Â» au contenu rÃ©el restent retrievables. Exposition
+  **`doubtful`** (zÃ©ro re-chunking, zÃ©ro re-vectorisation). `CodexIngestTask
+  .ingestInto` â `TocNoiseDetector.markDoubt`. 12 UT + 3 FT seam + characterization
+  (synthÃ©tique CI + corpus rÃ©el skip-guardÃ©) + BDD `@toc-noise` 6 scÃ©narios +
+  11e runner `cucumberTestTocNoise`. ZÃ©ro publication, zÃ©ro bump.
+| â TERMINÃ (S-233)
 |===
 
 '''
-== ✅ EPIC CB-PAGE-PROVENANCE — Persistance de la page au retrieval (N1) — Cadrage S-225 (Brooklyn + Queens) — TERMINÉ 5/5 US
+== â EPIC CB-PAGE-PROVENANCE â Persistance de la page au retrieval (N1) â Cadrage S-225 (Brooklyn + Queens) â TERMINÃ 5/5 US
 
-_Origine : PROMPT_REPRISE S-225 Option A + CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc (décision D7, S-223)._
-_Doc cadrage : `CADRAGE_EPIC_CB_PAGE_PROVENANCE.adoc` (S-225, côté codex)._
-_Pattern_ : gouvernance pure S-057/S-063 (cadrage) + baby-step DDD/TDD/BDD strict (implémentation).
-_Portée_ : cross-borough N1 (Queens, persistance + exposition) + N2 (Brooklyn, transport).
-_Statut_ : ✅ TERMINÉ 5/5 US (S-225→S-269 + S-230 codex).
-  US-0 cadrage S-225 · US-1 N1 transport S-265 · **US-2 N2 transport S-230 (codex)** ·
-  US-3 N1 exposition S-267 · US-4 N1 BDD S-269. Publication = bloc B (S-236→S-238).
+_Origine : PROMPT_REPRISE S-225 Option A + CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc (dÃ©cision D7, S-223)._
+_Doc cadrage : `CADRAGE_EPIC_CB_PAGE_PROVENANCE.adoc` (S-225, cÃ´tÃ© codex)._
+_Pattern_ : gouvernance pure S-057/S-063 (cadrage) + baby-step DDD/TDD/BDD strict (implÃ©mentation).
+_PortÃ©e_ : cross-borough N1 (Queens, persistance + exposition) + N2 (Brooklyn, transport).
+_Statut_ : â TERMINÃ 5/5 US (S-225âS-269 + S-230 codex).
+  US-0 cadrage S-225 Â· US-1 N1 transport S-265 Â· **US-2 N2 transport S-230 (codex)** Â·
+  US-3 N1 exposition S-267 Â· US-4 N1 BDD S-269. Publication = bloc B (S-236âS-238).
 
-Le sidecar `page-provenance.json` (S-224) joint TOC × chunks × rapport
-d'acquisition — mais au retrieval, `RetrieveResult` n'expose que
-`chunkId: Long` (BIGSERIAL) et `sectionPath` : la jointure retrieval → page
-est **heuristique** (titres OCR vs TOC rédigés), mesurée à **70,8 %** sur le
-corpus FPA réel (déviation D6 S-224). Cet EPIC persiste la page à l'ingestion
-par une jointure **exacte** `ChunkPageProvenance.chunkId` (SHA-256) ↔
-`DocumentChunk.id` — les deux coexistent dans `chunks.json` — et l'expose
+Le sidecar `page-provenance.json` (S-224) joint TOC Ã chunks Ã rapport
+d'acquisition â mais au retrieval, `RetrieveResult` n'expose que
+`chunkId: Long` (BIGSERIAL) et `sectionPath` : la jointure retrieval â page
+est **heuristique** (titres OCR vs TOC rÃ©digÃ©s), mesurÃ©e Ã  **70,8 %** sur le
+corpus FPA rÃ©el (dÃ©viation D6 S-224). Cet EPIC persiste la page Ã  l'ingestion
+par une jointure **exacte** `ChunkPageProvenance.chunkId` (SHA-256) â
+`DocumentChunk.id` â les deux coexistent dans `chunks.json` â et l'expose
 dans `RetrieveResult.pages`. Patron de transport : le doute (DOUBT-BRIDGE
-S-219, dérivé N2, transporté N1, exposé au retrieval).
+S-219, dÃ©rivÃ© N2, transportÃ© N1, exposÃ© au retrieval).
 
-*Découverte S-225* : la jointure sidecar ↔ chunk à l'ingestion est
-**exacte** (id SHA-256), contrairement à la jointure retrieval (sectionPath,
-heuristique). C'est ce qui rend la persistance supérieure au statu quo.
+*DÃ©couverte S-225* : la jointure sidecar â chunk Ã  l'ingestion est
+**exacte** (id SHA-256), contrairement Ã  la jointure retrieval (sectionPath,
+heuristique). C'est ce qui rend la persistance supÃ©rieure au statu quo.
 
 [cols="1,3,2,1", options="header"]
 |===
 | US | Description | Statut | Pts
 
 | CB-PAGE-PROVENANCE-0
-| Cadrage EPIC (gouvernance pure, zéro code) — audit N1/N2, 11 constats,
-| 11 décisions, 5 options écartées, 5 US. Doc
+| Cadrage EPIC (gouvernance pure, zÃ©ro code) â audit N1/N2, 11 constats,
+| 11 dÃ©cisions, 5 options Ã©cartÃ©es, 5 US. Doc
 | `CADRAGE_EPIC_CB_PAGE_PROVENANCE.adoc`.
-| ✅ TERMINÉ (S-225)
+| â TERMINÃ (S-225)
 | 1
 
 | CB-PAGE-PROVENANCE-1
-| N1 transport — `DocumentChunk.pages: List<Int> = emptyList()` +
-| `StoreStatements.provenanceSchema()` (`ALTER TABLE … ADD COLUMN IF NOT
+| N1 transport â `DocumentChunk.pages: List<Int> = emptyList()` +
+| `StoreStatements.provenanceSchema()` (`ALTER TABLE â¦ ADD COLUMN IF NOT
 | EXISTS pages TEXT`, comma-joined) + `initSchema()` `pages TEXT` +
-| `insertChunkWithDoubt` bind 8 (bind count 7→8) + `RagVectorStore` bind +
+| `insertChunkWithDoubt` bind 8 (bind count 7â8) + `RagVectorStore` bind +
 | `RetrieveResult.pages` + SELECT read/parse. Unit + fonctionnel
 | testcontainers `PostgresFixture`.
-| ✅ TERMINÉ (S-265, Queens)
+| â TERMINÃ (S-265, Queens)
 | 3
 
 | CB-PAGE-PROVENANCE-2
-| N2 transport (codex) — `CodexIngestTask.pageProvenanceFile`
-| (`@InputFiles` tolérante pattern S-221) + jointure exacte
-| `ChunkPageProvenance.chunkId` ↔ `DocumentChunk.id` (noyau pur
+| N2 transport (codex) â `CodexIngestTask.pageProvenanceFile`
+| (`@InputFiles` tolÃ©rante pattern S-221) + jointure exacte
+| `ChunkPageProvenance.chunkId` â `DocumentChunk.id` (noyau pur
 | `PageProvenanceAttacher`) + attache `pages` avant `ingestWithDoubt` +
-| dégradé silencieux. Wiring `CodexPlugin` (défaut
+| dÃ©gradÃ© silencieux. Wiring `CodexPlugin` (dÃ©faut
 | `build/codex/page-provenance.json`). 8 UT domaine + 6 UT seam/wiring,
-| BDD `@provenance` +2 scénarios (sidecar exact + dégradé).
-| ✅ TERMINÉ (S-230, Brooklyn)
+| BDD `@provenance` +2 scÃ©narios (sidecar exact + dÃ©gradÃ©).
+| â TERMINÃ (S-230, Brooklyn)
 | 2
 
 | CB-PAGE-PROVENANCE-3
-| N1 exposition — `CompositeContextBuilder.loadDocsContext` (canal Docs) +
-| `CodebaseCompositeContextTask` entrées `pages` (additif, omis si vide).
+| N1 exposition â `CompositeContextBuilder.loadDocsContext` (canal Docs) +
+| `CodebaseCompositeContextTask` entrÃ©es `pages` (additif, omis si vide).
 | Unit + fonctionnel.
-| ✅ TERMINÉ (S-267, Queens)
+| â TERMINÃ (S-267, Queens)
 | 2
 
 | CB-PAGE-PROVENANCE-4
-| BDD Cucumber cross-borough `@page-retrieval` — sidecar joint (exact
-| SHA-256), page exposée au retrieval, dégradé silencieux, multi-pages
-| préservé, backward compat. Runner dédié (pattern S-082) + fakes.
-| Périmètre N1 ✅ (S-269, Queens — `page_retrieval.feature` 5 scénarios).
-| Volet N2 sidecar ✅ (S-230, Brooklyn — 2 scénarios dans
+| BDD Cucumber cross-borough `@page-retrieval` â sidecar joint (exact
+| SHA-256), page exposÃ©e au retrieval, dÃ©gradÃ© silencieux, multi-pages
+| prÃ©servÃ©, backward compat. Runner dÃ©diÃ© (pattern S-082) + fakes.
+| PÃ©rimÃ¨tre N1 â (S-269, Queens â `page_retrieval.feature` 5 scÃ©narios).
+| Volet N2 sidecar â (S-230, Brooklyn â 2 scÃ©narios dans
 | `codex_page_provenance.feature`).
-| ✅ TERMINÉ (S-269 N1 + S-230 N2)
+| â TERMINÃ (S-269 N1 + S-230 N2)
 | 1
 
 |===
 
-*Total* : ~9 pts (5 US) — **EPIC TERMINÉ 5/5** (US-0 S-225, US-1 S-265,
+*Total* : ~9 pts (5 US) â **EPIC TERMINÃ 5/5** (US-0 S-225, US-1 S-265,
 US-2 S-230, US-3 S-267, US-4 S-269).
-*Bilan* : la page est dérivée N2 (S-224), **transportée** N2→N1 à l'ingestion
-par jointure exacte SHA-256 (US-2), **persistée** (`codex_chunks.pages`, US-1),
-**exposée** au retrieval (`RetrieveResult.pages` + canal Docs, US-3), **prouvée**
-en BDD des deux côtés (US-4). Symétrie complète avec le doute (DOUBT-BRIDGE
+*Bilan* : la page est dÃ©rivÃ©e N2 (S-224), **transportÃ©e** N2âN1 Ã  l'ingestion
+par jointure exacte SHA-256 (US-2), **persistÃ©e** (`codex_chunks.pages`, US-1),
+**exposÃ©e** au retrieval (`RetrieveResult.pages` + canal Docs, US-3), **prouvÃ©e**
+en BDD des deux cÃ´tÃ©s (US-4). SymÃ©trie complÃ¨te avec le doute (DOUBT-BRIDGE
 S-219).
-*Publication* (optionnelle, accord pilote — bloc B de la séquence C→A→B) :
+*Publication* (optionnelle, accord pilote â bloc B de la sÃ©quence CâAâB) :
 bump `codebase-plugin` puis `codex-plugin` Central (DAG codebase-first).
-Zéro bump MEMPHIS (types de store N1, pas de contrat N0).
+ZÃ©ro bump MEMPHIS (types de store N1, pas de contrat N0).
 *Hors scope* : suppression du sidecar S-224 (coexistence), array PostgreSQL,
 backfill UPDATE-only, contrat N0, extension `DoubtMetadata`.
-*Débloque* : localisation exacte au retrieval sans sidecar ; clôture de la
-chaîne GBL-003.4 (acquisition → RAG → contexte).
+*DÃ©bloque* : localisation exacte au retrieval sans sidecar ; clÃ´ture de la
+chaÃ®ne GBL-003.4 (acquisition â RAG â contexte).
 
 '''
-== ✅ EPIC CDX-PAGE-PROVENANCE — Traçabilité du doute OCR jusqu'à la page source (GBL-003.4) ✅ TERMINÉ 5/5 US (S-224)
+== â EPIC CDX-PAGE-PROVENANCE â TraÃ§abilitÃ© du doute OCR jusqu'Ã  la page source (GBL-003.4) â TERMINÃ 5/5 US (S-224)
 
-_Origine : PROMPT_REPRISE S-223 Option A + décision D6 du cadrage CDX-DOUBT-BRIDGE (S-219)._
+_Origine : PROMPT_REPRISE S-223 Option A + dÃ©cision D6 du cadrage CDX-DOUBT-BRIDGE (S-219)._
 _Doc cadrage : `CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc` (S-223)._
-_Pattern_ : gouvernance pure S-057/S-063 (cadrage S-223) + baby-step DDD/TDD/BDD strict (implémentation S-224)._
-_Portée_ : codex-only (Brooklyn). La persistance pgvector (N1 Queens) est hors scope (EPIC futur conditionnel)._
-_Statut_ : ✅ TERMINÉ 5/5 US (S-224).
+_Pattern_ : gouvernance pure S-057/S-063 (cadrage S-223) + baby-step DDD/TDD/BDD strict (implÃ©mentation S-224)._
+_PortÃ©e_ : codex-only (Brooklyn). La persistance pgvector (N1 Queens) est hors scope (EPIC futur conditionnel)._
+_Statut_ : â TERMINÃ 5/5 US (S-224).
 
 Le doute OCR est marker-based (`[ILLISIBLE]`) et le rapport d'acquisition
-`OcrQualityReport` (S-218) localise le doute page par page — mais c'était un
-artefact orphelin (zéro consommateur), et les chunks ne portaient aucune
+`OcrQualityReport` (S-218) localise le doute page par page â mais c'Ã©tait un
+artefact orphelin (zÃ©ro consommateur), et les chunks ne portaient aucune
 provenance de page (`SemanticChunker` produit des chunks par section).
-L'EPIC rétablit le maillon « chunk douteux → page source » par une
-**jointure dérivée** (zéro DDL, zéro re-vectorisation — Loi de l'Économie
-d'Encre) : TOC (section→page) × chunks (sectionPath) × rapport d'acquisition
-(page→doute), marche d'ancêtre deepest-first + `ProvenanceTitleNormalizer`.
+L'EPIC rÃ©tablit le maillon Â« chunk douteux â page source Â» par une
+**jointure dÃ©rivÃ©e** (zÃ©ro DDL, zÃ©ro re-vectorisation â Loi de l'Ãconomie
+d'Encre) : TOC (sectionâpage) Ã chunks (sectionPath) Ã rapport d'acquisition
+(pageâdoute), marche d'ancÃªtre deepest-first + `ProvenanceTitleNormalizer`.
 
-*Découverte S-224* : mesure sur le corpus FPA réel — dernier segment
-(cadrage D2) = 24,8 %, marche d'ancêtre + raffinements = **70,8 %**
-(274/387). Le grain de jointure est tranché par la mesure. *Déviation D6* :
-jointure retrieval → page par `sectionPath` (le `chunkId` de `RetrieveResult`
+*DÃ©couverte S-224* : mesure sur le corpus FPA rÃ©el â dernier segment
+(cadrage D2) = 24,8 %, marche d'ancÃªtre + raffinements = **70,8 %**
+(274/387). Le grain de jointure est tranchÃ© par la mesure. *DÃ©viation D6* :
+jointure retrieval â page par `sectionPath` (le `chunkId` de `RetrieveResult`
 est le BIGSERIAL pgvector `Long`, pas l'id SHA-256).
 
 [cols="1,3,2,1", options="header"]
@@ -245,161 +245,161 @@ est le BIGSERIAL pgvector `Long`, pas l'id SHA-256).
 | US | Description | Statut | Pts
 
 | CDX-PAGE-PROVENANCE-0
-| Cadrage EPIC (gouvernance pure, zéro code) — audit 10 constats, 9 décisions,
-| 3 options écartées, 5 US. Doc `CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc`.
-| ✅ TERMINÉ (S-223)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code) â audit 10 constats, 9 dÃ©cisions,
+| 3 options Ã©cartÃ©es, 5 US. Doc `CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc`.
+| â TERMINÃ (S-223)
 | 1
 
 | CDX-PAGE-PROVENANCE-1
 | Domaine `codex.provenance` + `PageProvenanceResolver` object pur +
 | `TocPageIndex` (parse TOC AsciiDoc) + `ProvenanceTitleNormalizer` +
-| `ChunkPageProvenance`/`PageDoubt` `@Serializable`. Marche d'ancêtre
-| deepest-first, dégradé silencieux. 46 unit.
-| ✅ TERMINÉ (S-224)
+| `ChunkPageProvenance`/`PageDoubt` `@Serializable`. Marche d'ancÃªtre
+| deepest-first, dÃ©gradÃ© silencieux. 46 unit.
+| â TERMINÃ (S-224)
 | 3
 
 | CDX-PAGE-PROVENANCE-2
-| Tâche `collectPageProvenance` (groupe `collect`) thin wrapper + wiring
+| TÃ¢che `collectPageProvenance` (groupe `collect`) thin wrapper + wiring
 | `CodexPlugin`. Inputs `chunksFile` + `tocFile` + `qualityReportFile`
 | (`@Optional`), output `page-provenance.json`. 8 FT.
-| ✅ TERMINÉ (S-224)
+| â TERMINÃ (S-224)
 | 2
 
 | CDX-PAGE-PROVENANCE-3
 | `CodexCompositeContextTask` : `pageProvenanceFile` (`@InputFiles`
-| tolérante) + `buildPageIndex()` + champ JSON additif `pages` par entrée
+| tolÃ©rante) + `buildPageIndex()` + champ JSON additif `pages` par entrÃ©e
 | (jointure par `sectionPath`). Backward compat totale. 7 tests.
-| ✅ TERMINÉ (S-224)
+| â TERMINÃ (S-224)
 | 2
 
 | CDX-PAGE-PROVENANCE-4
-| Cucumber BDD `codex_page_provenance.feature` `@provenance` (8 scénarios)
-| + runner dédié (pattern S-082, 10e runner) + `cucumberTestPageProvenance`.
-| ✅ TERMINÉ (S-224)
+| Cucumber BDD `codex_page_provenance.feature` `@provenance` (8 scÃ©narios)
+| + runner dÃ©diÃ© (pattern S-082, 10e runner) + `cucumberTestPageProvenance`.
+| â TERMINÃ (S-224)
 | 2
 
 |===
 
-*Total* : ~10 pts (5 US) ✅ TERMINÉ.
-*Boundary* : codex-only ; zéro bump BOM, zéro secret, backward compat totale
-(champ JSON additif, `@InputFiles` tolérante, dégradé silencieux).
+*Total* : ~10 pts (5 US) â TERMINÃ.
+*Boundary* : codex-only ; zÃ©ro bump BOM, zÃ©ro secret, backward compat totale
+(champ JSON additif, `@InputFiles` tolÃ©rante, dÃ©gradÃ© silencieux).
 *Hors scope* : colonne page `codex_chunks` + `RetrieveResult.page` (N1
-Queens — D7, EPIC futur conditionnel `CB-PAGE-PROVENANCE`), ancre de page
-in-band (option A1 écartée), re-chunking par page (option A2, contredit RD1
+Queens â D7, EPIC futur conditionnel `CB-PAGE-PROVENANCE`), ancre de page
+in-band (option A1 Ã©cartÃ©e), re-chunking par page (option A2, contredit RD1
 S-216), pollution TOC corpus FPA (cause racine amont).
-*Gate* : `check` VERT 11m17s — 1393 tests 0 FAIL (+75 vs S-223), Kover VERT,
+*Gate* : `check` VERT 11m17s â 1393 tests 0 FAIL (+75 vs S-223), Kover VERT,
 validatePlugins VERT.
 
 '''
-== ✅ EPIC CDX-CORPUS-JSON (fix P0) — Contrat N3 `composite-context.json` sérialisable ✅ TERMINÉ 2/2 US (S-220)
+== â EPIC CDX-CORPUS-JSON (fix P0) â Contrat N3 `composite-context.json` sÃ©rialisable â TERMINÃ 2/2 US (S-220)
 
-_Origine : dogfooding B S-220 (run corpus FPA via tâche codex doubt-aware)._
+_Origine : dogfooding B S-220 (run corpus FPA via tÃ¢che codex doubt-aware)._
 
-Le run réel a révélé que `generateCompositeContext` **levait à
-l'exécution** : `Serializer for class 'Any' is not found`.
-`CodexCompositeContextTask.execute()` sérialisait `Map<String, Any>` via
+Le run rÃ©el a rÃ©vÃ©lÃ© que `generateCompositeContext` **levait Ã 
+l'exÃ©cution** : `Serializer for class 'Any' is not found`.
+`CodexCompositeContextTask.execute()` sÃ©rialisait `Map<String, Any>` via
 `Json.encodeToString(...)`, or kotlinx.serialization n'a aucun serializer
-pour `Any`. Le contrat N3 (`composite-context.json`) était cassé en
-production, silencieusement — aucun test n'exécutait `execute()` (seuls
-les propriétés et les seams `internal` étaient couverts). Bug présent
+pour `Any`. Le contrat N3 (`composite-context.json`) Ã©tait cassÃ© en
+production, silencieusement â aucun test n'exÃ©cutait `execute()` (seuls
+les propriÃ©tÃ©s et les seams `internal` Ã©taient couverts). Bug prÃ©sent
 depuis le rename S-058.
 
 |===
 | US | Description | Pts | Statut
-| CDX-CORPUS-JSON-1 | Seams `buildCompositeJson`/`buildVibecodingJson` via `JsonObject`/`JsonPrimitive` (pattern `ExportKnowledgeBaseTask`) + 3 UT `CodexCompositeContextJsonTest` | 2 | ✅ TERMINÉ (S-220 — RED 3× Unresolved → GREEN, `execute()` consomme les seams)
-| CDX-CORPUS-JSON-2 | BDD contrat N3 — 2 scénarios `codex_doubt_bridge.feature` (runner dédié réutilisé) + re-run dogfooding vert (12 entries, 1 doubtful) | 1 | ✅ TERMINÉ (S-220)
+| CDX-CORPUS-JSON-1 | Seams `buildCompositeJson`/`buildVibecodingJson` via `JsonObject`/`JsonPrimitive` (pattern `ExportKnowledgeBaseTask`) + 3 UT `CodexCompositeContextJsonTest` | 2 | â TERMINÃ (S-220 â RED 3Ã Unresolved â GREEN, `execute()` consomme les seams)
+| CDX-CORPUS-JSON-2 | BDD contrat N3 â 2 scÃ©narios `codex_doubt_bridge.feature` (runner dÃ©diÃ© rÃ©utilisÃ©) + re-run dogfooding vert (12 entries, 1 doubtful) | 1 | â TERMINÃ (S-220)
 |===
 
 '''
-== ✅ EPIC CDX-CONTEXT-HARDENING — Fallback `enrichedJsonFile` standalone + test d'exécution `execute()` ✅ TERMINÉ 2/2 US (S-221)
+== â EPIC CDX-CONTEXT-HARDENING â Fallback `enrichedJsonFile` standalone + test d'exÃ©cution `execute()` â TERMINÃ 2/2 US (S-221)
 
 _Origine : second constat dogfooding B S-220._
 
 Le wiring plugin posait `enrichedJsonFile` **inconditionnellement**
 (`CodexPlugin.kt:219`, `build/codex/enriched-ldd.json`) alors que la
-propriété était `@InputFile @Optional` et que `buildGraphifySection()` gère
-explicitement l'absence (fallback `""`). Conséquence : `generateCompositeContext`
-seule échouait en validation Gradle (`Input file does not exist`) sans
-`enrichJsonLdd` préalable — le fallback documenté était inatteignable dans
+propriÃ©tÃ© Ã©tait `@InputFile @Optional` et que `buildGraphifySection()` gÃ¨re
+explicitement l'absence (fallback `""`). ConsÃ©quence : `generateCompositeContext`
+seule Ã©chouait en validation Gradle (`Input file does not exist`) sans
+`enrichJsonLdd` prÃ©alable â le fallback documentÃ© Ã©tait inatteignable dans
 le cas standalone.
 
 |===
 | US | Description | Pts | Statut
-| CDX-CONTEXT-HARDENING-1 | Décider + appliquer : input tolérant `@InputFiles` (`ConfigurableFileCollection`) — artefact ciblé par défaut, absence → fallback `""` (Économie d'Encre, jamais forcer `enrichJsonLdd`). TDD strict + preuve TestKit. | 2 | ✅ TERMINÉ (S-221 — 8 UT + 2 TestKit `CodexCompositeContextGradleValidationTest`, sentinel `doFirst` atteint, `enrichJsonLdd` non planifié)
-| CDX-CONTEXT-HARDENING-2 | Test d'exécution `execute()` avec fake `RagVectorStore` + fichier temporaire (comble le trou qui a laissé passer le P0). Audit des autres `execute()` non couverts. | 2 | ✅ TERMINÉ (S-221 — seam `@Internal storeOverride` + 4 UT `RecordingRagStore` + BDD 3 scénarios `hardened` ; audit 16 `@TaskAction` toutes couvertes)
+| CDX-CONTEXT-HARDENING-1 | DÃ©cider + appliquer : input tolÃ©rant `@InputFiles` (`ConfigurableFileCollection`) â artefact ciblÃ© par dÃ©faut, absence â fallback `""` (Ãconomie d'Encre, jamais forcer `enrichJsonLdd`). TDD strict + preuve TestKit. | 2 | â TERMINÃ (S-221 â 8 UT + 2 TestKit `CodexCompositeContextGradleValidationTest`, sentinel `doFirst` atteint, `enrichJsonLdd` non planifiÃ©)
+| CDX-CONTEXT-HARDENING-2 | Test d'exÃ©cution `execute()` avec fake `RagVectorStore` + fichier temporaire (comble le trou qui a laissÃ© passer le P0). Audit des autres `execute()` non couverts. | 2 | â TERMINÃ (S-221 â seam `@Internal storeOverride` + 4 UT `RecordingRagStore` + BDD 3 scÃ©narios `hardened` ; audit 16 `@TaskAction` toutes couvertes)
 |===
 
-*Boundary* : zéro bump BOM, zéro secret, backward compat totale (canal
-Graphify par défaut préservé — seul le mode standalone dégrade proprement).
-*Leçon* : un `@InputFile @Optional` wired se comporte comme un `@InputFile` ;
-`ProjectBuilder` ne joue pas la validation d'input Gradle → niveau TestKit
+*Boundary* : zÃ©ro bump BOM, zÃ©ro secret, backward compat totale (canal
+Graphify par dÃ©faut prÃ©servÃ© â seul le mode standalone dÃ©grade proprement).
+*LeÃ§on* : un `@InputFile @Optional` wired se comporte comme un `@InputFile` ;
+`ProjectBuilder` ne joue pas la validation d'input Gradle â niveau TestKit
 requis (premier usage codex).
 
 '''
-== ✅ EPIC CDX-DOUBT-BRIDGE — Pont doute acquisition → RAG + contexte augmenté (GBL-003.4 codex) ✅ TERMINÉ 3/3 US (S-219)
+== â EPIC CDX-DOUBT-BRIDGE â Pont doute acquisition â RAG + contexte augmentÃ© (GBL-003.4 codex) â TERMINÃ 3/3 US (S-219)
 
-_Origine : BACKLOG racine § GBL-003.4 (critical path MVP0) + PROMPT_REPRISE S-218 Option A._
+_Origine : BACKLOG racine Â§ GBL-003.4 (critical path MVP0) + PROMPT_REPRISE S-218 Option A._
 _Cadrage : `.agents/CADRAGE_EPIC_CDX_DOUBT_BRIDGE.adoc`._
 
-La chaîne OCR-QUALITY est complète (codex S-218 + document S-251 +
-codebase S-213) et le socle N1 est doubt-aware, mais la surface tâche
+La chaÃ®ne OCR-QUALITY est complÃ¨te (codex S-218 + document S-251 +
+codebase S-213) et le socle N1 est doubt-aware, mais la surface tÃ¢che
 Gradle de codex (`collectIngest`, `generateCompositeContext`) restait
-aveugle au doute : elle insérait avec `insertChunk` (5 binds) et
-requêtait avec `searchBlocking` (SELECT sans colonnes de doute).
+aveugle au doute : elle insÃ©rait avec `insertChunk` (5 binds) et
+requÃªtait avec `searchBlocking` (SELECT sans colonnes de doute).
 
 |===
 | US | Description | Pts | Statut
-| CDX-DOUBT-BRIDGE-0 | Cadrage EPIC (gouvernance pure, zéro code) | 1 | ✅ TERMINÉ (S-219 — 5 constats, 7 décisions, doc `CADRAGE_EPIC_CDX_DOUBT_BRIDGE.adoc`)
-| CDX-DOUBT-BRIDGE-1 | `CodexIngestTask` doubt-aware — délégation `DoubtPolicy.mark` + `RagVectorStore.ingestWithDoubt`, seam `ingestInto` (4 UT + IT testcontainers) | 3 | ✅ TERMINÉ (S-219 — thin wrapper, boucle R2DBC dupliquée supprimée, 135→111 lignes)
-| CDX-DOUBT-BRIDGE-2 | `CodexCompositeContextTask` doubt-aware — `searchWithDoubt` + `DoubtExposure` canal Docs + `excludeDoubtfulDocs` + champs JSON additifs (4 UT + 3 FT DSL + BDD 5 scénarios) | 2 | ✅ TERMINÉ (S-219)
+| CDX-DOUBT-BRIDGE-0 | Cadrage EPIC (gouvernance pure, zÃ©ro code) | 1 | â TERMINÃ (S-219 â 5 constats, 7 dÃ©cisions, doc `CADRAGE_EPIC_CDX_DOUBT_BRIDGE.adoc`)
+| CDX-DOUBT-BRIDGE-1 | `CodexIngestTask` doubt-aware â dÃ©lÃ©gation `DoubtPolicy.mark` + `RagVectorStore.ingestWithDoubt`, seam `ingestInto` (4 UT + IT testcontainers) | 3 | â TERMINÃ (S-219 â thin wrapper, boucle R2DBC dupliquÃ©e supprimÃ©e, 135â111 lignes)
+| CDX-DOUBT-BRIDGE-2 | `CodexCompositeContextTask` doubt-aware â `searchWithDoubt` + `DoubtExposure` canal Docs + `excludeDoubtfulDocs` + champs JSON additifs (4 UT + 3 FT DSL + BDD 5 scÃ©narios) | 2 | â TERMINÃ (S-219)
 |===
 
-*Boundary* : codex délègue au socle N1 (`DoubtPolicy`, `ingestWithDoubt`,
-`searchWithDoubt`, `DoubtExposure`) — flèche unique N2→N1, zéro nouveau
-contrat, zéro bump BOM. *Hors scope (D6)* : page-provenance (join
-chunk→page du `OcrQualityReport`) — nécessite une provenance de page dans
+*Boundary* : codex dÃ©lÃ¨gue au socle N1 (`DoubtPolicy`, `ingestWithDoubt`,
+`searchWithDoubt`, `DoubtExposure`) â flÃ¨che unique N2âN1, zÃ©ro nouveau
+contrat, zÃ©ro bump BOM. *Hors scope (D6)* : page-provenance (join
+chunkâpage du `OcrQualityReport`) â nÃ©cessite une provenance de page dans
 les chunks, EPIC futur distinct.
 
 '''
 
 
-== EPIC OCR-QUALITY — Détection automatique images problématiques + transcriptions douteuses ✅ TERMINÉ 4/4 US
+== EPIC OCR-QUALITY â DÃ©tection automatique images problÃ©matiques + transcriptions douteuses â TERMINÃ 4/4 US
 
 _Origine : demande pilote 2026-09-07. Cadrage transverse : `.agents/CADRAGE_EPIC_OCR_QUALITY.adoc` (identique dans codex/document/codebase)._
 
 |===
 | US | Description | Pts | Statut
-| OCR-QUALITY-1 | Tesseract vraie confidence : `meanConfidence()` réel dans `TesseractOcrEngine` (TDD) + tests OcrPipeline fallback | 3 | ✅ TERMINÉ (S-218 — `TesseractTsvParser` 7 UT + config `tsv` + `confidenceSource` tsv/degraded + 3 tests + fix gate `OcrPipeline`)
-| OCR-QUALITY-2 | Détection images problématiques à l'acquisition : image fantôme, page quasi vide, marqueur [ILLISIBLE] remonté du LLM-vision | 2 | ✅ TERMINÉ (S-218 — `OcrQualityAnalyzer` 11 UT + `CollectOcrTask.qualityReportFile` JSON 4 FT + `ocrLowConfidenceThreshold` + 7 scénarios BDD)
-| OCR-QUALITY-3 | Extension BookOcrIssue/FailureDetector : IMAGE_MISSING + TABLE_SUSPECT + STRUCT_SUSPECT + backward compat | 3 | ✅ TERMINÉ (S-251 document — hors codex)
-| OCR-QUALITY-4 | Codebase : métadonnées de doute à l'ingestion RAG (confidence + doubtful) + exposition contexte augmenté + BDD | 3 | ✅ TERMINÉ (S-213 codebase — hors codex)
+| OCR-QUALITY-1 | Tesseract vraie confidence : `meanConfidence()` rÃ©el dans `TesseractOcrEngine` (TDD) + tests OcrPipeline fallback | 3 | â TERMINÃ (S-218 â `TesseractTsvParser` 7 UT + config `tsv` + `confidenceSource` tsv/degraded + 3 tests + fix gate `OcrPipeline`)
+| OCR-QUALITY-2 | DÃ©tection images problÃ©matiques Ã  l'acquisition : image fantÃ´me, page quasi vide, marqueur [ILLISIBLE] remontÃ© du LLM-vision | 2 | â TERMINÃ (S-218 â `OcrQualityAnalyzer` 11 UT + `CollectOcrTask.qualityReportFile` JSON 4 FT + `ocrLowConfidenceThreshold` + 7 scÃ©narios BDD)
+| OCR-QUALITY-3 | Extension BookOcrIssue/FailureDetector : IMAGE_MISSING + TABLE_SUSPECT + STRUCT_SUSPECT + backward compat | 3 | â TERMINÃ (S-251 document â hors codex)
+| OCR-QUALITY-4 | Codebase : mÃ©tadonnÃ©es de doute Ã  l'ingestion RAG (confidence + doubtful) + exposition contexte augmentÃ© + BDD | 3 | â TERMINÃ (S-213 codebase â hors codex)
 |===
 
-*Constat déclencheur (S-082 corpus FPA (ex-métier privé — renommé RENAME) réel)* : `confidence` hardcodé
+*Constat dÃ©clencheur (S-082 corpus FPA (ex-mÃ©tier privÃ© â renommÃ© RENAME) rÃ©el)* : `confidence` hardcodÃ©
 0.7 placeholder dans TesseractOcrEngine (API `meanConfidence()` non
-exploitée), 5 images fantômes (3 bloquent epubcheck), 11 tableaux
-perdus, 10-15 schémas linéarisés — tout découvert manuellement.
-*Résolu S-218* : la confiance est désormais une mesure réelle (TSV
+exploitÃ©e), 5 images fantÃ´mes (3 bloquent epubcheck), 11 tableaux
+perdus, 10-15 schÃ©mas linÃ©arisÃ©s â tout dÃ©couvert manuellement.
+*RÃ©solu S-218* : la confiance est dÃ©sormais une mesure rÃ©elle (TSV
 word-level), le rapport d'acquisition JSON (`OcrQualityReport`) expose
-ILLISIBLE/TOO_SHORT/LOW_CONFIDENCE/IMAGE_MISSING. La chaîne complète
+ILLISIBLE/TOO_SHORT/LOW_CONFIDENCE/IMAGE_MISSING. La chaÃ®ne complÃ¨te
 (acquisition codex + assemblage document + ingestion codebase doubt-aware)
-est prête pour GBL-003.4.
+est prÃªte pour GBL-003.4.
 
 '''
-== ✅ EPIC CDX-CORPUS — Acquisition documentaire du corpus FPA (ex-métier privé — renommé RENAME) (GBL-003.3) ✅ TERMINÉ 4/4 US (S-217)
+== â EPIC CDX-CORPUS â Acquisition documentaire du corpus FPA (ex-mÃ©tier privÃ© â renommÃ© RENAME) (GBL-003.3) â TERMINÃ 4/4 US (S-217)
 
-_Origine : BACKLOG.adoc racine § GBL-003 (critical path MVP0, arbitrage pilote 2026-09-07)._
+_Origine : BACKLOG.adoc racine Â§ GBL-003 (critical path MVP0, arbitrage pilote 2026-09-07)._
 _Cadrage : `.agents/CADRAGE_EPIC_CDX_CORPUS.adoc`. Cadrage run : `.agents/CADRAGE_CDX_CORPUS_RUN.adoc`._
 
 |===
 | US | Description | Pts | Statut
-| CDX-CORPUS-0 | Cadrage run : inventaire pages AsciiDoc FPA + pipeline à appliquer (chunkDocument + exportKnowledgeBase) | 1 | ✅ TERMINÉ (S-216)
-| CDX-CORPUS-1 | Run acquisition : pages OCR + livre.adoc → chunks sémantiques (outputs dans office/) | 2 | ✅ TERMINÉ (S-216 — 387 chunks + KB 3 formats)
-| CDX-CORPUS-2 | Enrichissement via graphe GF-FPA (optionnel — codex.enrichment existant) | 1 | ✅ TERMINÉ (S-217 — 115/115 sections, 184 chunks + 521 graphify nodes, SectionTitleNormalizer 19 UT + enrich récursif 3 UT)
-| CDX-CORPUS-3 | Validation qualité chunks (échantillonnage) | 1 | ✅ TERMINÉ (S-216 — rapport codex-out/RAPPORT_CDX_CORPUS_RUN.adoc)
+| CDX-CORPUS-0 | Cadrage run : inventaire pages AsciiDoc FPA + pipeline Ã  appliquer (chunkDocument + exportKnowledgeBase) | 1 | â TERMINÃ (S-216)
+| CDX-CORPUS-1 | Run acquisition : pages OCR + livre.adoc â chunks sÃ©mantiques (outputs dans office/) | 2 | â TERMINÃ (S-216 â 387 chunks + KB 3 formats)
+| CDX-CORPUS-2 | Enrichissement via graphe GF-FPA (optionnel â codex.enrichment existant) | 1 | â TERMINÃ (S-217 â 115/115 sections, 184 chunks + 521 graphify nodes, SectionTitleNormalizer 19 UT + enrich rÃ©cursif 3 UT)
+| CDX-CORPUS-3 | Validation qualitÃ© chunks (Ã©chantillonnage) | 1 | â TERMINÃ (S-216 â rapport codex-out/RAPPORT_CDX_CORPUS_RUN.adoc)
 |===
 
-*Frontière licence* : les chunks FPA sont une œuvre dérivée — outputs
+*FrontiÃ¨re licence* : les chunks FPA sont une Åuvre dÃ©rivÃ©e â outputs
 dans `office/metiers/FPA`, jamais dans ce repo public (Apache 2.0).
 *Boundary* : codex = READ (corpus + chunks), l'ingestion RAG est
 codebase N1 (S-097/S-201).
@@ -408,257 +408,257 @@ codebase N1 (S-097/S-201).
 
 _Source : configuration/EPIC_PUB.adoc (Session 096)_
 
-*Publication la plus récente* : **codex-plugin 0.0.12** (S-231, bloc B — contenu
+*Publication la plus rÃ©cente* : **codex-plugin 0.0.12** (S-231, bloc B â contenu
 `DocumentChunk.pages` + page provenance, bundle `79d0ad3d`) + MEMPHIS
 BOM/catalog 0.0.62 (bundle `7baf6567`).
 
 _Source : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` (S-077)_
 
 '''
-== EPIC PUB — Publication Maven Central ✅ TERMINÉ (dernière release 0.0.12 S-231)
+== EPIC PUB â Publication Maven Central â TERMINÃ (derniÃ¨re release 0.0.12 S-231)
 
-Plugin N2 de pipeline documentaire (Asciidoctor → PDF). VAGUE 4 (plugins metier).
-Historique releases : 0.0.1 S-029 · 0.0.2 S-070 · 0.0.3 S-074 · 0.0.4 S-076 ·
-0.0.5 S-095 · 0.0.6 S-104 · 0.0.7 S-217 · 0.0.8 S-220 · 0.0.9 S-220 (corrective) ·
-0.0.10 S-222 · 0.0.11 S-226 · **0.0.12 S-231**.
+Plugin N2 de pipeline documentaire (Asciidoctor â PDF). VAGUE 4 (plugins metier).
+Historique releases : 0.0.1 S-029 Â· 0.0.2 S-070 Â· 0.0.3 S-074 Â· 0.0.4 S-076 Â·
+0.0.5 S-095 Â· 0.0.6 S-104 Â· 0.0.7 S-217 Â· 0.0.8 S-220 Â· 0.0.9 S-220 (corrective) Â·
+0.0.10 S-222 Â· 0.0.11 S-226 Â· **0.0.12 S-231**.
 
-== EPIC OCR-3 — LLM OCR Pipeline (DOC-11 alignement) ✅ TERMINÉ (session 072)
+== EPIC OCR-3 â LLM OCR Pipeline (DOC-11 alignement) â TERMINÃ (session 072)
 
-. `LlmOcrEngine` — OCR LLM via Ollama vision (gpt-oss:120b-cloud) → AsciiDoc structuré
-. `OcrPipeline` — fallback chain LLM → Tesseract (chaîne 2 engines)
-. `HttpOllamaChatClient` — port/adapter HTTP (java.net.http.HttpClient, `/api/chat`)
-. `CollectOcrTask` — task Gradle `collectOcr` (dossier images → AsciiDoc multi-pages)
-. BDD Cucumber `ocr-pipeline.feature` — 5 scénarios (LLM success, fallback, all-fail, pages, empty)
+. `LlmOcrEngine` â OCR LLM via Ollama vision (gpt-oss:120b-cloud) â AsciiDoc structurÃ©
+. `OcrPipeline` â fallback chain LLM â Tesseract (chaÃ®ne 2 engines)
+. `HttpOllamaChatClient` â port/adapter HTTP (java.net.http.HttpClient, `/api/chat`)
+. `CollectOcrTask` â task Gradle `collectOcr` (dossier images â AsciiDoc multi-pages)
+. BDD Cucumber `ocr-pipeline.feature` â 5 scÃ©narios (LLM success, fallback, all-fail, pages, empty)
 . 167 tests (+32 : 22 unit + 5 functional + 5 cucumber)
 
-== ✅ EPIC CDX-CR3 — Revue CR-GLOBALE-003 : Création de Contenu Solide ✅ TERMINÉ (session 073)
+== â EPIC CDX-CR3 â Revue CR-GLOBALE-003 : CrÃ©ation de Contenu Solide â TERMINÃ (session 073)
 
-_Source_ : `GLOBAL_CODE_REVIEW.adoc` (workspace root) — session CR-GLOBALE-003 (2026-08-04).
-_Focus_ : codex alimente document DOC-11 (bookPipeline) ; les bugs critiques bloquent la chaîne amont.
+_Source_ : `GLOBAL_CODE_REVIEW.adoc` (workspace root) â session CR-GLOBALE-003 (2026-08-04).
+_Focus_ : codex alimente document DOC-11 (bookPipeline) ; les bugs critiques bloquent la chaÃ®ne amont.
 
 [cols="1,3,2", options="header"]
 |===
 | EPIC | Description | Statut
 
 | CDX-CR3-1
-| **SQL injection `CodexIngestTask.kt:118`** — `$chunkId` interpolé directement dans le SQL
+| **SQL injection `CodexIngestTask.kt:118`** â `$chunkId` interpolÃ© directement dans le SQL
 (`UPDATE codex_chunks SET embedding = '[$vec]'::vector WHERE id = $chunkId`). Parameterizer comme
-les autres requêtes (`$1`, `$2`). _(Rappel de CR-GLOBALE-002, toujours non fixé.)_
-| ✅ TERMINÉ (S-073)
+les autres requÃªtes (`$1`, `$2`). _(Rappel de CR-GLOBALE-002, toujours non fixÃ©.)_
+| â TERMINÃ (S-073)
 
 | CDX-CR3-2
-| **`CodexCompositeContextTask` hardcode `localhost:5432`** — `CodexCompositeContextTask.kt:39`
+| **`CodexCompositeContextTask` hardcode `localhost:5432`** â `CodexCompositeContextTask.kt:39`
 instancie `CodexVectorStore()` sans pgHost/pgPort lus de l'extension `codex`. Inutilisable hors localhost.
-Ajouter les propriétés de tâche + wiring depuis l'extension.
-| ✅ TERMINÉ (S-073)
+Ajouter les propriÃ©tÃ©s de tÃ¢che + wiring depuis l'extension.
+| â TERMINÃ (S-073)
 
 | CDX-CR3-3
-| **`chunk_index` incorrect pour contenu dupliqué** — `CodexIngestTask.kt:110` : `chunks.indexOf(chunk)`
-retourne la première occurrence → deux chunks identiques reçoivent le même index. Utiliser un compteur
+| **`chunk_index` incorrect pour contenu dupliquÃ©** â `CodexIngestTask.kt:110` : `chunks.indexOf(chunk)`
+retourne la premiÃ¨re occurrence â deux chunks identiques reÃ§oivent le mÃªme index. Utiliser un compteur
 parcouru, pas `indexOf`.
-| ✅ TERMINÉ (S-073)
+| â TERMINÃ (S-073)
 |===
 
-=== US-CDX-13-1 — Persistance OcrResult (cache disque, hash image) ✅ TERMINÉ (session 073)
+=== US-CDX-13-1 â Persistance OcrResult (cache disque, hash image) â TERMINÃ (session 073)
 
-. *Valeur* : Loi de l'Économie d'Encre — ne pas re-OCRoiser une image déjà
-   traitée si son hash n'a pas changé. Économie de tokens LLM metered.
-. *Implémentation* :
+. *Valeur* : Loi de l'Ãconomie d'Encre â ne pas re-OCRoiser une image dÃ©jÃ 
+   traitÃ©e si son hash n'a pas changÃ©. Ãconomie de tokens LLM metered.
+. *ImplÃ©mentation* :
   - `OcrResultCache` (objet pur, codex.ocr) + `DiskCacheStorage` (port/adapter)
-  - `CollectOcrTask` propriété `cacheDir` optionnelle, cache hit → skip LLM
-  - Hash SHA-256 du contenu image comme clé d'invalidation
-  - Dégradé silencieux : erreur stockage → miss (pas de crash)
+  - `CollectOcrTask` propriÃ©tÃ© `cacheDir` optionnelle, cache hit â skip LLM
+  - Hash SHA-256 du contenu image comme clÃ© d'invalidation
+  - DÃ©gradÃ© silencieux : erreur stockage â miss (pas de crash)
   - 13 unit tests (OcrResultCacheTest)
 
-=== US-CDX-13-2 — Tests intégration réelle Ollama (assumeTrue) ✅ TERMINÉ (session 073)
+=== US-CDX-13-2 â Tests intÃ©gration rÃ©elle Ollama (assumeTrue) â TERMINÃ (session 073)
 
-. *Valeur* : Valider le contrat HTTP réel avec Ollama sur plage 11437-11465.
-. *Implémentation* :
-  - `OllamaProbe` (codex.ocr) — sonde /api/tags, isReady/isModelAvailable/findReadyPort
-  - `LlmOcrEngineIntegrationTest` — 5 tests @Tag("integration") avec assumeTrue
+. *Valeur* : Valider le contrat HTTP rÃ©el avec Ollama sur plage 11437-11465.
+. *ImplÃ©mentation* :
+  - `OllamaProbe` (codex.ocr) â sonde /api/tags, isReady/isModelAvailable/findReadyPort
+  - `LlmOcrEngineIntegrationTest` â 5 tests @Tag("integration") avec assumeTrue
   - Plage 11437-11465 (AGENTS.adoc), ports 11434-11436 INTERDITS
-  - Résultat local : 5/5 PASSED (port 11437, gpt-oss:120b-cloud)
+  - RÃ©sultat local : 5/5 PASSED (port 11437, gpt-oss:120b-cloud)
 
-=== US-CDX-13-3 — Contrat N2↔N2 : pages individuelles pour document-gradle ✅ TERMINÉ (session 075)
+=== US-CDX-13-3 â Contrat N2âN2 : pages individuelles pour document-gradle â TERMINÃ (session 075)
 
 . *Valeur* : Aligner le contrat de sortie `collectOcr` avec `BookAssembler`
-   (document-gradle DOC-11). Split-brain résolu : codex produisait un seul
-   fichier concaténé, document attendait un répertoire de pages ordonnées.
-. *Implémentation* :
-  - `outputDir` (DirectoryProperty, sortie primaire) — une page `.adoc` par
-    fichier, nommée `NNN-<pageId>.adoc` (zero-padded 3-digit prefix, aligné
+   (document-gradle DOC-11). Split-brain rÃ©solu : codex produisait un seul
+   fichier concatÃ©nÃ©, document attendait un rÃ©pertoire de pages ordonnÃ©es.
+. *ImplÃ©mentation* :
+  - `outputDir` (DirectoryProperty, sortie primaire) â une page `.adoc` par
+    fichier, nommÃ©e `NNN-<pageId>.adoc` (zero-padded 3-digit prefix, alignÃ©
     sur `PageOrder.fromFileName` document-gradle)
-  - `outputFile` (legacy optionnel, concaténé `== Page N`) — backward compat
+  - `outputFile` (legacy optionnel, concatÃ©nÃ© `== Page N`) â backward compat
   - Plugin wiring default `outputDir = build/codex/ocr-pages`
-  - 4 unit tests `CollectOcrPagesContractTest` + 3 scénarios Cucumber `@n2-bridge`
-  - Baby-step TDD/BDD strict RED → GREEN → REFACTOR
+  - 4 unit tests `CollectOcrPagesContractTest` + 3 scÃ©narios Cucumber `@n2-bridge`
+  - Baby-step TDD/BDD strict RED â GREEN â REFACTOR
   - 211 unit + 186 cucumber = 397 tests, 0 FAIL
 
-=== PUB-3.09 — codex-plugin ✅ TERMINÉ (S-074)
+=== PUB-3.09 â codex-plugin â TERMINÃ (S-074)
 **Priorite** : P0
 **Estimation** : 1 pt
 **Dependances** : PUB-0 et PUB-1 complets (DNS TXT + GPG)
 
 . `cd foundry/public/codex-gradle/codex-plugin && ../gradlew publishAggregationToCentralPortal --no-daemon`
 . Artefact : `education.cccp:codex-plugin:0.0.3`
-. Bundle : `3b4d1915-bf5a-456b-8b6b-a34134ac408b` (AUTOMATIC, propagé Central)
-. Vérifié sur https://central.sonatype.com/artifact/education.cccp/codex-plugin/0.0.3
+. Bundle : `3b4d1915-bf5a-456b-8b6b-a34134ac408b` (AUTOMATIC, propagÃ© Central)
+. VÃ©rifiÃ© sur https://central.sonatype.com/artifact/education.cccp/codex-plugin/0.0.3
 . Contenu depuis 0.0.2 : S-072 OCR Pipeline (LlmOcrEngine + OcrPipeline + collectOcr) +
-  S-073 EPIC CDX-CR3 (3 bugs P0/P1) + US-CDX-13-1 cache OCR + US-CDX-13-2 tests intégration.
+  S-073 EPIC CDX-CR3 (3 bugs P0/P1) + US-CDX-13-1 cache OCR + US-CDX-13-2 tests intÃ©gration.
   204 tests, 0 failures.
 
-=== PUB-3.12 — codex-plugin 0.0.8 ✅ TERMINÉ (S-220)
+=== PUB-3.12 â codex-plugin 0.0.8 â TERMINÃ (S-220)
 **Priorite** : P1
 **Estimation** : 1 pt
-**Dependances** : MEMPHIS BOM/catalog 0.0.45 ✅ Central (S-220)
+**Dependances** : MEMPHIS BOM/catalog 0.0.45 â Central (S-220)
 
-. Bump `codex-plugin/gradle/libs.versions.toml` `codex-plugin = "0.0.7"` → `"0.0.8"` ✅ FAIT S-220
-. Bump constraint codex `0.0.7` → `0.0.8` côté MEMPHIS (`workspace-bom/gradle/libs.versions.toml:51`) ✅ FAIT S-220
+. Bump `codex-plugin/gradle/libs.versions.toml` `codex-plugin = "0.0.7"` â `"0.0.8"` â FAIT S-220
+. Bump constraint codex `0.0.7` â `0.0.8` cÃ´tÃ© MEMPHIS (`workspace-bom/gradle/libs.versions.toml:51`) â FAIT S-220
 . Contenu depuis 0.0.7 : OCR-QUALITY (S-218) + CDX-DOUBT-BRIDGE (S-219). 987 tests 0 FAIL.
-. MEMPHIS Central : bundle `d199bf00-9183-4716-abb6-3bc79fdb2fd2` (BOM/catalog 0.0.45) ✅
-. codex Central : bundle `b573cf61-3686-4814-b7a3-612e707246b5` ✅ propagation repo1 HTTP 200.
+. MEMPHIS Central : bundle `d199bf00-9183-4716-abb6-3bc79fdb2fd2` (BOM/catalog 0.0.45) â
+. codex Central : bundle `b573cf61-3686-4814-b7a3-612e707246b5` â propagation repo1 HTTP 200.
 
-=== PUB-3.15 — codex-plugin 0.0.11 ✅ TERMINÉ (S-226 — décision pilote)
+=== PUB-3.15 â codex-plugin 0.0.11 â TERMINÃ (S-226 â dÃ©cision pilote)
 **Priorite** : P1
 **Estimation** : 1 pt
-**Dependances** : MEMPHIS BOM/catalog 0.0.49 ✅ Central (S-226)
+**Dependances** : MEMPHIS BOM/catalog 0.0.49 â Central (S-226)
 
-. *Motif* : rendre disponible l'EPIC CDX-PAGE-PROVENANCE (S-223/S-224) —
-  traçabilité du doute OCR jusqu'à la page source (jointure dérivée
-  non stockée, 70,8 % sur le corpus FPA réel).
-. *Ordre DAG* : MEMPHIS-first (bump `workspace-bom` 0.0.48 → 0.0.49 +
-  `codex-plugin` 0.0.10 → 0.0.11, garde `PlatformCatalogAlignmentTest`
-  épinglée 0.0.49, Central) → codex (bump toml local + pin platform/settings
-  0.0.47 → 0.0.49, garde `CodexPluginPublicationTest` 3/3,
-  `publishAggregationToCentralPortal`). ✅ FAIT S-226
+. *Motif* : rendre disponible l'EPIC CDX-PAGE-PROVENANCE (S-223/S-224) â
+  traÃ§abilitÃ© du doute OCR jusqu'Ã  la page source (jointure dÃ©rivÃ©e
+  non stockÃ©e, 70,8 % sur le corpus FPA rÃ©el).
+. *Ordre DAG* : MEMPHIS-first (bump `workspace-bom` 0.0.48 â 0.0.49 +
+  `codex-plugin` 0.0.10 â 0.0.11, garde `PlatformCatalogAlignmentTest`
+  Ã©pinglÃ©e 0.0.49, Central) â codex (bump toml local + pin platform/settings
+  0.0.47 â 0.0.49, garde `CodexPluginPublicationTest` 3/3,
+  `publishAggregationToCentralPortal`). â FAIT S-226
 . Contenu depuis 0.0.10 : EPIC CDX-PAGE-PROVENANCE (S-223 cadrage + S-224
-  implémentation 5/5 US — domaine `codex.provenance`, tâche
+  implÃ©mentation 5/5 US â domaine `codex.provenance`, tÃ¢che
   `collectPageProvenance`, champ N3 additif `pages`, BDD `@provenance`
-  8 scénarios). 1393 tests (1263 unit + 130 cucumber), 0 FAIL.
+  8 scÃ©narios). 1393 tests (1263 unit + 130 cucumber), 0 FAIL.
 . MEMPHIS Central : bundle `3d85cc54-d6d8-4284-be03-f950f5e9f207`
-  (BOM/catalog 0.0.49) ✅ propagation repo1 HTTP 200.
-. codex Central : bundle `ad4b1717-2214-45e1-a391-728b78df46ea` ✅
-  propagation repo1 HTTP 200 (BOM 200 · catalog 200 · codex 200).
-. *Maintenance associée* : drift pin codex 0.0.47 vs MEMPHIS 0.0.48
-  (garde RED à HEAD) corrigé au passage — bump 0.0.47 → 0.0.49.
+  (BOM/catalog 0.0.49) â propagation repo1 HTTP 200.
+. codex Central : bundle `ad4b1717-2214-45e1-a391-728b78df46ea` â
+  propagation repo1 HTTP 200 (BOM 200 Â· catalog 200 Â· codex 200).
+. *Maintenance associÃ©e* : drift pin codex 0.0.47 vs MEMPHIS 0.0.48
+  (garde RED Ã  HEAD) corrigÃ© au passage â bump 0.0.47 â 0.0.49.
 
-=== PUB-3.14 — codex-plugin 0.0.10 ✅ TERMINÉ (S-222 — décision pilote)
+=== PUB-3.14 â codex-plugin 0.0.10 â TERMINÃ (S-222 â dÃ©cision pilote)
 **Priorite** : P1
 **Estimation** : 1 pt
-**Dependances** : MEMPHIS BOM/catalog 0.0.47 ✅ Central (S-222)
+**Dependances** : MEMPHIS BOM/catalog 0.0.47 â Central (S-222)
 
-. *Motif* : rendre disponible le fix CDX-CONTEXT-HARDENING (S-221) —
-  fallback `enrichedJsonFile` tolérant (`@InputFiles`) : `generateCompositeContext`
-  s'exécute désormais standalone sans `enrichJsonLdd` préalable. La 0.0.9
-  échouait en validation Gradle sur ce cas.
-. *Ordre DAG* : MEMPHIS-first (bump `codex-plugin` 0.0.9 → 0.0.10 + version
-  BOM/catalog 0.0.46 → 0.0.47, gardes, Central) → codex (bump toml local +
+. *Motif* : rendre disponible le fix CDX-CONTEXT-HARDENING (S-221) â
+  fallback `enrichedJsonFile` tolÃ©rant (`@InputFiles`) : `generateCompositeContext`
+  s'exÃ©cute dÃ©sormais standalone sans `enrichJsonLdd` prÃ©alable. La 0.0.9
+  Ã©chouait en validation Gradle sur ce cas.
+. *Ordre DAG* : MEMPHIS-first (bump `codex-plugin` 0.0.9 â 0.0.10 + version
+  BOM/catalog 0.0.46 â 0.0.47, gardes, Central) â codex (bump toml local +
   pin platform/settings 0.0.47, garde `CodexPluginPublicationTest` 3/3,
-  `publishAggregationToCentralPortal`). ✅ FAIT S-222
-. Contenu depuis 0.0.9 : EPIC CDX-CONTEXT-HARDENING (US-1 input tolérant +
-  TestKit, US-2 test d'exécution `execute()` + audit 16 `@TaskAction`).
+  `publishAggregationToCentralPortal`). â FAIT S-222
+. Contenu depuis 0.0.9 : EPIC CDX-CONTEXT-HARDENING (US-1 input tolÃ©rant +
+  TestKit, US-2 test d'exÃ©cution `execute()` + audit 16 `@TaskAction`).
   1164 tests (1050 unit + 114 cucumber), 0 FAIL.
 . MEMPHIS Central : bundle `48b061ce-20c5-4fd0-92d3-8a7508b21c88`
-  (BOM/catalog 0.0.47) ✅ propagation repo1 HTTP 200.
-. codex Central : bundle `3a1b95e9-e4a4-48a0-9dc2-ea1413e7ff55` ✅
-  (propagation repo1 en polling 7-27 min, piège #14).
+  (BOM/catalog 0.0.47) â propagation repo1 HTTP 200.
+. codex Central : bundle `3a1b95e9-e4a4-48a0-9dc2-ea1413e7ff55` â
+  (propagation repo1 en polling 7-27 min, piÃ¨ge #14).
 
-=== PUB-3.13 — codex-plugin 0.0.9 (corrective) ✅ TERMINÉ (S-220)
-**Priorite** : P0 (corrective — P0 cassé en production)
+=== PUB-3.13 â codex-plugin 0.0.9 (corrective) â TERMINÃ (S-220)
+**Priorite** : P0 (corrective â P0 cassÃ© en production)
 **Estimation** : 1 pt
-**Dependances** : MEMPHIS BOM/catalog 0.0.46 ✅ Central (S-220)
+**Dependances** : MEMPHIS BOM/catalog 0.0.46 â Central (S-220)
 
-. *Motif* : 0.0.8 embarque le bug P0 découvert en dogfooding
-  (`generateCompositeContext` → `Serializer for class 'Any' is not found`).
-  Central étant immuable, correction par nouvelle release.
-. Bump `codex-plugin` 0.0.8 → `0.0.9` (toml codex + toml MEMPHIS) ✅ FAIT S-220
-. Garde `PlatformCatalogAlignmentTest` (workspace-bom) épingle 0.0.46 ✅ FAIT S-220
-. Contenu depuis 0.0.8 : fix sérialisation N3 (`buildCompositeJson`/
-  `buildVibecodingJson`) + 2 scénarios BDD. 1010 unit + 108 cucumber 0 FAIL.
-. MEMPHIS Central : bundle `d1c09b5e-79d9-47ee-a504-2f180445f0a7` (BOM/catalog 0.0.46) ✅
-. codex Central : bundle `7849b4b1-46a3-4018-b255-015ef136bdd4` ✅ propagation repo1 HTTP 200.
+. *Motif* : 0.0.8 embarque le bug P0 dÃ©couvert en dogfooding
+  (`generateCompositeContext` â `Serializer for class 'Any' is not found`).
+  Central Ã©tant immuable, correction par nouvelle release.
+. Bump `codex-plugin` 0.0.8 â `0.0.9` (toml codex + toml MEMPHIS) â FAIT S-220
+. Garde `PlatformCatalogAlignmentTest` (workspace-bom) Ã©pingle 0.0.46 â FAIT S-220
+. Contenu depuis 0.0.8 : fix sÃ©rialisation N3 (`buildCompositeJson`/
+  `buildVibecodingJson`) + 2 scÃ©narios BDD. 1010 unit + 108 cucumber 0 FAIL.
+. MEMPHIS Central : bundle `d1c09b5e-79d9-47ee-a504-2f180445f0a7` (BOM/catalog 0.0.46) â
+. codex Central : bundle `7849b4b1-46a3-4018-b255-015ef136bdd4` â propagation repo1 HTTP 200.
 
-=== PUB-3.11 — codex-plugin 0.0.5 ✅ TERMINÉ (S-095)
+=== PUB-3.11 â codex-plugin 0.0.5 â TERMINÃ (S-095)
 **Priorite** : P1
 **Estimation** : 1 pt
-**Dependances** : runtime-contracts:0.0.1 ✅ Central (MEMPHIS S-022), BOM 0.0.24 ✅ Central
+**Dependances** : runtime-contracts:0.0.1 â Central (MEMPHIS S-022), BOM 0.0.24 â Central
 
-. Bump `codex-plugin/gradle/libs.versions.toml` ligne `codex-plugin = "0.0.4"` → `"0.0.5"`
-  (`build.gradle.kts:26` lit `libs.versions.codex.plugin.get()`). ✅ FAIT S-095
-. Bump constraint codex `0.0.4` → `0.0.5` côté MEMPHIS (`workspace-bom`
-  `gradle/libs.versions.toml:51`). ✅ FAIT S-095
+. Bump `codex-plugin/gradle/libs.versions.toml` ligne `codex-plugin = "0.0.4"` â `"0.0.5"`
+  (`build.gradle.kts:26` lit `libs.versions.codex.plugin.get()`). â FAIT S-095
+. Bump constraint codex `0.0.4` â `0.0.5` cÃ´tÃ© MEMPHIS (`workspace-bom`
+  `gradle/libs.versions.toml:51`). â FAIT S-095
 . Contenu depuis 0.0.4 : S-077..S-093 EPICs P1 corpus enrichment
   (CDX-3 ontology, CDX-4 enrichment, CDX-5 licence routing, CDX-6 routing,
   CDX-7 typographic analysis + SemanticChunker + E2E, CDX-UNIFY) +
   S-094 CDX-RC-04 pont RAG SessionMemoryContract (domaine codex.profile,
   PgVectorSessionMemory, persistLearnerProfile). 661 tests, 0 FAIL.
-. `cd foundry/public/codex-gradle/codex-plugin && ../gradlew publishAggregationToCentralPortal --no-daemon` ✅ FAIT S-095
-  — bundle `8e661086-9748-43e8-aaf4-4ed4f08f324c` (AUTOMATIC, BUILD
-  SUCCESSFUL 27s, statut nmcp « deployment is publishing »).
-. Vérifier sur https://central.sonatype.com/artifact/education.cccp/codex-plugin/0.0.5
-  ✅ FAIT S-096 — propagation repo1 *confirmée* (directory listing repo1
-  0.0.5/ daté 2026-08-21 00:14, maven-metadata.xml 00:21).
-. Cleanup KDoc `SemanticChunker.kt` (mention « unification différée »
-  caduque S-093) ✅ FAIT S-095.
+. `cd foundry/public/codex-gradle/codex-plugin && ../gradlew publishAggregationToCentralPortal --no-daemon` â FAIT S-095
+  â bundle `8e661086-9748-43e8-aaf4-4ed4f08f324c` (AUTOMATIC, BUILD
+  SUCCESSFUL 27s, statut nmcp Â« deployment is publishing Â»).
+. VÃ©rifier sur https://central.sonatype.com/artifact/education.cccp/codex-plugin/0.0.5
+  â FAIT S-096 â propagation repo1 *confirmÃ©e* (directory listing repo1
+  0.0.5/ datÃ© 2026-08-21 00:14, maven-metadata.xml 00:21).
+. Cleanup KDoc `SemanticChunker.kt` (mention Â« unification diffÃ©rÃ©e Â»
+  caduque S-093) â FAIT S-095.
 
-=== PUB-2.2 — Mise a jour commentaire relocation dans build.gradle.kts ✅ CADUQUE (S-074)
+=== PUB-2.2 â Mise a jour commentaire relocation dans build.gradle.kts â CADUQUE (S-074)
 **Priorite** : P1
 **Estimation** : 1 pt
 **Dependances** : Aucune
 
-*Statut* : CADUQUE — le bloc relocation (commentaire + DSL `findProperty("relocationGroup")`)
-a été supprimé lors de la migration CNV-6 (session 071) qui a remplacé le publishing
+*Statut* : CADUQUE â le bloc relocation (commentaire + DSL `findProperty("relocationGroup")`)
+a Ã©tÃ© supprimÃ© lors de la migration CNV-6 (session 071) qui a remplacÃ© le publishing
 manuel par les conventions plugins `education.cccp.build.publishing` v0.0.1. La US n'a
-plus de cible à modifier. Marquée CADUQUE plutôt que TERMINÉ pour refléter l'obsolescence
-de la spécification rather qu'une exécution.
+plus de cible Ã  modifier. MarquÃ©e CADUQUE plutÃ´t que TERMINÃ pour reflÃ©ter l'obsolescence
+de la spÃ©cification rather qu'une exÃ©cution.
 
 '''
-== EPIC PUB-5 — Verification
+== EPIC PUB-5 â Verification
 
-=== PUB-5.1 — Verifier Maven Central
+=== PUB-5.1 â Verifier Maven Central
 
 | Artefact | URL |
 |---|---|
-| codex-plugin | https://central.sonatype.com/artifact/education.cccp/codex-plugin (0.0.11 publié S-226, bundle `ad4b1717` — propagation repo1 *confirmée S-226* HTTP 200) |
+| codex-plugin | https://central.sonatype.com/artifact/education.cccp/codex-plugin (0.0.11 publiÃ© S-226, bundle `ad4b1717` â propagation repo1 *confirmÃ©e S-226* HTTP 200) |
 
-*FAIT côté codex S-226* : propagation repo1 0.0.11 *confirmée* (HTTP 200).
-BOM MEMPHIS **0.0.49** publiée (bundle `3d85cc54`) — propagation repo1
-*confirmée* (HTTP 200). Toutes les releases antérieures tracées dans
-l'historique EPIC PUB ci-dessus (0.0.1 → 0.0.11).
+*FAIT cÃ´tÃ© codex S-226* : propagation repo1 0.0.11 *confirmÃ©e* (HTTP 200).
+BOM MEMPHIS **0.0.49** publiÃ©e (bundle `3d85cc54`) â propagation repo1
+*confirmÃ©e* (HTTP 200). Toutes les releases antÃ©rieures tracÃ©es dans
+l'historique EPIC PUB ci-dessus (0.0.1 â 0.0.11).
 
 '''
-== ✅ EPIC CDX-OCR-BOUNDARY — OCR software = codex / OCR assisté IA = codebase ✅ TERMINÉ (S-096→S-101, 4/4 US)
+== â EPIC CDX-OCR-BOUNDARY â OCR software = codex / OCR assistÃ© IA = codebase â TERMINÃ (S-096âS-101, 4/4 US)
 
-_Source_ : décision pilote session 096 (« le OCR software c'est codex qui
-l'actionne mais le OCR assisté par IA c'est codebase qui l'actionne »).
+_Source_ : dÃ©cision pilote session 096 (Â« le OCR software c'est codex qui
+l'actionne mais le OCR assistÃ© par IA c'est codebase qui l'actionne Â»).
 _Doc cadrage_ : `CADRAGE_EPIC_CDX_OCR_BOUNDARY.adoc`.
-_Pattern_ : gouvernance pure S-057/S-063 — zéro code modifié.
-_Portée_ : cross-borough Brooklyn (codex) + Queens (codebase).
+_Pattern_ : gouvernance pure S-057/S-063 â zÃ©ro code modifiÃ©.
+_PortÃ©e_ : cross-borough Brooklyn (codex) + Queens (codebase).
 
 === Constats (audit S-096)
 
-. codex possède une pile OCR IA complète (`LlmOcrEngine`, `HttpOllamaChatClient`,
-  `OcrPipeline` fallback LLM→Tesseract) — violation de la règle.
-. Dépendance inversée N1→N2 : `codebase-plugin/build.gradle.kts:49`
+. codex possÃ¨de une pile OCR IA complÃ¨te (`LlmOcrEngine`, `HttpOllamaChatClient`,
+  `OcrPipeline` fallback LLMâTesseract) â violation de la rÃ¨gle.
+. DÃ©pendance inversÃ©e N1âN2 : `codebase-plugin/build.gradle.kts:49`
   `implementation(libs.codex.plugin)`.
 . `CodexOcrEngineAdapter` (codebase) fait actionner le Tesseract codex par codebase.
 . `OcrTask` codebase importe `codex.ocr.TesseractOcrEngine`.
 . Duplication moteurs vision : `LlmOcrEngine` (codex) vs `VisionProvider`
   Gemini/Ollama (codebase).
-. Pattern socle déjà généralisé (PLN-LLM-HUB, SLD-8.1, CAP-ARCH-1) — codex
+. Pattern socle dÃ©jÃ  gÃ©nÃ©ralisÃ© (PLN-LLM-HUB, SLD-8.1, CAP-ARCH-1) â codex
   est le dernier N2 hors hub.
 
-=== Décisions clés
+=== DÃ©cisions clÃ©s
 
 . codex GARDE : types purs, Tesseract, cache, `CollectOcrTask`, contrat pages,
   orchestration fallback. RETIRE : `LlmOcrEngine`, `HttpOllamaChatClient`,
-  `OllamaChatClient` (`OllamaProbe` conservé pour tests intégration).
-. Port = `codex.ocr.OcrEngine` fun interface existante — injection dans
-  `OcrPipeline`, défaut sans injection = Tesseract seul (dégradé fonctionnel).
-. Adapter `VisionOcrEngineAdapter` côté codebase (wrappe `VisionProvider`) —
-  zéro cycle N2↔N1 (interdit formel).
-. Split-brain `CodexVectorStore` (5 fichiers koog codebase, N1→N2) HORS SCOPE
-  — EPIC futur dédié.
+  `OllamaChatClient` (`OllamaProbe` conservÃ© pour tests intÃ©gration).
+. Port = `codex.ocr.OcrEngine` fun interface existante â injection dans
+  `OcrPipeline`, dÃ©faut sans injection = Tesseract seul (dÃ©gradÃ© fonctionnel).
+. Adapter `VisionOcrEngineAdapter` cÃ´tÃ© codebase (wrappe `VisionProvider`) â
+  zÃ©ro cycle N2âN1 (interdit formel).
+. Split-brain `CodexVectorStore` (5 fichiers koog codebase, N1âN2) HORS SCOPE
+  â EPIC futur dÃ©diÃ©.
 
 [cols="1,3,2,1", options="header"]
 |===
@@ -666,90 +666,90 @@ _Portée_ : cross-borough Brooklyn (codex) + Queens (codebase).
 
 | CDX-OCR-0
 | Cadrage EPIC (gouvernance pure)
-| ✅ TERMINÉ (S-096)
+| â TERMINÃ (S-096)
 | 1
 
 | CDX-OCR-1
-| codex — characterization tests `OcrPipeline` + injection port `AiOcrEngine`
-  (défaut Tesseract seul). ~6 unit. RED → GREEN.
-| ✅ TERMINÉ (S-098)
+| codex â characterization tests `OcrPipeline` + injection port `AiOcrEngine`
+  (dÃ©faut Tesseract seul). ~6 unit. RED â GREEN.
+| â TERMINÃ (S-098)
 | 2
 
 | CDX-OCR-2
-| codebase — `VisionOcrEngineAdapter` (~4 unit) + suppression
+| codebase â `VisionOcrEngineAdapter` (~4 unit) + suppression
   `CodexOcrEngineAdapter` + retrait import `TesseractOcrEngine` de `OcrTask`.
-| ✅ TERMINÉ (S-099)
+| â TERMINÃ (S-099)
 | 2
 
 | CDX-OCR-3
-| codex — purge pile IA (`LlmOcrEngine`, `HttpOllamaChatClient`,
-  `OllamaChatClient` + tests), migration tests intégration sur fake,
+| codex â purge pile IA (`LlmOcrEngine`, `HttpOllamaChatClient`,
+  `OllamaChatClient` + tests), migration tests intÃ©gration sur fake,
   `check` VERT.
-| ✅ TERMINÉ (S-100)
+| â TERMINÃ (S-100)
 | 2
 
 | CDX-OCR-4
-| Cucumber BDD `ocr-pipeline.feature` mis à jour — fake AiOcrEngine,
+| Cucumber BDD `ocr-pipeline.feature` mis Ã  jour â fake AiOcrEngine,
   degraded Tesseract-only, cache hit skip engine.
-| ✅ TERMINÉ (S-101)
+| â TERMINÃ (S-101)
 | 2
 
 |===
 
-*Total* : ~9 pts (EPIC TERMINÉ 4/4 US)
+*Total* : ~9 pts (EPIC TERMINÃ 4/4 US)
 
 '''
-== ✅ EPIC CDX-RAG-SOCLE — Le RAG appartient au socle (codebase N1) ✅ TERMINÉ (S-097→S-104, 6/6 US)
+== â EPIC CDX-RAG-SOCLE â Le RAG appartient au socle (codebase N1) â TERMINÃ (S-097âS-104, 6/6 US)
 
-_Source_ : décision pilote session 097 (« le RAG est un élément du contexte
-augmenté, donc le RAG se fait dans codebase »).
+_Source_ : dÃ©cision pilote session 097 (Â« le RAG est un Ã©lÃ©ment du contexte
+augmentÃ©, donc le RAG se fait dans codebase Â»).
 _Doc cadrage_ : `CADRAGE_EPIC_CDX_RAG_SOCLE.adoc`.
-_Pattern_ : gouvernance pure S-057/S-063 — zéro code modifié.
-_Portée_ : cross-borough Brooklyn (codex) + Queens (codebase).
+_Pattern_ : gouvernance pure S-057/S-063 â zÃ©ro code modifiÃ©.
+_PortÃ©e_ : cross-borough Brooklyn (codex) + Queens (codebase).
 
 === Constats (audit S-097)
 
 . Le store vectoriel vit dans codex N2 (`codex/store/CodexVectorStore.kt`,
   `IngestStatements`, tables `codex_documents`/`codex_chunks`) au lieu du
   socle N1.
-. Accrétion historique : codex P0 (CDX-8/CDX-9, S-013/S-014) précède la
-  montée de codebase N1.
-. Inversion N1→N2 : 6 fichiers codebase importent `codex.store.CodexVectorStore`
+. AccrÃ©tion historique : codex P0 (CDX-8/CDX-9, S-013/S-014) prÃ©cÃ¨de la
+  montÃ©e de codebase N1.
+. Inversion N1âN2 : 6 fichiers codebase importent `codex.store.CodexVectorStore`
   (`CodebasePlugin`, `CompositeContextBuilder`, `CodebaseCompositeContextTask`,
   `KoogAugmentedContextGraph`, `MultiChannelContextGraph`,
-  `KoogPlanningOrchestrator`) — le split-brain mis HORS SCOPE en S-096.
-. Deux stores coexistent côté codebase : `codebase.rag.VectorStore` (JDBC,
-  schéma code-index, `initSchema` DROP CASCADE destructif) VS l'emprunt codex
-  (R2DBC) — duplication + divergence technique.
-. Surface API consommée par codebase : minimale — constructeur +
-  `searchBlocking(query, topK)` sur 3 call sites. Migration mécanique.
+  `KoogPlanningOrchestrator`) â le split-brain mis HORS SCOPE en S-096.
+. Deux stores coexistent cÃ´tÃ© codebase : `codebase.rag.VectorStore` (JDBC,
+  schÃ©ma code-index, `initSchema` DROP CASCADE destructif) VS l'emprunt codex
+  (R2DBC) â duplication + divergence technique.
+. Surface API consommÃ©e par codebase : minimale â constructeur +
+  `searchBlocking(query, topK)` sur 3 call sites. Migration mÃ©canique.
 . codex consomme son store en interne : `CodexCompositeContextTask` (canal
-  Docs), `CodexIngestTask`, `CodexRetrieveTask`. Pattern mirroré par
-  `codex.profile.PgVectorSessionMemory` (session memory ≠ corpus RAG).
-. Dépendance build inversée : `codebase-plugin/build.gradle.kts:49`
+  Docs), `CodexIngestTask`, `CodexRetrieveTask`. Pattern mirrorÃ© par
+  `codex.profile.PgVectorSessionMemory` (session memory â  corpus RAG).
+. DÃ©pendance build inversÃ©e : `codebase-plugin/build.gradle.kts:49`
   `implementation(libs.codex.plugin)`.
-. Loi de l'Économie d'Encre : embeddings déjà stockés = vérité — ni
+. Loi de l'Ãconomie d'Encre : embeddings dÃ©jÃ  stockÃ©s = vÃ©ritÃ© â ni
   renommage de tables, ni re-vectorisation.
 
-=== Décisions clés
+=== DÃ©cisions clÃ©s
 
-. Nouveau domaine `codebase.store` côté socle — `RagVectorStore` (nom neutre)
+. Nouveau domaine `codebase.store` cÃ´tÃ© socle â `RagVectorStore` (nom neutre)
   reprend la logique verbatim de `CodexVectorStore`.
-. Les templates SQL migrent avec le store (`IngestStatements` → propriété du
-  socle). Les tâches codex deviennent thin wrappers (pattern PLN-LLM-HUB).
-. Tables pgvector INCHANGÉES (`codex_documents`/`codex_chunks`) — backward
-  compat total, zéro migration de données.
-. codex dépend de codebase (`implementation(libs.codebase.plugin)`) ; codebase
-  retire `libs.codex.plugin` → flèche unique N2→N1, zéro cycle.
-. Contrat N0 MEMPHIS rejeté pour cette itération (store = service implémenté,
+. Les templates SQL migrent avec le store (`IngestStatements` â propriÃ©tÃ© du
+  socle). Les tÃ¢ches codex deviennent thin wrappers (pattern PLN-LLM-HUB).
+. Tables pgvector INCHANGÃES (`codex_documents`/`codex_chunks`) â backward
+  compat total, zÃ©ro migration de donnÃ©es.
+. codex dÃ©pend de codebase (`implementation(libs.codebase.plugin)`) ; codebase
+  retire `libs.codex.plugin` â flÃ¨che unique N2âN1, zÃ©ro cycle.
+. Contrat N0 MEMPHIS rejetÃ© pour cette itÃ©ration (store = service implÃ©mentÃ©,
   pas des types purs ; pattern LlmBuildService fait foi).
 . Consolidation `codebase.rag.VectorStore` JDBC legacy HORS SCOPE (EPIC futur
   CB-STORE-UNIFY).
-. Gate d'ordre : CDX-OCR-1 + CDX-OCR-2 terminées avant RAG-3/RAG-4.
-  *MAJ S-099* : gate LEVÉE (OCR-1 ✅ S-098, OCR-2 ✅ S-099) — reste
-  OCR-3/OCR-4 (purge codex + Cucumber) en parallèle possible de RAG-1/RAG-2.
-  *MAJ S-101* : EPIC CDX-OCR-BOUNDARY TERMINÉ 4/4 US. Gate entièrement
-  levée pour RAG-1→5.
+. Gate d'ordre : CDX-OCR-1 + CDX-OCR-2 terminÃ©es avant RAG-3/RAG-4.
+  *MAJ S-099* : gate LEVÃE (OCR-1 â S-098, OCR-2 â S-099) â reste
+  OCR-3/OCR-4 (purge codex + Cucumber) en parallÃ¨le possible de RAG-1/RAG-2.
+  *MAJ S-101* : EPIC CDX-OCR-BOUNDARY TERMINÃ 4/4 US. Gate entiÃ¨rement
+  levÃ©e pour RAG-1â5.
 
 [cols="1,3,2,1", options="header"]
 |===
@@ -757,234 +757,234 @@ _Portée_ : cross-borough Brooklyn (codex) + Queens (codebase).
 
 | CDX-RAG-0
 | Cadrage EPIC (gouvernance pure)
-| ✅ TERMINÉ (S-097)
+| â TERMINÃ (S-097)
 | 1
 
 | CDX-RAG-1
-| codebase — domaine `codebase.store` : `RagVectorStore` migré verbatim +
+| codebase â domaine `codebase.store` : `RagVectorStore` migrÃ© verbatim +
   `StoreStatements` + `IngestIndexing` + types `RetrieveResult`/`DocumentChunk`
   + characterization tests (mirror tests codex). 25/25 PASSED. Domaine autonome
-  (zéro import `codex.tasks.*`).
-| ✅ TERMINÉ (S-199)
+  (zÃ©ro import `codex.tasks.*`).
+| â TERMINÃ (S-199)
 | 2
 
 | CDX-RAG-2
-| codebase — bascule interne : 6 call sites `CodexVectorStore` →
-  `RagVectorStore` (API identique). Gate non-régression.
-| ✅ TERMINÉ (S-102)
+| codebase â bascule interne : 6 call sites `CodexVectorStore` â
+  `RagVectorStore` (API identique). Gate non-rÃ©gression.
+| â TERMINÃ (S-102)
 | 1
 
 | CDX-RAG-3
-| codex — dep `libs.codebase.plugin` ajoutée ; `CodexCompositeContextTask` /
-  `CodexIngestTask` / `CodexRetrieveTask` délèguent au socle ; suppression
+| codex â dep `libs.codebase.plugin` ajoutÃ©e ; `CodexCompositeContextTask` /
+  `CodexIngestTask` / `CodexRetrieveTask` dÃ©lÃ¨guent au socle ; suppression
   `codex.store.CodexVectorStore` + `IngestStatements` +
-  `IngestIndexing` ; KDoc profile actualisé. Gate : CDX-OCR-1 et CDX-OCR-2 terminées.
-| ✅ TERMINÉ (S-102)
+  `IngestIndexing` ; KDoc profile actualisÃ©. Gate : CDX-OCR-1 et CDX-OCR-2 terminÃ©es.
+| â TERMINÃ (S-102)
 | 3
 
 | CDX-RAG-4
-| codebase — retrait `implementation(libs.codex.plugin)`
-  (`build.gradle.kts:49`) après vérification `rg "import codex\."` = zéro
-  résultat. CI verte. L'inversion N1→N2 est morte.
-| ✅ TERMINÉ (S-104) — `libs.codex.plugin` retiré, imports OCR basculés sur
-  l'artefact N0 `ocr-contracts` (EPIC CDX-OCR-CONTRACTS TERMINÉ).
+| codebase â retrait `implementation(libs.codex.plugin)`
+  (`build.gradle.kts:49`) aprÃ¨s vÃ©rification `rg "import codex\."` = zÃ©ro
+  rÃ©sultat. CI verte. L'inversion N1âN2 est morte.
+| â TERMINÃ (S-104) â `libs.codex.plugin` retirÃ©, imports OCR basculÃ©s sur
+  l'artefact N0 `ocr-contracts` (EPIC CDX-OCR-CONTRACTS TERMINÃ).
 | 1
 
 | CDX-RAG-5
-| Cucumber BDD — scénarios composite context canal Docs + retrieval koog sur
+| Cucumber BDD â scÃ©narios composite context canal Docs + retrieval koog sur
   store socle (fake in-memory). Pure BDD.
-| ✅ TERMINÉ (S-102)
+| â TERMINÃ (S-102)
 | 2
 
 |===
 
-*Total* : ~10 pts — **EPIC TERMINÉ 6/6 US (RAG-4 final S-104)**
+*Total* : ~10 pts â **EPIC TERMINÃ 6/6 US (RAG-4 final S-104)**
 
 '''
-== ✅ EPIC CDX-RC-04 — Pont RAG SessionMemoryContract (cross-borough MEMPHIS N0 → codex N2) — Cadrage S-076, TERMINÉ S-094
+== â EPIC CDX-RC-04 â Pont RAG SessionMemoryContract (cross-borough MEMPHIS N0 â codex N2) â Cadrage S-076, TERMINÃ S-094
 
-_Source_ : `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc` (jardin secret) — EPIC RUNTIME-CONTRACTS-3
-`SessionMemoryContract` + `LearnerProfile` (US EPIC-RC-04, ✅ TERMINÉ côté MEMPHIS S-022).
-_Pattern_ : gouvernance pure S-057/S-063 — zéro code modifié, cadrage uniquement.
+_Source_ : `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc` (jardin secret) â EPIC RUNTIME-CONTRACTS-3
+`SessionMemoryContract` + `LearnerProfile` (US EPIC-RC-04, â TERMINÃ cÃ´tÃ© MEMPHIS S-022).
+_Pattern_ : gouvernance pure S-057/S-063 â zÃ©ro code modifiÃ©, cadrage uniquement.
 
 === Contexte cross-borough
 
-L'EPIC RUNTIME-CONTRACTS (MEMPHIS) crée le 8e artefact N0 `runtime-contracts`
-avec 8 US (✅ TERMINÉ côté MEMPHIS S-022). Codex est identifié dans le
+L'EPIC RUNTIME-CONTRACTS (MEMPHIS) crÃ©e le 8e artefact N0 `runtime-contracts`
+avec 8 US (â TERMINÃ cÃ´tÃ© MEMPHIS S-022). Codex est identifiÃ© dans le
 cadrage (ligne 281 du `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc`) comme
-*l'implémenteur privé du pont RAG* pour la US RC-3 `SessionMemoryContract` :
+*l'implÃ©menteur privÃ© du pont RAG* pour la US RC-3 `SessionMemoryContract` :
 
-  > Profil stagiaire (compréhension, points faibles, progression). Pont
-  > vers codex RAG (ingère le profil dans pgvector). À NE PAS confondre
-  > avec le RAG corpus (codex ingère du contenu, pas du profil).
+  > Profil stagiaire (comprÃ©hension, points faibles, progression). Pont
+  > vers codex RAG (ingÃ¨re le profil dans pgvector). Ã NE PAS confondre
+  > avec le RAG corpus (codex ingÃ¨re du contenu, pas du profil).
 
 Le contrat N0 (`SessionMemoryContract` interface + `LearnerProfile` data class)
-vit dans MEMPHIS `runtime-contracts`. L'implémentation du pont RAG
-(persistance pgvector + embedding du profil) vit côté codex N2.
+vit dans MEMPHIS `runtime-contracts`. L'implÃ©mentation du pont RAG
+(persistance pgvector + embedding du profil) vit cÃ´tÃ© codex N2.
 
-=== État bloqué
+=== Ãtat bloquÃ©
 
-Le contrat N0 n'existe pas encore — `runtime-contracts` n'est même pas créé
+Le contrat N0 n'existe pas encore â `runtime-contracts` n'est mÃªme pas crÃ©Ã©
 comme module MEMPHIS. L'US codex CDX-RC-04 est donc *gated* par la
 publication MEMPHIS `runtime-contracts:0.0.1` (EPIC-RC-07).
 
-*MAJ 2026-08-21* : **GATE LEVÉE**. EPIC RUNTIME-CONTRACTS TERMINÉ côté MEMPHIS
-(S-022). `runtime-contracts:0.0.1` publié Maven Central (bundle `04af4f31`)
+*MAJ 2026-08-21* : **GATE LEVÃE**. EPIC RUNTIME-CONTRACTS TERMINÃ cÃ´tÃ© MEMPHIS
+(S-022). `runtime-contracts:0.0.1` publiÃ© Maven Central (bundle `04af4f31`)
 + BOM 0.0.24 (bundle `d3b82434`). Les contrats `SessionMemoryContract` +
-`LearnerProfile` sont disponibles. L'US CDX-RC-04 est **débloquée**.
+`LearnerProfile` sont disponibles. L'US CDX-RC-04 est **dÃ©bloquÃ©e**.
 
 [cols="1,3,2", options="header"]
 |===
 | US | Description | Statut
 
 | CDX-RC-04
-| **Implémentation privée du pont RAG `SessionMemoryContract`** —
+| **ImplÃ©mentation privÃ©e du pont RAG `SessionMemoryContract`** â
   consomme `contracts.runtime.SessionMemoryContract` + `LearnerProfile`
-  (MEMPHIS `runtime-contracts:0.0.1` publié S-022). Persistence pgvector
-  séparée du corpus documentaire (nouvelle table `codex_learner_profiles`,
-  même base `codex`, embedding AllMiniLmL6V2 384 dim). Domaine `codex.profile`
-  (nouveau). Adapter `PgVectorSessionMemory` implémente
+  (MEMPHIS `runtime-contracts:0.0.1` publiÃ© S-022). Persistence pgvector
+  sÃ©parÃ©e du corpus documentaire (nouvelle table `codex_learner_profiles`,
+  mÃªme base `codex`, embedding AllMiniLmL6V2 384 dim). Domaine `codex.profile`
+  (nouveau). Adapter `PgVectorSessionMemory` implÃ©mente
   `SessionMemoryContract.save(profile)` / `load(learnerId, formationId)`.
-  Embedding du profil = concaténation des `weakPoints` + `annotations`
-  values (sémantique "points faibles + notes pédagogiques" requêtable).
-  Tâche Gradle `persistLearnerProfile` (groupe `codex-memory`). Baby-step
-  TDD strict : unit (port + adapter fake) → functional (R2DBC in-memory)
-  → Cucumber `codex_session_memory.feature` @session-memory.
-  ~4 unit + ~3 functional + ~3 scénarios.
-| ✅ TERMINÉ (S-094 — 4/4 baby-steps : domaine codex.profile 12e +
-  PgVectorSessionMemory adapter R2DBC/ONNX + tâche persistLearnerProfile
-  groupe codex-memory + Cucumber 10 scénarios @session-memory. 661 tests
-  0 FAIL, check VERT, zéro bump BOM, zéro régression)
+  Embedding du profil = concatÃ©nation des `weakPoints` + `annotations`
+  values (sÃ©mantique "points faibles + notes pÃ©dagogiques" requÃªtable).
+  TÃ¢che Gradle `persistLearnerProfile` (groupe `codex-memory`). Baby-step
+  TDD strict : unit (port + adapter fake) â functional (R2DBC in-memory)
+  â Cucumber `codex_session_memory.feature` @session-memory.
+  ~4 unit + ~3 functional + ~3 scÃ©narios.
+| â TERMINÃ (S-094 â 4/4 baby-steps : domaine codex.profile 12e +
+  PgVectorSessionMemory adapter R2DBC/ONNX + tÃ¢che persistLearnerProfile
+  groupe codex-memory + Cucumber 10 scÃ©narios @session-memory. 661 tests
+  0 FAIL, check VERT, zÃ©ro bump BOM, zÃ©ro rÃ©gression)
 |===
 
-=== Décisions architecturales (cadrage S-076)
+=== DÃ©cisions architecturales (cadrage S-076)
 
-. *Boundary* : codex = implémenteur privé du contrat MEMPHIS. Le contrat
-  est OSS (Apache 2.0), l'implémentation du pont RAG est OSS (codex Apache 2.0).
-  Pas de code propriétaire ici — la frontière licence 3 étages place
-  l'orchestration agentique privée dans workspace-gradle, pas dans codex.
-. *Table dédiée* `codex_learner_profiles` — séparée de `codex_documents`/
+. *Boundary* : codex = implÃ©menteur privÃ© du contrat MEMPHIS. Le contrat
+  est OSS (Apache 2.0), l'implÃ©mentation du pont RAG est OSS (codex Apache 2.0).
+  Pas de code propriÃ©taire ici â la frontiÃ¨re licence 3 Ã©tages place
+  l'orchestration agentique privÃ©e dans workspace-gradle, pas dans codex.
+. *Table dÃ©diÃ©e* `codex_learner_profiles` â sÃ©parÃ©e de `codex_documents`/
   `codex_chunks`. Rationale : le profil n'est PAS un document du corpus,
-  c'est de la mémoire de session. Mélanger les deux casserait la recherche
-  sémantique (un Retrieve sur un module pédagogique retournerait le profil
-  du stagiaire — bruit). Clé composite `(learner_id, formation_id)`.
-. *Embedding profil* : concaténation `weakPoints.joinToString` +
+  c'est de la mÃ©moire de session. MÃ©langer les deux casserait la recherche
+  sÃ©mantique (un Retrieve sur un module pÃ©dagogique retournerait le profil
+  du stagiaire â bruit). ClÃ© composite `(learner_id, formation_id)`.
+. *Embedding profil* : concatÃ©nation `weakPoints.joinToString` +
   `annotations.values.joinToString`. Pas d'embedding sur `completedModules`
-  (liste de IDs, pas sémantique). Pas d'embedding sur `progressionPct`/
-  `comprehensionScore` (numériques, filtrage SQL direct).
-. *Domaine* : `codex.profile` (12e domaine codex — voir codebase.agents
+  (liste de IDs, pas sÃ©mantique). Pas d'embedding sur `progressionPct`/
+  `comprehensionScore` (numÃ©riques, filtrage SQL direct).
+. *Domaine* : `codex.profile` (12e domaine codex â voir codebase.agents
   ontologique). Mirror pattern `codex.ocr` (port + adapter + config).
-. *Non-regression* : zéro impact sur le pipeline documentaire existant.
-  Nouvelle table, nouveau domaine, nouvelle tâche. Backward compat total.
-. *Gate MEMPHIS* : ~~ne pas démarrer l'implémentation tant que
-  `runtime-contracts:0.0.1` n'est pas publié sur Maven Central
-  (EPIC-RC-07).~~ *GATE LEVÉE 2026-08-21* — `runtime-contracts:0.0.1`
-  publié Maven Central (bundle `04af4f31`), BOM 0.0.24 (bundle `d3b82434`).
+. *Non-regression* : zÃ©ro impact sur le pipeline documentaire existant.
+  Nouvelle table, nouveau domaine, nouvelle tÃ¢che. Backward compat total.
+. *Gate MEMPHIS* : ~~ne pas dÃ©marrer l'implÃ©mentation tant que
+  `runtime-contracts:0.0.1` n'est pas publiÃ© sur Maven Central
+  (EPIC-RC-07).~~ *GATE LEVÃE 2026-08-21* â `runtime-contracts:0.0.1`
+  publiÃ© Maven Central (bundle `04af4f31`), BOM 0.0.24 (bundle `d3b82434`).
 
 === Prochaine action
 
-*FAIT côté MEMPHIS* : EPIC RUNTIME-CONTRACTS TERMINÉ S-022 (2026-08-21).
-`runtime-contracts:0.0.1` publié Maven Central.
-*FAIT côté codex* : US CDX-RC-04 TERMINÉE S-094 (2026-08-22) — bump
+*FAIT cÃ´tÃ© MEMPHIS* : EPIC RUNTIME-CONTRACTS TERMINÃ S-022 (2026-08-21).
+`runtime-contracts:0.0.1` publiÃ© Maven Central.
+*FAIT cÃ´tÃ© codex* : US CDX-RC-04 TERMINÃE S-094 (2026-08-22) â bump
 `runtime-contracts:0.0.1` + BOM 0.0.24, domaine `codex.profile` (12e),
-adapter `PgVectorSessionMemory`, tâche `persistLearnerProfile`,
-Cucumber 10 scénarios. 661 tests 0 FAIL.
-*FAIT côté codex S-095* : publication codex-plugin 0.0.5 Central
-(bundle `8e661086`) — voir § PUB-3.11.
-*FAIT côté codex S-096* : propagation repo1 0.0.5 confirmée.
-*Reste* : BOM MEMPHIS 0.0.25 reporté au prochain bump amont + cadrage
-EPIC inversion `CodexVectorStore` (N1→N2, hors scope OCR).
+adapter `PgVectorSessionMemory`, tÃ¢che `persistLearnerProfile`,
+Cucumber 10 scÃ©narios. 661 tests 0 FAIL.
+*FAIT cÃ´tÃ© codex S-095* : publication codex-plugin 0.0.5 Central
+(bundle `8e661086`) â voir Â§ PUB-3.11.
+*FAIT cÃ´tÃ© codex S-096* : propagation repo1 0.0.5 confirmÃ©e.
+*Reste* : BOM MEMPHIS 0.0.25 reportÃ© au prochain bump amont + cadrage
+EPIC inversion `CodexVectorStore` (N1âN2, hors scope OCR).
 
 '''
-== ✅ EPIC CDX-15 — TDD rétroactif — ✅ CADUQUE (S-076)
+== â EPIC CDX-15 â TDD rÃ©troactif â â CADUQUE (S-076)
 
 _Source_ : mention unique dans AGENTS.adoc racine (ligne 480) :
-« CDX-15 TDD rétroactif suspendu ». Aucun cadrage dans backlog/INDEX codex.
+Â« CDX-15 TDD rÃ©troactif suspendu Â». Aucun cadrage dans backlog/INDEX codex.
 
-*Statut* : ✅ CADUQUE — EPIC fantôme. Jamais cadré, jamais spécifié, jamais
-découpé en US. La mention "suspendu" dans AGENTS.adoc racine est un
-résidu de session 072 (OCR pipeline) où une intention de TDD rétroactif
-sur le code legacy a été évoquée mais jamais formalisée. Aucune
-spécification, aucun contrat, aucune dépendance amont. Marqué CADUQUE
-plutôt que TERMINÉ pour refléter l'absence de spécification exécutée.
+*Statut* : â CADUQUE â EPIC fantÃ´me. Jamais cadrÃ©, jamais spÃ©cifiÃ©, jamais
+dÃ©coupÃ© en US. La mention "suspendu" dans AGENTS.adoc racine est un
+rÃ©sidu de session 072 (OCR pipeline) oÃ¹ une intention de TDD rÃ©troactif
+sur le code legacy a Ã©tÃ© Ã©voquÃ©e mais jamais formalisÃ©e. Aucune
+spÃ©cification, aucun contrat, aucune dÃ©pendance amont. MarquÃ© CADUQUE
+plutÃ´t que TERMINÃ pour reflÃ©ter l'absence de spÃ©cification exÃ©cutÃ©e.
 
 *Action* : corriger la mention AGENTS.adoc racine (ligne 480) lors de la
-prochaine synchronisation gouvernance racine — supprimer la mention
-"CDX-15 TDD rétroactif suspendu" ou la remplacer par "CDX-15 ✅ CADUQUE".
+prochaine synchronisation gouvernance racine â supprimer la mention
+"CDX-15 TDD rÃ©troactif suspendu" ou la remplacer par "CDX-15 â CADUQUE".
 
-*Action S-077* : ✅ FAIT — AGENTS.adoc racine ligne 480 corrigée
-("CDX-15 ✅ CADUQUE (jamais cadré, résidu résolu S-076)").
+*Action S-077* : â FAIT â AGENTS.adoc racine ligne 480 corrigÃ©e
+("CDX-15 â CADUQUE (jamais cadrÃ©, rÃ©sidu rÃ©solu S-076)").
 
 '''
-== ✅ EPIC CDX-3 — `deriveOntology` (P1-19) — Cadrage S-077 — TERMINÉ S-085
+== â EPIC CDX-3 â `deriveOntology` (P1-19) â Cadrage S-077 â TERMINÃ S-085
 
 _Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-19.
-_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` § EPIC CDX-3.
+_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-3.
 
-SQL LMD → cartographie ontologique. Bounded contexts, agrégats, value
-objects *calculés* (pas devinés). 3 requêtes archétypales SQL.
+SQL LMD â cartographie ontologique. Bounded contexts, agrÃ©gats, value
+objects *calculÃ©s* (pas devinÃ©s). 3 requÃªtes archÃ©typales SQL.
 
 [cols="1,3,2", options="header"]
 |===
 | US | Description | Statut
 
 | CDX-3-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-077)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-077)
 
 | CDX-3-1
-| Domaine `codex.ontology` + `OntologyMapping` + `BoundedContext`/`Aggregate`/`ValueObject` + `OntologyDeriver` object pur. 3 requêtes archétypales : bounded contexts (BFS connectivité FK), aggregates (CASCADE edges par racine, self-ref exclue), value objects (tables sans FK sortantes). LDD title nomme le bounded context. 13 unit tests.
-| ✅ TERMINÉ (S-079)
+| Domaine `codex.ontology` + `OntologyMapping` + `BoundedContext`/`Aggregate`/`ValueObject` + `OntologyDeriver` object pur. 3 requÃªtes archÃ©typales : bounded contexts (BFS connectivitÃ© FK), aggregates (CASCADE edges par racine, self-ref exclue), value objects (tables sans FK sortantes). LDD title nomme le bounded context. 13 unit tests.
+| â TERMINÃ (S-079)
 
 | CDX-3-2
-| Tâche `deriveOntology` (groupe transform) + wiring `CodexPlugin`. ~4 functional.
-| ✅ TERMINÉ (S-084)
+| TÃ¢che `deriveOntology` (groupe transform) + wiring `CodexPlugin`. ~4 functional.
+| â TERMINÃ (S-084)
 
 | CDX-3-3
-| Cucumber BDD `codex_derive_ontology.feature` 3 scénarios `@ontology`. ~3 scénarios.
-| ✅ TERMINÉ (S-085)
+| Cucumber BDD `codex_derive_ontology.feature` 3 scÃ©narios `@ontology`. ~3 scÃ©narios.
+| â TERMINÃ (S-085)
 |===
 
 '''
-== ✅ EPIC CDX-4 — `enrichJsonLdd` (P1-20) — Cadrage S-077 — TERMINÉ S-088
+== â EPIC CDX-4 â `enrichJsonLdd` (P1-20) â Cadrage S-077 â TERMINÃ S-088
 
 _Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-20.
-_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` § EPIC CDX-4.
+_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-4.
 
 Croisement JSON LDD + RAG pgvector + Knowledge Graph Graphify. Chaque
-section reçoit ses chunks RAG joints + nœuds Graphify résolus + densité
-sémantique. Peuple `DocumentChunk.entities` placeholder.
+section reÃ§oit ses chunks RAG joints + nÅuds Graphify rÃ©solus + densitÃ©
+sÃ©mantique. Peuple `DocumentChunk.entities` placeholder.
 
 [cols="1,3,2", options="header"]
 |===
 | US | Description | Statut
 
 | CDX-4-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-077)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-077)
 
 | CDX-4-1
-| Domaine `codex.enrichment` + `JsonLddEnricher` + `GraphifyResolver` port + `GraphifyFileResolver` adapter (lit `graph.json`, pas de dépendance compile graphify). ~15 unit.
-| ✅ TERMINÉ (S-080)
+| Domaine `codex.enrichment` + `JsonLddEnricher` + `GraphifyResolver` port + `GraphifyFileResolver` adapter (lit `graph.json`, pas de dÃ©pendance compile graphify). ~15 unit.
+| â TERMINÃ (S-080)
 
 | CDX-4-2
-| Tâche `enrichJsonLdd` (groupe transform) + wiring `CodexPlugin`. ~5 functional.
-| ✅ TERMINÉ (S-086)
+| TÃ¢che `enrichJsonLdd` (groupe transform) + wiring `CodexPlugin`. ~5 functional.
+| â TERMINÃ (S-086)
 
 | CDX-4-3
-| Câblage canal Graphify dans `CodexCompositeContextTask` (`graphifySection` peuplé). ~3 unit.
-| ✅ TERMINÉ (S-087)
+| CÃ¢blage canal Graphify dans `CodexCompositeContextTask` (`graphifySection` peuplÃ©). ~3 unit.
+| â TERMINÃ (S-087)
 
 | CDX-4-4
-| Cucumber BDD `codex_enrich_json_ldd.feature` 4 scénarios `@enrichment` + runner dédié `CodexEnrichmentCucumberRunner` (pattern S-082, 3e runner dédié codex). 4 scénarios : happy path complet (LDD + chunks + graph → enriched JSON avec rag chunks joints + graphify nodes résolus + densité 0.5 + entities), dégradé silencieux graph manquant, dégradé silencieux JSON invalide, idempotence (exécution double → outputs identiques). `EnrichmentSteps` 13 step defs (Background LDD + chunks + graph json, scénarios 2/3 surchargent `graphFile` après Background pour exercer le dégradé silencieux de `GraphifyFileResolver`). Tâche `cucumberTestEnrichment` câblée `build.gradle.kts` (pattern S-082 inline). Baby-step BDD strict RED (8 tests FAILED PendingException) → GREEN (4/4 scénarios PASSED) → REFACTOR (`check` VERT 2m14s). 437 tests 0 FAIL (baseline S-087 392 → +45 dont +8 cucumber dédiés +37 variations découverte). Zéro bump BOM, zéro secret, zéro régression, backward compat total. Pure BDD — zéro production modifié.
-| ✅ TERMINÉ (S-088)
+| Cucumber BDD `codex_enrich_json_ldd.feature` 4 scÃ©narios `@enrichment` + runner dÃ©diÃ© `CodexEnrichmentCucumberRunner` (pattern S-082, 3e runner dÃ©diÃ© codex). 4 scÃ©narios : happy path complet (LDD + chunks + graph â enriched JSON avec rag chunks joints + graphify nodes rÃ©solus + densitÃ© 0.5 + entities), dÃ©gradÃ© silencieux graph manquant, dÃ©gradÃ© silencieux JSON invalide, idempotence (exÃ©cution double â outputs identiques). `EnrichmentSteps` 13 step defs (Background LDD + chunks + graph json, scÃ©narios 2/3 surchargent `graphFile` aprÃ¨s Background pour exercer le dÃ©gradÃ© silencieux de `GraphifyFileResolver`). TÃ¢che `cucumberTestEnrichment` cÃ¢blÃ©e `build.gradle.kts` (pattern S-082 inline). Baby-step BDD strict RED (8 tests FAILED PendingException) â GREEN (4/4 scÃ©narios PASSED) â REFACTOR (`check` VERT 2m14s). 437 tests 0 FAIL (baseline S-087 392 â +45 dont +8 cucumber dÃ©diÃ©s +37 variations dÃ©couverte). ZÃ©ro bump BOM, zÃ©ro secret, zÃ©ro rÃ©gression, backward compat total. Pure BDD â zÃ©ro production modifiÃ©.
+| â TERMINÃ (S-088)
 |===
 
 '''
-== ✅ EPIC CDX-5 — `exportKnowledgeBase` routing licence (P1-21) — Cadrage S-077 — TERMINÉ S-083
+== â EPIC CDX-5 â `exportKnowledgeBase` routing licence (P1-21) â Cadrage S-077 â TERMINÃ S-083
 
 _Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-21.
-_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` § EPIC CDX-5.
+_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-5.
 
 JSON-L / Markdown / AsciiDoc vers `office/` ou `OSS/` selon licence.
 
@@ -993,185 +993,185 @@ JSON-L / Markdown / AsciiDoc vers `office/` ou `OSS/` selon licence.
 | US | Description | Statut
 
 | CDX-5-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-077)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-077)
 
 | CDX-5-1
-| Domaine `codex.licence` + `PdfLicenseDetector` (scanne PDF contenu) + `LicenseRouter`. `LicenseZoneDetector` existant inchangé. ~10 unit.
-| ✅ TERMINÉ (S-081)
+| Domaine `codex.licence` + `PdfLicenseDetector` (scanne PDF contenu) + `LicenseRouter`. `LicenseZoneDetector` existant inchangÃ©. ~10 unit.
+| â TERMINÃ (S-081)
 
 | CDX-5-2
-| Tâche `deployKnowledgeBaseRouted` (groupe deploy). `DeployKnowledgeBaseRoutedTask` étend `ExportKnowledgeBaseTask` : détecte licence PDF → route output vers `OSS/` ou `office/`. Wiring `CodexPlugin`. `ExportKnowledgeBaseTask` existant inchangé (backward compat, `export()` rendu `open`). ~4 functional + 1 wiring.
-| ✅ TERMINÉ (S-082)
+| TÃ¢che `deployKnowledgeBaseRouted` (groupe deploy). `DeployKnowledgeBaseRoutedTask` Ã©tend `ExportKnowledgeBaseTask` : dÃ©tecte licence PDF â route output vers `OSS/` ou `office/`. Wiring `CodexPlugin`. `ExportKnowledgeBaseTask` existant inchangÃ© (backward compat, `export()` rendu `open`). ~4 functional + 1 wiring.
+| â TERMINÃ (S-082)
 
 | CDX-5-3
-| Cucumber BDD `codex_export_routed.feature` 3 scénarios `@licence @routing`. ~3 scénarios.
-| ✅ TERMINÉ (S-083)
+| Cucumber BDD `codex_export_routed.feature` 3 scÃ©narios `@licence @routing`. ~3 scÃ©narios.
+| â TERMINÃ (S-083)
 |===
 
 '''
-== ✅ EPIC CDX-6 — Intégration OSS/CSS + routing licence (P1-22) — Cadrage S-077 — TERMINÉ S-089
+== â EPIC CDX-6 â IntÃ©gration OSS/CSS + routing licence (P1-22) â Cadrage S-077 â TERMINÃ S-089
 
 _Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-22.
-_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` § EPIC CDX-6.
+_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-6.
 
-PDF Apache/Creative Commons → `OSS/`, PDF copyright → `office/`.
+PDF Apache/Creative Commons â `OSS/`, PDF copyright â `office/`.
 
 [cols="1,3,2", options="header"]
 |===
 | US | Description | Statut
 
 | CDX-6-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-077)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-077)
 
 | CDX-6-1
-| `LicenseRouter` (CDX-5-1) implémente routing physique. Intégration `CodexPipelineTask` : `outputDir` selon `PdfLicenseDetector`. ~5 unit.
-| ✅ TERMINÉ (S-089)
+| `LicenseRouter` (CDX-5-1) implÃ©mente routing physique. IntÃ©gration `CodexPipelineTask` : `outputDir` selon `PdfLicenseDetector`. ~5 unit.
+| â TERMINÃ (S-089)
 
 | CDX-6-2
 | DSL `codex { licenceRouting = true }` + `CodexExtension` +1 property (default false). ~3 unit + ~3 functional.
-| ✅ TERMINÉ (S-089)
+| â TERMINÃ (S-089)
 
 | CDX-6-3
-| Cucumber BDD `codex_licence_routing.feature` 3 scénarios `@licence @routing`. ~3 scénarios.
-| ✅ TERMINÉ (S-089)
+| Cucumber BDD `codex_licence_routing.feature` 3 scÃ©narios `@licence @routing`. ~3 scÃ©narios.
+| â TERMINÃ (S-089)
 |===
 
 '''
-== ✅ EPIC CDX-7 — Tests unitaires + intégration (P1-23) — Cadrage S-077 — TERMINÉ S-092
+== â EPIC CDX-7 â Tests unitaires + intÃ©gration (P1-23) â Cadrage S-077 â TERMINÃ S-092
 
 _Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-23.
-_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` § EPIC CDX-7.
+_Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-7.
 
 ExtractTextTask, TypographicAnalyzer, MarkdownConverter, SemanticChunker
-+ test intégration sur PDF canonique.
++ test intÃ©gration sur PDF canonique.
 
 [cols="1,3,2", options="header"]
 |===
 | US | Description | Statut
 
 | CDX-7-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-077)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-077)
 
 | CDX-7-1
 | `FontStyleDetectorTest` + `TypographicAnalyzerTest` (extraction de `ExtractBookStructureTask`). ~8 unit.
-| ✅ TERMINÉ (S-078)
+| â TERMINÃ (S-078)
 
 | CDX-7-2
-| `ConvertToMarkdownTaskTest` chaîné (sortie réelle `ExtractBookStructureTask`). ~5 unit.
-| ✅ TERMINÉ (S-090)
+| `ConvertToMarkdownTaskTest` chaÃ®nÃ© (sortie rÃ©elle `ExtractBookStructureTask`). ~5 unit.
+| â TERMINÃ (S-090)
 
 | CDX-7-3
-| `SemanticChunkerTest` (extrait de `ChunkDocumentTask`). `SemanticChunker` object pur extrait (pattern CDX-7-1 `TypographicAnalyzer`), `ChunkDocumentTask` délègue (-153 lignes). Constat #7 documenté : `CodexPipelineTask.chunkMd` duplicate simplifié, unification différée (casserait IDs chunks → pgvector orphelins). 7 unit.
-| ✅ TERMINÉ (S-091)
+| `SemanticChunkerTest` (extrait de `ChunkDocumentTask`). `SemanticChunker` object pur extrait (pattern CDX-7-1 `TypographicAnalyzer`), `ChunkDocumentTask` dÃ©lÃ¨gue (-153 lignes). Constat #7 documentÃ© : `CodexPipelineTask.chunkMd` duplicate simplifiÃ©, unification diffÃ©rÃ©e (casserait IDs chunks â pgvector orphelins). 7 unit.
+| â TERMINÃ (S-091)
 
 | CDX-7-4
 | `CodexPipelineIntegrationTest` E2E PDF canonique `office/books-collection/`. `@Tag("integration")` + `assumeTrue`. ~3 tests integration.
-| ✅ TERMINÉ (S-092)
+| â TERMINÃ (S-092)
 |===
 
 '''
-== ✅ EPIC CDX-UNIFY — Unification constat #7 (chunkMd → SemanticChunker) — Cadrage S-093 — TERMINÉ S-093
+== â EPIC CDX-UNIFY â Unification constat #7 (chunkMd â SemanticChunker) â Cadrage S-093 â TERMINÃ S-093
 
 _Source_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` constat #7 (S-077).
 _Doc cadrage_ : `CADRAGE_EPIC_CDX_UNIFY.adoc` (S-093).
 _Pattern_ : gouvernance pure S-057/S-063.
 
 Constat #7 : `CodexPipelineTask.chunkMd` (lignes 364-396) duplicate
-simplifié de `SemanticChunker.chunk()`. L'audit S-093 infirme l'hypothèse
-de risque S-091 ("pgvector orphelins") : `chunkMd` est éphémère
+simplifiÃ© de `SemanticChunker.chunk()`. L'audit S-093 infirme l'hypothÃ¨se
+de risque S-091 ("pgvector orphelins") : `chunkMd` est Ã©phÃ©mÃ¨re
 (log-only), hors circuit pgvector. Le chemin pgvector passe par
-`ChunkDocumentTask` → `SemanticChunker.chunk()` (depuis S-091).
-L'unification est un refactor sécuritaire.
+`ChunkDocumentTask` â `SemanticChunker.chunk()` (depuis S-091).
+L'unification est un refactor sÃ©curitaire.
 
 [cols="1,3,2,1", options="header"]
 |===
 | US | Description | Statut | Pts
 
 | CDX-UNIFY-0
-| Cadrage EPIC (gouvernance pure, zéro code). Audit infirme hypothèse de risque S-091 : `chunkMd` éphémère log-only, hors circuit pgvector. 5 constats, 8 décisions archi. Doc `CADRAGE_EPIC_CDX_UNIFY.adoc`.
-| ✅ TERMINÉ (S-093)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code). Audit infirme hypothÃ¨se de risque S-091 : `chunkMd` Ã©phÃ©mÃ¨re log-only, hors circuit pgvector. 5 constats, 8 dÃ©cisions archi. Doc `CADRAGE_EPIC_CDX_UNIFY.adoc`.
+| â TERMINÃ (S-093)
 | 1
 
 | CDX-UNIFY-1
-| Refactor délégation : characterization test `CodexPipelineChunkingTest` (verrouille output AsciiDoc + log "chunks" sur PDF synthétique) → GREEN avec `chunkMd` actuel → REFACTOR (remplacer `chunkMd` par `SemanticChunker.chunk()` ligne 123, supprimer méthode `chunkMd` lignes 364-396 -33 lignes). ~5-7 unit/characterization tests. `check` VERT. Baby-step TDD strict RED → GREEN → REFACTOR.
-| ✅ TERMINÉ (S-093)
+| Refactor dÃ©lÃ©gation : characterization test `CodexPipelineChunkingTest` (verrouille output AsciiDoc + log "chunks" sur PDF synthÃ©tique) â GREEN avec `chunkMd` actuel â REFACTOR (remplacer `chunkMd` par `SemanticChunker.chunk()` ligne 123, supprimer mÃ©thode `chunkMd` lignes 364-396 -33 lignes). ~5-7 unit/characterization tests. `check` VERT. Baby-step TDD strict RED â GREEN â REFACTOR.
+| â TERMINÃ (S-093)
 | 2
 
 | CDX-UNIFY-2
-| Cucumber BDD `codex_pipeline_unified_chunking.feature` 3 scénarios `@pipeline @unify` (PDF synthétique Apache → output OSS/ + log chunks, PDF copyright → office/ + log chunks, routing disabled → outputFile + log chunks) + runner dédié `CodexPipelineUnifyCucumberRunner` (pattern S-082) + tâche `cucumberTestPipelineUnify` câblée `build.gradle.kts`. Baby-step BDD strict RED → GREEN → REFACTOR. Pure BDD.
-| ✅ TERMINÉ (S-093)
+| Cucumber BDD `codex_pipeline_unified_chunking.feature` 3 scÃ©narios `@pipeline @unify` (PDF synthÃ©tique Apache â output OSS/ + log chunks, PDF copyright â office/ + log chunks, routing disabled â outputFile + log chunks) + runner dÃ©diÃ© `CodexPipelineUnifyCucumberRunner` (pattern S-082) + tÃ¢che `cucumberTestPipelineUnify` cÃ¢blÃ©e `build.gradle.kts`. Baby-step BDD strict RED â GREEN â REFACTOR. Pure BDD.
+| â TERMINÃ (S-093)
 | 2
 |===
 
 *Total* : ~5 pts (3 US)
 
 '''
-== ✅ EPIC CB-STORE-UNIFY — Consolidation `codebase.rag.VectorStore` JDBC legacy — ✅ CADUQUE (S-206)
+== â EPIC CB-STORE-UNIFY â Consolidation `codebase.rag.VectorStore` JDBC legacy â â CADUQUE (S-206)
 
-_Statut_ : ✅ CADUQUE (S-206 — audit pré-coding révèle deux stores
-légitimes servent des domaines sémantiquement distincts : corpus
+_Statut_ : â CADUQUE (S-206 â audit prÃ©-coding rÃ©vÃ¨le deux stores
+lÃ©gitimes servent des domaines sÃ©mantiquement distincts : corpus
 documentaire codex vs code source workspace. Cadrage initial trop
-simpliste. Hardening ciblé `initSchema()` non-destructeur + `clean()`
-test-only appliqué côté Queens/codebase-gradle).
-_Source_ : décision archi S-097 (consolidation JDBC legacy HORS SCOPE
-de CDX-RAG-SOCLE, reportée à un EPIC futur dédié).
+simpliste. Hardening ciblÃ© `initSchema()` non-destructeur + `clean()`
+test-only appliquÃ© cÃ´tÃ© Queens/codebase-gradle).
+_Source_ : dÃ©cision archi S-097 (consolidation JDBC legacy HORS SCOPE
+de CDX-RAG-SOCLE, reportÃ©e Ã  un EPIC futur dÃ©diÃ©).
 _Pattern_ : gouvernance pure S-057/S-063 + baby-step TDD strict.
 
 === Contexte
 
-Après la migration `RagVectorStore` (RAG-1→4) vers `codebase.store`,
-deux stores coexistent côté codebase :
+AprÃ¨s la migration `RagVectorStore` (RAG-1â4) vers `codebase.store`,
+deux stores coexistent cÃ´tÃ© codebase :
 
-. `codebase.store.RagVectorStore` (R2DBC, migré verbatim depuis
-   `codex.store.CodexVectorStore` — socle canonique, tables pgvector
-   `codex_documents`/`codex_chunks` inchangées).
-. `codebase.rag.VectorStore` (JDBC legacy, schéma `documents`/`chunks`,
-   `initSchema` DROP CASCADE destructif — ancêtre P0 précédant la
-   montée de codebase N1).
+. `codebase.store.RagVectorStore` (R2DBC, migrÃ© verbatim depuis
+   `codex.store.CodexVectorStore` â socle canonique, tables pgvector
+   `codex_documents`/`codex_chunks` inchangÃ©es).
+. `codebase.rag.VectorStore` (JDBC legacy, schÃ©ma `documents`/`chunks`,
+   `initSchema` DROP CASCADE destructif â ancÃªtre P0 prÃ©cÃ©dant la
+   montÃ©e de codebase N1).
 
-Le store JDBC legacy était perçu comme un risque technique : DROP CASCADE
-destructif, schéma divergent, double surface de maintenance. L'EPIC
+Le store JDBC legacy Ã©tait perÃ§u comme un risque technique : DROP CASCADE
+destructif, schÃ©ma divergent, double surface de maintenance. L'EPIC
 CB-STORE-UNIFY devait consolider les deux en supprimant le store JDBC
-legacy après migration des éventuels consommateurs résiduels vers
+legacy aprÃ¨s migration des Ã©ventuels consommateurs rÃ©siduels vers
 `RagVectorStore`.
 
-=== Constats (audit S-206 pré-coding)
+=== Constats (audit S-206 prÃ©-coding)
 
-. Cadrage CB-STORE-UNIFY existant trop simpliste : prévoyait "remplacer les
-  appels par `searchBlocking` (API identique)" — faux. Les APIs sont très
-  différentes.
+. Cadrage CB-STORE-UNIFY existant trop simpliste : prÃ©voyait "remplacer les
+  appels par `searchBlocking` (API identique)" â faux. Les APIs sont trÃ¨s
+  diffÃ©rentes.
 . `RagVectorStore` (R2DBC socle) : `searchBlocking(query, topK)` seulement
-  — recherche sur corpus documentaire codex (tables
-  `codex_documents`/`codex_chunks`, métadonnées `section_path`,
+  â recherche sur corpus documentaire codex (tables
+  `codex_documents`/`codex_chunks`, mÃ©tadonnÃ©es `section_path`,
   `heading_level`, `source_document`).
 . `VectorStore` legacy (JDBC, `codebase.rag`) : `initSchema`,
   `ensureSchema`, `insertDocument`, `updateEmbedding`, `fetchAllChunks`,
-  `querySimilar`, `countDocuments`, `countChunks`, `findByPackage` —
+  `querySimilar`, `countDocuments`, `countChunks`, `findByPackage` â
   ingestion + query du code source du workspace (tables `documents`/
-  `chunks`, métadonnées `package_name`, `class_name`, `repo_name`, filtre
+  `chunks`, mÃ©tadonnÃ©es `package_name`, `class_name`, `repo_name`, filtre
   `fileExtension`).
-. Consommateurs profonds côté Queens : `OcrIngestTask`,
+. Consommateurs profonds cÃ´tÃ© Queens : `OcrIngestTask`,
   `MultiChannelContextGraph` (utilise les deux stores), `KoogAugmentedContextGraph`,
   `KoogPlanningOrchestrator`, `VectorQueryService`, `EmbeddingPipeline`,
-  `PgVectorConfig` + 7 fichiers tests/scénarios Cucumber.
-. Usage sémantiquement distinct : le legacy indexe le code source du
+  `PgVectorConfig` + 7 fichiers tests/scÃ©narios Cucumber.
+. Usage sÃ©mantiquement distinct : le legacy indexe le code source du
   workspace ; le socle indexe le corpus documentaire. Les fusionner
-  ferait perdre l'information sémantique.
+  ferait perdre l'information sÃ©mantique.
 
-=== Décision pilote (S-206)
+=== DÃ©cision pilote (S-206)
 
-Discussion pilote confirme l'architecture N2→N1 : codex (N2) ingère les
-data et les passe à codebase (N1) qui fait le RAG. Codebase fournit le
-contexte à codex. Flèche unique N2→N1, zéro dépendance circulaire. Les
-deux stores légitimes servent des domaines distincts (documents vs code
-source). La "consolidation" était un faux positif.
+Discussion pilote confirme l'architecture N2âN1 : codex (N2) ingÃ¨re les
+data et les passe Ã  codebase (N1) qui fait le RAG. Codebase fournit le
+contexte Ã  codex. FlÃ¨che unique N2âN1, zÃ©ro dÃ©pendance circulaire. Les
+deux stores lÃ©gitimes servent des domaines distincts (documents vs code
+source). La "consolidation" Ã©tait un faux positif.
 
-**Décision** : Clore CB-STORE-UNIFY comme CADUQUE. Le seul vrai risque
-résiduel — le `DROP TABLE ... CASCADE` destructif dans
-`VectorStore.initSchema()` — a été isolé en hardening mineur côté Queens
+**DÃ©cision** : Clore CB-STORE-UNIFY comme CADUQUE. Le seul vrai risque
+rÃ©siduel â le `DROP TABLE ... CASCADE` destructif dans
+`VectorStore.initSchema()` â a Ã©tÃ© isolÃ© en hardening mineur cÃ´tÃ© Queens
 (S-206 : `initSchema()` alias `ensureSchema()` non-destructeur, `clean()`
 test-only destructeur).
 
@@ -1180,274 +1180,275 @@ test-only destructeur).
 | US | Description | Statut | Pts
 
 | CB-STORE-UNIFY-0
-| Cadrage EPIC (gouvernance pure) — audit consommateurs résiduels de
-|   `codebase.rag.VectorStore`, mapping schéma `code-index` vs
+| Cadrage EPIC (gouvernance pure) â audit consommateurs rÃ©siduels de
+|   `codebase.rag.VectorStore`, mapping schÃ©ma `code-index` vs
 |   `codex_documents`/`codex_chunks`, plan de migration/cleanup.
-| ✅ TERMINÉ (S-105)
+| â TERMINÃ (S-105)
 | 1
 
 | CB-STORE-UNIFY-1
-| Migration des consommateurs résiduels vers `RagVectorStore` (API
+| Migration des consommateurs rÃ©siduels vers `RagVectorStore` (API
 |   identique `searchBlocking`). Characterization tests. Gate non-
-|   régression.
-| ✅ CADUQUE (S-206 — APIs très différentes, usages sémantiquement
-|  distincts, migration non-triviale aurait cassé l'indexation du code
+|   rÃ©gression.
+| â CADUQUE (S-206 â APIs trÃ¨s diffÃ©rentes, usages sÃ©mantiquement
+|  distincts, migration non-triviale aurait cassÃ© l'indexation du code
 |  source)
 | 2
 
 | CB-STORE-UNIFY-2
-| Suppression `codebase.rag.VectorStore` + schéma `code-index` (DROP
-|   CASCADE destructif retiré). `check` VERT codebase. Zéro régression.
-| ✅ CADUQUE (S-206 — store legacy légitime, domaine code source distinct.
-|  Hardening ciblé : `initSchema()` non-destructeur + `clean()` test-only)
+| Suppression `codebase.rag.VectorStore` + schÃ©ma `code-index` (DROP
+|   CASCADE destructif retirÃ©). `check` VERT codebase. ZÃ©ro rÃ©gression.
+| â CADUQUE (S-206 â store legacy lÃ©gitime, domaine code source distinct.
+|  Hardening ciblÃ© : `initSchema()` non-destructeur + `clean()` test-only)
 | 2
 
 | CB-STORE-UNIFY-3
-| Cucumber BDD — scénarios retrieval sur store unifié (fake in-memory).
+| Cucumber BDD â scÃ©narios retrieval sur store unifiÃ© (fake in-memory).
 |   Pure BDD.
-| ✅ CADUQUE (S-206 — pas de store unifié, deux stores légitimes distincts)
+| â CADUQUE (S-206 â pas de store unifiÃ©, deux stores lÃ©gitimes distincts)
 | 1
 |===
 
-*Total* : ~6 pts (4/4 US ✅ — EPIC CADUQUE. Hardening ciblé `initSchema()`
-non-destructeur appliqué côté Queens S-206).
+*Total* : ~6 pts (4/4 US â â EPIC CADUQUE. Hardening ciblÃ© `initSchema()`
+non-destructeur appliquÃ© cÃ´tÃ© Queens S-206).
 
 '''
-== ✅ EPIC CDX-OCR-CONTRACTS — Extraction du port OCR en artefact N0 `ocr-contracts` — Cadrage S-103, TERMINÉ S-104
+== â EPIC CDX-OCR-CONTRACTS â Extraction du port OCR en artefact N0 `ocr-contracts` â Cadrage S-103, TERMINÃ S-104
 
-_Source_ : décision S-102 (RAG-4 partiel — `libs.codex.plugin` conservé
-pour port OCR `codex.ocr.{OcrEngine,OcrRequest,OcrResult}` consommés par
+_Source_ : dÃ©cision S-102 (RAG-4 partiel â `libs.codex.plugin` conservÃ©
+pour port OCR `codex.ocr.{OcrEngine,OcrRequest,OcrResult}` consommÃ©s par
 `VisionOcrEngineAdapter` codebase).
 _Doc cadrage_ : `CADRAGE_EPIC_CDX_OCR_CONTRACTS.adoc`.
-_Pattern_ : gouvernance pure S-057/S-063 — zéro code modifié.
-_Portée_ : cross-borough MEMPHIS (N0) + Brooklyn (codex N2) + Queens (codebase N1).
+_Pattern_ : gouvernance pure S-057/S-063 â zÃ©ro code modifiÃ©.
+_PortÃ©e_ : cross-borough MEMPHIS (N0) + Brooklyn (codex N2) + Queens (codebase N1).
 
 === Constats (audit S-103)
 
 . 3 types purs constituent le port OCR cross-borough (`OcrEngine` fun
-  interface, `OcrRequest` data class, `OcrResult` data class) — aucune
-  dépendance Gradle/AGP.
-. Jackson helpers (`fromFile`/`writeTo`) polluent la pureté N0 — utilisés
-  uniquement en interne codex (DiskCacheStorage, tests), non consommés
+  interface, `OcrRequest` data class, `OcrResult` data class) â aucune
+  dÃ©pendance Gradle/AGP.
+. Jackson helpers (`fromFile`/`writeTo`) polluent la puretÃ© N0 â utilisÃ©s
+  uniquement en interne codex (DiskCacheStorage, tests), non consommÃ©s
   par codebase.
-. Deux interfaces `OcrEngine` coexistent (codex.ocr vs codebase.ocr) —
-  confusion nominative, signatures différentes.
-. Surface API consommée par codebase : minimale (1 fichier prod + 1 test,
+. Deux interfaces `OcrEngine` coexistent (codex.ocr vs codebase.ocr) â
+  confusion nominative, signatures diffÃ©rentes.
+. Surface API consommÃ©e par codebase : minimale (1 fichier prod + 1 test,
   3 imports, constructor + fields only).
-. Surface API consommée par codex : interne (même package, 9 imports
+. Surface API consommÃ©e par codex : interne (mÃªme package, 9 imports
   CollectOcrTask, tests).
-. MEMPHIS a déjà 8 artefacts N0 — pattern établi (runtime-contracts).
+. MEMPHIS a dÃ©jÃ  8 artefacts N0 â pattern Ã©tabli (runtime-contracts).
 
-=== Décisions clés
+=== DÃ©cisions clÃ©s
 
-. Nouvel artefact N0 `ocr-contracts` (9e MEMPHIS) — package `contracts.ocr`.
+. Nouvel artefact N0 `ocr-contracts` (9e MEMPHIS) â package `contracts.ocr`.
   3 types purs sans Jackson helpers.
-. Jackson helpers restent côté codex (extension functions).
-. Backward compat via typealiases (`codex.ocr.OcrEngine` →
+. Jackson helpers restent cÃ´tÃ© codex (extension functions).
+. Backward compat via typealiases (`codex.ocr.OcrEngine` â
   `contracts.ocr.OcrEngine`).
 . codebase bascule directe (3 imports) + retrait `libs.codex.plugin`.
-. Publication `ocr-contracts:0.0.1` Central + bump codex 0.0.5 → 0.0.6.
+. Publication `ocr-contracts:0.0.1` Central + bump codex 0.0.5 â 0.0.6.
 
 [cols="1,3,2,1", options="header"]
 |===
 | US | Description | Statut | Pts
 
 | CDX-OCR-CONTRACTS-0
-| Cadrage EPIC (gouvernance pure, zéro code)
-| ✅ TERMINÉ (S-103)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code)
+| â TERMINÃ (S-103)
 | 1
 
 | CDX-OCR-CONTRACTS-1
-| MEMPHIS — artefact `ocr-contracts` : module standalone pattern
+| MEMPHIS â artefact `ocr-contracts` : module standalone pattern
   `runtime-contracts`. 3 types purs package `contracts.ocr`. 14 unit VERT.
   Publication `ocr-contracts:0.0.1` Central (bundle `0d81da46`) + BOM 0.0.26
   Central (bundle `43e7da4c`).
-| ✅ TERMINÉ (S-104)
+| â TERMINÃ (S-104)
 | 2
 
 | CDX-OCR-CONTRACTS-2
-| codex — typealiases + extension functions : dep `ocr-contracts` ajoutée.
-  `codex.ocr.*` → `typealias contracts.ocr.*` (@file:JvmName). Jackson helpers
+| codex â typealiases + extension functions : dep `ocr-contracts` ajoutÃ©e.
+  `codex.ocr.*` â `typealias contracts.ocr.*` (@file:JvmName). Jackson helpers
   extraits (`OcrRequestJson`/`OcrResultJson`). `check` VERT 679 tests 0 FAIL.
-  Bump codex-plugin 0.0.6 publié Central.
-| ✅ TERMINÉ (S-104)
+  Bump codex-plugin 0.0.6 publiÃ© Central.
+| â TERMINÃ (S-104)
 | 2
 
 | CDX-OCR-CONTRACTS-3
-| codebase — bascule imports + retrait dépendance :
-  `VisionOcrEngineAdapter` + test : 3 imports → `contracts.ocr.*`.
+| codebase â bascule imports + retrait dÃ©pendance :
+  `VisionOcrEngineAdapter` + test : 3 imports â `contracts.ocr.*`.
   Retrait `implementation(libs.codex.plugin)`. `grep "import codex\."` =
-  zéro. Gates : adapter 4/4 + boundary 2/2 + cucumber @ocr-contracts 5/5 PASSED.
-  **RAG-4 final — l'inversion N1→N2 est totalement morte.**
-| ✅ TERMINÉ (S-104)
+  zÃ©ro. Gates : adapter 4/4 + boundary 2/2 + cucumber @ocr-contracts 5/5 PASSED.
+  **RAG-4 final â l'inversion N1âN2 est totalement morte.**
+| â TERMINÃ (S-104)
 | 1
 
 | CDX-OCR-CONTRACTS-4
-| Validation end-to-end du contrat N0 — couverte par les suites existantes :
-  codex `@ocr-boundary` 3 scénarios via typealiases + codebase
-  `@ocr-contracts` 5 scénarios via N0 direct. Zéro nouveau scénario
-  (Économie d'Encre).
-| ✅ TERMINÉ (S-104)
+| Validation end-to-end du contrat N0 â couverte par les suites existantes :
+  codex `@ocr-boundary` 3 scÃ©narios via typealiases + codebase
+  `@ocr-contracts` 5 scÃ©narios via N0 direct. ZÃ©ro nouveau scÃ©nario
+  (Ãconomie d'Encre).
+| â TERMINÃ (S-104)
 | 1
 
 |===
 
-*Total* : ~7 pts — **EPIC TERMINÉ 5/5 US (S-104). RAG-SOCLE clôturé (RAG-4 final).**
+*Total* : ~7 pts â **EPIC TERMINÃ 5/5 US (S-104). RAG-SOCLE clÃ´turÃ© (RAG-4 final).**
 
 '''
-== 🟡 Vision — Codex = READ (acquisition documentaire), RAG → codebase N1
+== ð¡ Vision â Codex = READ (acquisition documentaire), RAG â codebase N1
 
-_Décision de gouvernance_ : 2026-08-24 (session 100 — clarification
+_DÃ©cision de gouvernance_ : 2026-08-24 (session 100 â clarification
 vision post-CDX-OCR-3).
 
 === Clarification
 
-Avant la clarification, codex était positionné comme `READ + RAG` —
-socle documentaire ET hub de contexte augmenté. La vision correcte
-(actée par les EPICs CDX-OCR-BOUNDARY + CDX-RAG-SOCLE) est :
+Avant la clarification, codex Ã©tait positionnÃ© comme `READ + RAG` â
+socle documentaire ET hub de contexte augmentÃ©. La vision correcte
+(actÃ©e par les EPICs CDX-OCR-BOUNDARY + CDX-RAG-SOCLE) est :
 
 ----
-codex (Brooklyn N2)      = READ pur (acquisition PDF/EPUB → corpus + chunks)
-codebase (Queens N1)     = socle RAG (store vectoriel, contexte augmenté)
-création de contenu       = points d'entrée qui consomment le RAG via codebase
+codex (Brooklyn N2)      = READ pur (acquisition PDF/EPUB â corpus + chunks)
+codebase (Queens N1)     = socle RAG (store vectoriel, contexte augmentÃ©)
+crÃ©ation de contenu       = points d'entrÃ©e qui consomment le RAG via codebase
   document, plantuml, slider, bakery, hyperframes, training, capsule
 ----
 
-Le RAG (store vectoriel, hub de contexte augmenté) appartient à
-**codebase**, pas à codex. Codex est un producteur de corpus (PDF/EPUB →
-AsciiDoc → chunks), pas un hub de contexte. Les briques de création de
+Le RAG (store vectoriel, hub de contexte augmentÃ©) appartient Ã 
+**codebase**, pas Ã  codex. Codex est un producteur de corpus (PDF/EPUB â
+AsciiDoc â chunks), pas un hub de contexte. Les briques de crÃ©ation de
 contenu sont les consommateurs du RAG, et elles l'atteignent via
-codebase N1 — jamais directement via codex.
+codebase N1 â jamais directement via codex.
 
 === Implications
 
-. `AGENT.adoc` règle 4 : `Codex est le contrat` → `Codex est le contrat
-  READ` + paragraphe RAG appartient à codebase. ✅ FAIT S-100.
-. `AGENT.adoc` règle 4bis : `IMPORTABLE par runner-gradle → contexte
-  augmenté via codebase N1`. `Codex = READ, Document = WRITE + PUBLISH.
-  Le RAG est actionné par codebase N1, pas par codex`. ✅ FAIT S-100.
-. `AGENT.adoc` Mission : reformulée `produire le corpus qui alimente
+. `AGENT.adoc` rÃ¨gle 4 : `Codex est le contrat` â `Codex est le contrat
+  READ` + paragraphe RAG appartient Ã  codebase. â FAIT S-100.
+. `AGENT.adoc` rÃ¨gle 4bis : `IMPORTABLE par runner-gradle â contexte
+  augmentÃ© via codebase N1`. `Codex = READ, Document = WRITE + PUBLISH.
+  Le RAG est actionnÃ© par codebase N1, pas par codex`. â FAIT S-100.
+. `AGENT.adoc` Mission : reformulÃ©e `produire le corpus qui alimente
   le RAG`. `collectIngest`/`collectRetrieve`/`generateCompositeContext`
-  marqués thin wrappers délégant au socle codebase après RAG-3. ✅ FAIT
+  marquÃ©s thin wrappers dÃ©lÃ©gant au socle codebase aprÃ¨s RAG-3. â FAIT
   S-100.
-. `INDEX.adoc` en-tête + règle 7 alignés. ✅ FAIT S-100.
+. `INDEX.adoc` en-tÃªte + rÃ¨gle 7 alignÃ©s. â FAIT S-100.
 . AGENTS.adoc racine + configuration/AGENTS.adoc : table boroughs
-  Brooklyn + chaîne de valeur + description New Orleans (document)
-  alignés. ✅ FAIT S-100 (jardin secret, hors git repo).
+  Brooklyn + chaÃ®ne de valeur + description New Orleans (document)
+  alignÃ©s. â FAIT S-100 (jardin secret, hors git repo).
 
 === EPICs portant cette vision
 
-. **CDX-OCR-BOUNDARY** (S-096→S-101) : OCR software = codex / OCR IA =
+. **CDX-OCR-BOUNDARY** (S-096âS-101) : OCR software = codex / OCR IA =
   codebase. Codex ne contient plus de moteur IA, client HTTP Ollama,
-  ni config IA. ✅ TERMINÉ 4/4 US.
-. **CDX-RAG-SOCLE** (S-097→S-104) : store vectoriel migre de
-  `codex.store` vers `codebase.store`. Inversion N1→N2 morte
-  (RAG-4 final S-104 via artefact N0 `ocr-contracts`). ✅ TERMINÉ 6/6 US.
-. **CB-STORE-UNIFY** (✅ CADUQUE S-206) : consolidation
-  `codebase.rag.VectorStore` JDBC legacy — clos comme CADUQUE (deux
-  stores légitimes servent des domaines sémantiquement distincts :
-  corpus documentaire codex vs code source workspace). Hardening ciblé
-  `initSchema()` non-destructeur appliqué côté Queens S-206.
+  ni config IA. â TERMINÃ 4/4 US.
+. **CDX-RAG-SOCLE** (S-097âS-104) : store vectoriel migre de
+  `codex.store` vers `codebase.store`. Inversion N1âN2 morte
+  (RAG-4 final S-104 via artefact N0 `ocr-contracts`). â TERMINÃ 6/6 US.
+. **CB-STORE-UNIFY** (â CADUQUE S-206) : consolidation
+  `codebase.rag.VectorStore` JDBC legacy â clos comme CADUQUE (deux
+  stores lÃ©gitimes servent des domaines sÃ©mantiquement distincts :
+  corpus documentaire codex vs code source workspace). Hardening ciblÃ©
+  `initSchema()` non-destructeur appliquÃ© cÃ´tÃ© Queens S-206.
 
 '''
-== ✅ EPIC CROSS-DOC-BOOK — BDD cross-borough Codex→Document Pipeline ✅ TERMINÉ (S-210, 3/3 US)
+== â EPIC CROSS-DOC-BOOK â BDD cross-borough CodexâDocument Pipeline â TERMINÃ (S-210, 3/3 US)
 
 _Source_ : cadrage S-210 (`CADRAGE_EPIC_CROSS_DOC_BOOK.adoc`).
 _Pattern_ : gouvernance pure S-057/S-063 + baby-step BDD strict.
-_Portée_ : cross-borough Brooklyn (codex KDoc) + New Orleans (document Cucumber).
+_PortÃ©e_ : cross-borough Brooklyn (codex KDoc) + New Orleans (document Cucumber).
 
-Le pont N2↔N2 entre codex et document est le filesystem
-(`%03d-%s.adoc`). Le contrat fonctionne mais n'est jamais validé en
+Le pont N2âN2 entre codex et document est le filesystem
+(`%03d-%s.adoc`). Le contrat fonctionne mais n'est jamais validÃ© en
 BDD end-to-end. Cet EPIC ajoute des tests Cucumber qui garantissent
-la contractualité du flow `collectOcr → assembleBook`.
+la contractualitÃ© du flow `collectOcr â assembleBook`.
 
 [cols="1,5,2,1", options="header"]
 |===
 | US | Description | Statut | Pts
 
 | CROSS-DOC-BOOK-0
-| Cadrage EPIC (gouvernance pure, zéro code). 6 constats, 8 décisions.
-| ✅ TERMINÉ (S-210)
+| Cadrage EPIC (gouvernance pure, zÃ©ro code). 6 constats, 8 dÃ©cisions.
+| â TERMINÃ (S-210)
 | 1
 
 | CROSS-DOC-BOOK-1
-| Cucumber BDD `cross_borough_book.feature` — scénarios `@cross-borough @book-pipeline`
-  (pages assemblées, tri PageOrder, dégradé silencieux, formats non-adoc ignorés).
-  Runner dédié `CrossBoroughCucumberRunner` + steps `CrossBoroughSteps`.
-  Baby-step BDD strict RED → GREEN → REFACTOR.
-| ✅ TERMINÉ (S-210)
+| Cucumber BDD `cross_borough_book.feature` â scÃ©narios `@cross-borough @book-pipeline`
+  (pages assemblÃ©es, tri PageOrder, dÃ©gradÃ© silencieux, formats non-adoc ignorÃ©s).
+  Runner dÃ©diÃ© `CrossBoroughCucumberRunner` + steps `CrossBoroughSteps`.
+  Baby-step BDD strict RED â GREEN â REFACTOR.
+| â TERMINÃ (S-210)
 | 3
 
 | CROSS-DOC-BOOK-2
-| Codex — KDoc clarification `CollectOcrTask.outputDir` (format `%03d-%s.adoc`
-  documenté comme contrat formel N2↔N2, `@see document.BookAssembler`).
-| ✅ TERMINÉ (S-210)
+| Codex â KDoc clarification `CollectOcrTask.outputDir` (format `%03d-%s.adoc`
+  documentÃ© comme contrat formel N2âN2, `@see document.BookAssembler`).
+| â TERMINÃ (S-210)
 | 1
 
 |===
 
 *Total* : ~5 pts (3 US)
 '''
-== ✅ EPIC MEM-CAT-ROLLOUT — Adoption version catalog workspace (S-028, cross-borough MEMPHIS) — TERMINÉ 6/6
+== â EPIC MEM-CAT-ROLLOUT â Adoption version catalog workspace (S-028, cross-borough MEMPHIS) â TERMINÃ 6/6
 
-_Origine : demande pilote S-028 (workspace-bom) — généralisation du pattern
-version catalog prouvé par le pilote bakery (S-208). Référentiel :
+_Origine : demande pilote S-028 (workspace-bom) â gÃ©nÃ©ralisation du pattern
+version catalog prouvÃ© par le pilote bakery (S-208). RÃ©fÃ©rentiel :
 `workspace-bom/BACKLOG.adoc`._
 
-*Progression codex* : ROLLOUT-2 ✅ (S-211, pin ws 0.0.30). S-213 : pilotage
-ROLLOUT-6 readme-gradle ✅ côté Chiraq (garde 3/3, check 83/0, mavenLocal
-VERT — entrée catalog Central 0.0.31 présente). S-214 : ROLLOUT-6
-graphify-gradle ✅ (garde 3/3, pin ws 0.0.33, version dérivée) + bump
-graphify 0.0.3 propagé MEMPHIS-first (BOM 0.0.33 + catalog 0.0.33
-mavenLocal) → codex réaligné (platform pin 0.0.33, guards 3/3) → bakery
-migré (imports graphify.model canonique). S-218 : pin codex réaligné
-0.0.39 → 0.0.43 (garde publication attrapée, drift MEMPHIS S-217). S-220 :
-pin 0.0.44 → 0.0.45/0.0.46 (releases 0.0.8 + 0.0.9 corrective). S-222 : pin
-0.0.46 → 0.0.47 (publication 0.0.10). Ordre 6 dashboard ✅ TERMINÉ S-215
-(dashboard-plugin 0.0.1 Central + entrée catalog 0.0.34).
+*Progression codex* : ROLLOUT-2 â (S-211, pin ws 0.0.30). S-213 : pilotage
+ROLLOUT-6 readme-gradle â cÃ´tÃ© Chiraq (garde 3/3, check 83/0, mavenLocal
+VERT â entrÃ©e catalog Central 0.0.31 prÃ©sente). S-214 : ROLLOUT-6
+graphify-gradle â (garde 3/3, pin ws 0.0.33, version dÃ©rivÃ©e) + bump
+graphify 0.0.3 propagÃ© MEMPHIS-first (BOM 0.0.33 + catalog 0.0.33
+mavenLocal) â codex rÃ©alignÃ© (platform pin 0.0.33, guards 3/3) â bakery
+migrÃ© (imports graphify.model canonique). S-218 : pin codex rÃ©alignÃ©
+0.0.39 â 0.0.43 (garde publication attrapÃ©e, drift MEMPHIS S-217). S-220 :
+pin 0.0.44 â 0.0.45/0.0.46 (releases 0.0.8 + 0.0.9 corrective). S-222 : pin
+0.0.46 â 0.0.47 (publication 0.0.10). Ordre 6 dashboard â TERMINÃ S-215
+(dashboard-plugin 0.0.1 Central + entrÃ©e catalog 0.0.34).
 
-=== US-ROLLOUT-2 — Pin workspace-catalog + version dérivée + platform 0.0.30
+=== US-ROLLOUT-2 â Pin workspace-catalog + version dÃ©rivÃ©e + platform 0.0.30
 
 *Priorite* : P2
 *EPIC* : MEM-CAT-ROLLOUT
 *Estimation* : 3 pts
-*Statut* : ✅ TERMINÉ (S-029 — garde 3/3, check 754 tests 0 FAIL, mavenLocal VERT POM 0.0.6/platform 0.0.30)
+*Statut* : â TERMINÃ (S-029 â garde 3/3, check 754 tests 0 FAIL, mavenLocal VERT POM 0.0.6/platform 0.0.30)
 
 .Valeur
-Version du plugin depuis la source unique de vérité (`ws.versions.*`)
-— élimine les bumps éparpillés cross-borough.
+Version du plugin depuis la source unique de vÃ©ritÃ© (`ws.versions.*`)
+â Ã©limine les bumps Ã©parpillÃ©s cross-borough.
 
-.Critères d'acceptation
+.CritÃ¨res d'acceptation
 - [x] `codex-plugin/settings.gradle.kts` : `create("ws") { from("education.cccp:workspace-catalog:0.0.30") }` (pin unique D4)
-- [x] `build.gradle.kts` : `version = ws.versions.codex.plugin.get()` (version dérivée D3 — remplace la dérivation toml local `libs.versions.codex.plugin`)
-- [x] platform `workspace-bom` pin 0.0.26 → 0.0.30
-- [x] Garde `CodexPluginPublicationTest` 3/3 (RED → GREEN — id inline `education.cccp.codex` déclaré dans build.gradle.kts, pas le toml)
-- [x] Gate : `./gradlew check` VERT — 754 tests 0 FAIL (baseline S-104 679 + 75 tests postérieurs, 0 régression)
-- [x] `publishToMavenLocal` VERT — POM `0.0.6` + platform `0.0.30` vérifiés
-- [x] Baby-step TDD : test hygiène version dérivée d'abord (pattern bakery S-026)
+- [x] `build.gradle.kts` : `version = ws.versions.codex.plugin.get()` (version dÃ©rivÃ©e D3 â remplace la dÃ©rivation toml local `libs.versions.codex.plugin`)
+- [x] platform `workspace-bom` pin 0.0.26 â 0.0.30
+- [x] Garde `CodexPluginPublicationTest` 3/3 (RED â GREEN â id inline `education.cccp.codex` dÃ©clarÃ© dans build.gradle.kts, pas le toml)
+- [x] Gate : `./gradlew check` VERT â 754 tests 0 FAIL (baseline S-104 679 + 75 tests postÃ©rieurs, 0 rÃ©gression)
+- [x] `publishToMavenLocal` VERT â POM `0.0.6` + platform `0.0.30` vÃ©rifiÃ©s
+- [x] Baby-step TDD : test hygiÃ¨ne version dÃ©rivÃ©e d'abord (pattern bakery S-026)
 
 '''
 
-== Session 238 — CNV-17 (JitPack canal unique)
+== Session 238 â CNV-17 (JitPack canal unique)
 
-_Note de gouvernance (aucune US créée)._ Décision pilote S-045 : JitPack devient
+_Note de gouvernance (aucune US crÃ©Ã©e)._ DÃ©cision pilote S-045 : JitPack devient
 le **canal unique** des artefacts publics `education.cccp` (`foundry/private/**`
-et `office/**` exclus) — un artefact = un canal = un nom = une version. Le
-borough est aligné sur le N0 `workspace-bom 0.0.136` et
-`conventions-plugin 0.0.17` : `codebase-plugin` et contrats N0 en coordonnées
-JitPack `0.0.136`, plateforme BOM JitPack, `CodexPluginPublicationTest` aligné,
-version injectée `ws.versions.workspace.bom`. CI verte `43474991765` (commit
-`d9409201`). Zéro bump, zéro publication. Rapport
+et `office/**` exclus) â un artefact = un canal = un nom = une version. Le
+borough est alignÃ© sur le N0 `workspace-bom 0.0.136` et
+`conventions-plugin 0.0.17` : `codebase-plugin` et contrats N0 en coordonnÃ©es
+JitPack `0.0.136`, plateforme BOM JitPack, `CodexPluginPublicationTest` alignÃ©,
+version injectÃ©e `ws.versions.workspace.bom`. CI verte `43474991765` (commit
+`d9409201`). ZÃ©ro bump, zÃ©ro publication. Rapport
 `.agents/sessions/238-cnv-17-jitpack-channel.adoc`. EPIC transversal :
 `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
 
-== Session 241 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
+== Session 241 â GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
 
-_Note de gouvernance (aucune US créée)._ Rollout du canal (GBL-014-5) :
+_Note de gouvernance (aucune US crÃ©Ã©e)._ Rollout du canal (GBL-014-5) :
 `settings.gradle.kts` (racine + `codex-plugin`) conditionnels sur `-Pchannel`
-(défaut `jitpack`) — dépôt JitPack + shim `useModule(...)` seulement en
+(dÃ©faut `jitpack`) â dÃ©pÃ´t JitPack + shim `useModule(...)` seulement en
 `jitpack` ; `ci/run.sh` passe `-Pchannel`. GBL-014-4 : shim conventions `0.0.19`
-et hygiène du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
-`cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1).
-**✅ TERMINÉ (S-241)** — CI `Test` verte sur les 5 commits. Rapport
+et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
+`cccp-ci-base` re-pinÃ©e `sha256:03ead378â¦` (Node 26.13.1).
+**â TERMINÃ (S-241)** â CI `Test` verte sur les 5 commits. Rapport
 `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
+**OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.
