@@ -1,13 +1,15 @@
+import build.CucumberTaskSpec
 import org.gradle.plugin.compatibility.compatibility
 
 plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.23"
-    id("education.cccp.build.publishing") version "0.0.23"
-    id("education.cccp.build.lint") version "0.0.23"
-    id("education.cccp.build.kover") version "0.0.23"
+    id("education.cccp.build.gradle-plugin") version "0.0.24"
+    id("education.cccp.build.publishing") version "0.0.24"
+    id("education.cccp.build.lint") version "0.0.24"
+    id("education.cccp.build.kover") version "0.0.24"
+    id("education.cccp.build.cucumber") version "0.0.24"
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
@@ -218,272 +220,103 @@ koverConventions {
 // their coverage is not counted by Kover.
 // Upgrade to Kover 1.x+ for offline instrumentation support (when released).
 
-// ── CDX-5-3 — Dedicated Cucumber runner for licence routing (pattern S-082) ─────
-// Scoped to CodexLicenceCucumberRunner so only codex_export_routed.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestLicence") {
-    group = "verification"
-    description = "Runs the codex_export_routed.feature Cucumber suite (CDX-5-3 licence routing)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexLicenceCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_export_routed.feature")
-    systemProperty("cucumber.filter.tags", "@licence and @routing and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
+// ── CNV-19.2 — focused Cucumber runners, declarative (one spec per suite) ──────
+// The `cucumber` convention registers each runner with the standard classpath,
+// JUnit Platform (Cucumber engine only), runner filter, feature path and tags.
+// `registerBaseTask = false`: codex only needs the focused runners (the full
+// suite is exercised by the dedicated shards), not an aggregate `cucumberTest`.
+cucumberConventions {
+    registerBaseTask = false
+    additionalTasks =
+        listOf(
+            CucumberTaskSpec(
+                name = "cucumberTestLicence",
+                runnerClass = "codex.bdd.CodexLicenceCucumberRunner",
+                features = listOf("src/test/resources/features/codex_export_routed.feature"),
+                tags = listOf("@licence", "@routing", "not @wip", "not @integration"),
+                description = "Runs the codex_export_routed.feature Cucumber suite (CDX-5-3 licence routing)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestOntology",
+                runnerClass = "codex.bdd.CodexOntologyCucumberRunner",
+                features = listOf("src/test/resources/features/codex_derive_ontology.feature"),
+                tags = listOf("@ontology", "@derivation", "not @wip", "not @integration"),
+                description = "Runs the codex_derive_ontology.feature Cucumber suite (CDX-3-3 ontology derivation)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestEnrichment",
+                runnerClass = "codex.bdd.CodexEnrichmentCucumberRunner",
+                features = listOf("src/test/resources/features/codex_enrich_json_ldd.feature"),
+                tags = listOf("@enrichment", "not @wip", "not @integration"),
+                description = "Runs the codex_enrich_json_ldd.feature Cucumber suite (CDX-4-4 enrichment)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestPipelineRouting",
+                runnerClass = "codex.bdd.CodexLicencePipelineCucumberRunner",
+                features = listOf("src/test/resources/features/codex_licence_routing.feature"),
+                tags = listOf("@licence", "@routing", "not @wip", "not @integration"),
+                description = "Runs the codex_licence_routing.feature Cucumber suite (CDX-6-3 pipeline routing)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestPipelineUnify",
+                runnerClass = "codex.bdd.CodexPipelineUnifyCucumberRunner",
+                features = listOf("src/test/resources/features/codex_pipeline_unified_chunking.feature"),
+                tags = listOf("@pipeline", "@unify", "not @wip", "not @integration"),
+                description = "Runs the codex_pipeline_unified_chunking.feature Cucumber suite (CDX-UNIFY-2)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestSessionMemory",
+                runnerClass = "codex.bdd.CodexSessionMemoryCucumberRunner",
+                features = listOf("src/test/resources/features/codex_session_memory.feature"),
+                tags = listOf("@session-memory", "not @wip", "not @integration"),
+                description = "Runs the codex_session_memory.feature Cucumber suite (CDX-RC-04-4 session memory)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestOcr",
+                runnerClass = "codex.bdd.CodexOcrCucumberRunner",
+                features = listOf("src/test/resources/features/ocr-pipeline.feature"),
+                tags = listOf("@ocr-boundary", "not @wip", "not @integration"),
+                description = "Runs the ocr-pipeline.feature @ocr-boundary Cucumber suite (CDX-OCR-4 boundary)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestOcrQuality",
+                runnerClass = "codex.bdd.CodexOcrQualityCucumberRunner",
+                features = listOf("src/test/resources/features/codex_ocr_quality.feature"),
+                tags = listOf("@ocr-quality", "not @wip", "not @integration"),
+                description = "Runs the codex_ocr_quality.feature Cucumber suite (OCR-QUALITY-1 true confidence)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestDoubtBridge",
+                runnerClass = "codex.bdd.CodexDoubtBridgeCucumberRunner",
+                features = listOf("src/test/resources/features/codex_doubt_bridge.feature"),
+                tags = listOf("@doubt-bridge", "not @wip", "not @integration"),
+                description = "Runs the codex_doubt_bridge.feature Cucumber suite (CDX-DOUBT-BRIDGE)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestPageProvenance",
+                runnerClass = "codex.bdd.CodexPageProvenanceCucumberRunner",
+                features = listOf("src/test/resources/features/codex_page_provenance.feature"),
+                tags = listOf("@provenance", "not @wip", "not @integration"),
+                description = "Runs the codex_page_provenance.feature Cucumber suite (CDX-PAGE-PROVENANCE-4)",
+                alwaysRerun = true,
+            ),
+            CucumberTaskSpec(
+                name = "cucumberTestTocNoise",
+                runnerClass = "codex.bdd.CodexTocNoiseCucumberRunner",
+                features = listOf("src/test/resources/features/codex_toc_noise.feature"),
+                tags = listOf("@toc-noise", "not @wip", "not @integration"),
+                description = "Runs the codex_toc_noise.feature Cucumber suite (C-4 TOC noise)",
+                alwaysRerun = true,
+            ),
+        )
 }
 
-// ── CDX-3-3 — Dedicated Cucumber runner for ontology derivation (pattern S-082) ─
-// Scoped to CodexOntologyCucumberRunner so only codex_derive_ontology.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestOntology") {
-    group = "verification"
-    description = "Runs the codex_derive_ontology.feature Cucumber suite (CDX-3-3 ontology derivation)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexOntologyCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_derive_ontology.feature")
-    systemProperty("cucumber.filter.tags", "@ontology and @derivation and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-4-4 — Dedicated Cucumber runner for JSON LDD enrichment (pattern S-082) ─
-// Scoped to CodexEnrichmentCucumberRunner so only codex_enrich_json_ldd.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestEnrichment") {
-    group = "verification"
-    description = "Runs the codex_enrich_json_ldd.feature Cucumber suite (CDX-4-4 enrichment)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexEnrichmentCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_enrich_json_ldd.feature")
-    systemProperty("cucumber.filter.tags", "@enrichment and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-6-3 — Dedicated Cucumber runner for pipeline licence routing (pattern S-082) ─
-// Scoped to CodexLicencePipelineCucumberRunner so only codex_licence_routing.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestPipelineRouting") {
-    group = "verification"
-    description = "Runs the codex_licence_routing.feature Cucumber suite (CDX-6-3 pipeline routing)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexLicencePipelineCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_licence_routing.feature")
-    systemProperty("cucumber.filter.tags", "@licence and @routing and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// CDX-UNIFY-2 : dedicated Cucumber suite for codex_pipeline_unified_chunking.feature.
-// Scoped to CodexPipelineUnifyCucumberRunner so only the unified-chunking feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Pattern S-082 inline — mirrors cucumberTestPipelineRouting above.
-tasks.register<Test>("cucumberTestPipelineUnify") {
-    group = "verification"
-    description = "Runs the codex_pipeline_unified_chunking.feature Cucumber suite (CDX-UNIFY-2)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexPipelineUnifyCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_pipeline_unified_chunking.feature")
-    systemProperty("cucumber.filter.tags", "@pipeline and @unify and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-RC-04-4 — Dedicated Cucumber runner for session memory (pattern S-082) ─
-// Scoped to CodexSessionMemoryCucumberRunner so only codex_session_memory.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestSessionMemory") {
-    group = "verification"
-    description = "Runs the codex_session_memory.feature Cucumber suite (CDX-RC-04-4 session memory)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexSessionMemoryCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_session_memory.feature")
-    systemProperty("cucumber.filter.tags", "@session-memory and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-OCR-4 — Dedicated Cucumber runner for OCR boundary (pattern S-082) ─────
-// Scoped to CodexOcrCucumberRunner so only ocr-pipeline.feature @ocr-boundary
-// scenarios run, not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestOcr") {
-    group = "verification"
-    description = "Runs the ocr-pipeline.feature @ocr-boundary Cucumber suite (CDX-OCR-4 boundary)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexOcrCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/ocr-pipeline.feature")
-    systemProperty("cucumber.filter.tags", "@ocr-boundary and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── OCR-QUALITY-1 — Dedicated Cucumber runner for OCR true confidence (pattern S-082) ──
-// Scoped to CodexOcrQualityCucumberRunner so only codex_ocr_quality.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestOcrQuality") {
-    group = "verification"
-    description = "Runs the codex_ocr_quality.feature Cucumber suite (OCR-QUALITY-1 true confidence)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexOcrQualityCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_ocr_quality.feature")
-    systemProperty("cucumber.filter.tags", "@ocr-quality and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-DOUBT-BRIDGE — Dedicated Cucumber runner for the doubt bridge (pattern S-082) ──
-// Scoped to CodexDoubtBridgeCucumberRunner so only codex_doubt_bridge.feature runs,
-// not the full src/test/resources/features/*.feature suite.
-// Overrides cucumber.features from junit-platform.properties (which points to
-// the full features dir for the default cucumberTest task).
-tasks.register<Test>("cucumberTestDoubtBridge") {
-    group = "verification"
-    description = "Runs the codex_doubt_bridge.feature Cucumber suite (CDX-DOUBT-BRIDGE)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexDoubtBridgeCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_doubt_bridge.feature")
-    systemProperty("cucumber.filter.tags", "@doubt-bridge and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── CDX-PAGE-PROVENANCE-4 — Dedicated Cucumber runner for page provenance (pattern S-082) ──
-// Scoped to CodexPageProvenanceCucumberRunner so only codex_page_provenance.feature
-// runs, not the full src/test/resources/features/*.feature suite.
-tasks.register<Test>("cucumberTestPageProvenance") {
-    group = "verification"
-    description = "Runs the codex_page_provenance.feature Cucumber suite (CDX-PAGE-PROVENANCE-4)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexPageProvenanceCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_page_provenance.feature")
-    systemProperty("cucumber.filter.tags", "@provenance and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
-
-// ── C-4 (S-233) — Dedicated Cucumber runner for TOC noise (pattern S-082) ───────
-// Scoped to CodexTocNoiseCucumberRunner so only codex_toc_noise.feature
-// runs, not the full src/test/resources/features/*.feature suite.
-tasks.register<Test>("cucumberTestTocNoise") {
-    group = "verification"
-    description = "Runs the codex_toc_noise.feature Cucumber suite (C-4 TOC noise)"
-    testClassesDirs = sourceSets.getByName("test").output.classesDirs
-    classpath = configurations.getByName("testRuntimeClasspath") +
-        sourceSets.getByName("test").output +
-        sourceSets.getByName("main").output
-    useJUnitPlatform {
-        excludeEngines("junit-jupiter")
-    }
-    filter {
-        includeTestsMatching("codex.bdd.CodexTocNoiseCucumberRunner")
-    }
-    systemProperty("cucumber.junit-platform.naming-strategy", "long")
-    systemProperty("cucumber.features", "src/test/resources/features/codex_toc_noise.feature")
-    systemProperty("cucumber.filter.tags", "@toc-noise and not @wip and not @integration")
-    shouldRunAfter(tasks.named("test"))
-    outputs.upToDateWhen { false }
-}
