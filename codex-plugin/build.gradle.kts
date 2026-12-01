@@ -1,5 +1,4 @@
 import build.CucumberTaskSpec
-import org.gradle.plugin.compatibility.compatibility
 
 plugins {
     alias(libs.plugins.kotlin.serialization)
@@ -166,12 +165,6 @@ gradlePlugin {
                     "chunking",
                     "kotlin",
                 )
-            compatibility {
-                features {
-                    configurationCache.set(false)
-                    isolatedProjects.set(false)
-                }
-            }
         }
     }
 }
