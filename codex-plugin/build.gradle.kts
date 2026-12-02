@@ -171,17 +171,11 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = gradlePlugin.plugins.getByName("codexDocPipeline").displayName
+    pomDescription = gradlePlugin.plugins.getByName("codexDocPipeline").description
 }
 
 publishing {
-    publications {
-        withType<MavenPublication> {
-            pom {
-                name.set(gradlePlugin.plugins.getByName("codexDocPipeline").displayName)
-                description.set(gradlePlugin.plugins.getByName("codexDocPipeline").description)
-            }
-        }
-    }
     repositories {
         mavenCentral()
         maven {
