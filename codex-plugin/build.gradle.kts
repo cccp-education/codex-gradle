@@ -4,11 +4,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.24"
-    id("education.cccp.build.publishing") version "0.0.24"
-    id("education.cccp.build.lint") version "0.0.24"
-    id("education.cccp.build.kover") version "0.0.24"
-    id("education.cccp.build.cucumber") version "0.0.24"
+    id("education.cccp.build.gradle-plugin") version "0.0.25"
+    id("education.cccp.build.publishing") version "0.0.25"
+    id("education.cccp.build.lint") version "0.0.25"
+    id("education.cccp.build.kover") version "0.0.25"
+    id("education.cccp.build.cucumber") version "0.0.25"
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
