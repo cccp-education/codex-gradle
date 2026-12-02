@@ -1452,3 +1452,5 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 **â TERMINÃ (S-241)** â CI `Test` verte sur les 5 commits. Rapport
 `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
 **OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.
+
+* [x] Adoption convention CNV-19 (pins `0.0.25`) — S-243.
