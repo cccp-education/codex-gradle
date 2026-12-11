@@ -3964,3 +3964,13 @@ secret. Rapport `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
 [2026-11-30] Session 242 — canal dual + codex 0.0.12. Migration central (BOM, ws.* codebase/ocr/runtime, garde publication -> branche central) ; publication codex-plugin 0.0.12 (Central + Portal) ; defaut central ; conventions 0.0.20.
 
 [2026-12-01] Session 243 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `codex-gradle/codex-plugin/.agents/sessions/243-conventions-adoption.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
