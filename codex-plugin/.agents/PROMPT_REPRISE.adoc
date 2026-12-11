@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 242
+:session: 243
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. OK — S-242 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
 :epic_actif: aucun (publication/maintenance)
