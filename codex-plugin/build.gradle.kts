@@ -139,19 +139,19 @@ tasks.named("validatePlugins") {
 }
 
 gradlePlugin {
-    website = "https://cccp.education/"
-    vcsUrl = "https://github.com/cccp-education/codex"
+    website = "https://github.com/cccp-education/codex-gradle"
+    vcsUrl = "https://github.com/cccp-education/codex-gradle.git"
     plugins {
         create("codexDocPipeline") {
             id = "education.cccp.codex"
             implementationClass = "codex.CodexPlugin"
-            displayName = "Codex — Pipeline d'acquisition de documents"
+            displayName = "Codex — Document Acquisition Pipeline"
             description =
                 """
-                Pipeline Gradle d'acquisition de documents PDF/EPUB pour
-                alimenter la base de connaissance RAG + Knowledge Graph.
-                Extraction typographique, conversion Markdown/AsciiDoc,
-                chunking sémantique, export structuré (JSON-L, Markdown, AsciiDoc).
+                Gradle pipeline for PDF/EPUB document acquisition feeding the
+                RAG knowledge base and Knowledge Graph. Typographic extraction,
+                Markdown/AsciiDoc conversion, semantic chunking, structured
+                export (JSON-L, Markdown, AsciiDoc).
                 """.trimIndent()
             tags =
                 listOf(
