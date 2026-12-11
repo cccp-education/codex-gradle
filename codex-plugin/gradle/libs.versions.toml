@@ -6,7 +6,7 @@ codebase-plugin = "0.0.18"
 ocr-contracts = "0.0.136"
 
 # ── Outillage Gradle/Kotlin ───────────────────────────────────────────────────
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 plugin-publish = "2.2.1"
 
 # ── PDF/Extraction ────────────────────────────────────────────────────────────
