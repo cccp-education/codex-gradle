@@ -16,7 +16,7 @@ flexmark = "0.64.8"
 asciidoctorj = "3.0.1"
 
 # ── Sérialisation ─────────────────────────────────────────────────────────────
-jackson = "2.18.2"
+jackson = "2.21.2"
 kotlinx-serial = "1.7.3"
 
 # ── RAG/Embedding — ONNX pgvector ──────────────────────────────────────────────
@@ -30,10 +30,10 @@ kover = "0.9.8"
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
 junit-jupiter = "5.12.2"
-junit-platform = "1.12.2"
+junit-platform = "1.14.3"
 testcontainers = "1.21.4"
 docker-java = "3.7.0"
-cucumber = "7.21.0"
+cucumber = "7.34.3"
 
 [libraries]
 # ── Kotlin ────────────────────────────────────────────────────────────────────
