@@ -176,7 +176,9 @@ publishingConventions {
     // CNV-20 pilot — the generic published-pin guard replaces the stale literal
     // check: expected version is injected from the published workspace catalogue.
     publishedPinArtifact = "codex-plugin"
-    publishedPinExpectedVersion = ws.versions.codex.plugin.get()
+    publishedPinExpectedVersion =
+        ws.versions.codex.plugin
+            .get()
     publishedPinPluginId = "education.cccp.codex"
     pomName = gradlePlugin.plugins.getByName("codexDocPipeline").displayName
     pomDescription = gradlePlugin.plugins.getByName("codexDocPipeline").description
