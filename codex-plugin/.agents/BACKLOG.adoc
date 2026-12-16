@@ -156,46 +156,46 @@ heuristique). C'est ce qui rend la persistance supÃ©rieure au statu quo.
 
 | CB-PAGE-PROVENANCE-0
 | Cadrage EPIC (gouvernance pure, zÃ©ro code) â audit N1/N2, 11 constats,
-| 11 dÃ©cisions, 5 options Ã©cartÃ©es, 5 US. Doc
-| `CADRAGE_EPIC_CB_PAGE_PROVENANCE.adoc`.
+11 dÃ©cisions, 5 options Ã©cartÃ©es, 5 US. Doc
+`CADRAGE_EPIC_CB_PAGE_PROVENANCE.adoc`.
 | â TERMINÃ (S-225)
 | 1
 
 | CB-PAGE-PROVENANCE-1
 | N1 transport â `DocumentChunk.pages: List<Int> = emptyList()` +
-| `StoreStatements.provenanceSchema()` (`ALTER TABLE â¦ ADD COLUMN IF NOT
-| EXISTS pages TEXT`, comma-joined) + `initSchema()` `pages TEXT` +
-| `insertChunkWithDoubt` bind 8 (bind count 7â8) + `RagVectorStore` bind +
-| `RetrieveResult.pages` + SELECT read/parse. Unit + fonctionnel
-| testcontainers `PostgresFixture`.
+`StoreStatements.provenanceSchema()` (`ALTER TABLE â¦ ADD COLUMN IF NOT
+EXISTS pages TEXT`, comma-joined) + `initSchema()` `pages TEXT` +
+`insertChunkWithDoubt` bind 8 (bind count 7â8) + `RagVectorStore` bind +
+`RetrieveResult.pages` + SELECT read/parse. Unit + fonctionnel
+testcontainers `PostgresFixture`.
 | â TERMINÃ (S-265, Queens)
 | 3
 
 | CB-PAGE-PROVENANCE-2
 | N2 transport (codex) â `CodexIngestTask.pageProvenanceFile`
-| (`@InputFiles` tolÃ©rante pattern S-221) + jointure exacte
-| `ChunkPageProvenance.chunkId` â `DocumentChunk.id` (noyau pur
-| `PageProvenanceAttacher`) + attache `pages` avant `ingestWithDoubt` +
-| dÃ©gradÃ© silencieux. Wiring `CodexPlugin` (dÃ©faut
-| `build/codex/page-provenance.json`). 8 UT domaine + 6 UT seam/wiring,
-| BDD `@provenance` +2 scÃ©narios (sidecar exact + dÃ©gradÃ©).
+(`@InputFiles` tolÃ©rante pattern S-221) + jointure exacte
+`ChunkPageProvenance.chunkId` â `DocumentChunk.id` (noyau pur
+`PageProvenanceAttacher`) + attache `pages` avant `ingestWithDoubt` +
+dÃ©gradÃ© silencieux. Wiring `CodexPlugin` (dÃ©faut
+`build/codex/page-provenance.json`). 8 UT domaine + 6 UT seam/wiring,
+BDD `@provenance` +2 scÃ©narios (sidecar exact + dÃ©gradÃ©).
 | â TERMINÃ (S-230, Brooklyn)
 | 2
 
 | CB-PAGE-PROVENANCE-3
 | N1 exposition â `CompositeContextBuilder.loadDocsContext` (canal Docs) +
-| `CodebaseCompositeContextTask` entrÃ©es `pages` (additif, omis si vide).
-| Unit + fonctionnel.
+`CodebaseCompositeContextTask` entrÃ©es `pages` (additif, omis si vide).
+Unit + fonctionnel.
 | â TERMINÃ (S-267, Queens)
 | 2
 
 | CB-PAGE-PROVENANCE-4
 | BDD Cucumber cross-borough `@page-retrieval` â sidecar joint (exact
-| SHA-256), page exposÃ©e au retrieval, dÃ©gradÃ© silencieux, multi-pages
-| prÃ©servÃ©, backward compat. Runner dÃ©diÃ© (pattern S-082) + fakes.
-| PÃ©rimÃ¨tre N1 â (S-269, Queens â `page_retrieval.feature` 5 scÃ©narios).
-| Volet N2 sidecar â (S-230, Brooklyn â 2 scÃ©narios dans
-| `codex_page_provenance.feature`).
+SHA-256), page exposÃ©e au retrieval, dÃ©gradÃ© silencieux, multi-pages
+prÃ©servÃ©, backward compat. Runner dÃ©diÃ© (pattern S-082) + fakes.
+PÃ©rimÃ¨tre N1 â (S-269, Queens â `page_retrieval.feature` 5 scÃ©narios).
+Volet N2 sidecar â (S-230, Brooklyn â 2 scÃ©narios dans
+`codex_page_provenance.feature`).
 | â TERMINÃ (S-269 N1 + S-230 N2)
 | 1
 
@@ -246,35 +246,35 @@ est le BIGSERIAL pgvector `Long`, pas l'id SHA-256).
 
 | CDX-PAGE-PROVENANCE-0
 | Cadrage EPIC (gouvernance pure, zÃ©ro code) â audit 10 constats, 9 dÃ©cisions,
-| 3 options Ã©cartÃ©es, 5 US. Doc `CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc`.
+3 options Ã©cartÃ©es, 5 US. Doc `CADRAGE_EPIC_CDX_PAGE_PROVENANCE.adoc`.
 | â TERMINÃ (S-223)
 | 1
 
 | CDX-PAGE-PROVENANCE-1
 | Domaine `codex.provenance` + `PageProvenanceResolver` object pur +
-| `TocPageIndex` (parse TOC AsciiDoc) + `ProvenanceTitleNormalizer` +
-| `ChunkPageProvenance`/`PageDoubt` `@Serializable`. Marche d'ancÃªtre
-| deepest-first, dÃ©gradÃ© silencieux. 46 unit.
+`TocPageIndex` (parse TOC AsciiDoc) + `ProvenanceTitleNormalizer` +
+`ChunkPageProvenance`/`PageDoubt` `@Serializable`. Marche d'ancÃªtre
+deepest-first, dÃ©gradÃ© silencieux. 46 unit.
 | â TERMINÃ (S-224)
 | 3
 
 | CDX-PAGE-PROVENANCE-2
 | TÃ¢che `collectPageProvenance` (groupe `collect`) thin wrapper + wiring
-| `CodexPlugin`. Inputs `chunksFile` + `tocFile` + `qualityReportFile`
-| (`@Optional`), output `page-provenance.json`. 8 FT.
+`CodexPlugin`. Inputs `chunksFile` + `tocFile` + `qualityReportFile`
+(`@Optional`), output `page-provenance.json`. 8 FT.
 | â TERMINÃ (S-224)
 | 2
 
 | CDX-PAGE-PROVENANCE-3
 | `CodexCompositeContextTask` : `pageProvenanceFile` (`@InputFiles`
-| tolÃ©rante) + `buildPageIndex()` + champ JSON additif `pages` par entrÃ©e
-| (jointure par `sectionPath`). Backward compat totale. 7 tests.
+tolÃ©rante) + `buildPageIndex()` + champ JSON additif `pages` par entrÃ©e
+(jointure par `sectionPath`). Backward compat totale. 7 tests.
 | â TERMINÃ (S-224)
 | 2
 
 | CDX-PAGE-PROVENANCE-4
 | Cucumber BDD `codex_page_provenance.feature` `@provenance` (8 scÃ©narios)
-| + runner dÃ©diÃ© (pattern S-082, 10e runner) + `cucumberTestPageProvenance`.
++ runner dÃ©diÃ© (pattern S-082, 10e runner) + `cucumberTestPageProvenance`.
 | â TERMINÃ (S-224)
 | 2
 
@@ -948,7 +948,7 @@ objects *calculÃ©s* (pas devinÃ©s). 3 requÃªtes archÃ©typales SQL.
 '''
 == â EPIC CDX-4 â `enrichJsonLdd` (P1-20) â Cadrage S-077 â TERMINÃ S-088
 
-_Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-20.
+_Source_ : `PLAN_GLOBAL.adoc`  P1-20.
 _Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-4.
 
 Croisement JSON LDD + RAG pgvector + Knowledge Graph Graphify. Chaque
@@ -983,7 +983,7 @@ sÃ©mantique. Peuple `DocumentChunk.entities` placeholder.
 '''
 == â EPIC CDX-5 â `exportKnowledgeBase` routing licence (P1-21) â Cadrage S-077 â TERMINÃ S-083
 
-_Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-21.
+_Source_ : `PLAN_GLOBAL.adoc`  P1-21.
 _Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-5.
 
 JSON-L / Markdown / AsciiDoc vers `office/` ou `OSS/` selon licence.
@@ -1012,7 +1012,7 @@ JSON-L / Markdown / AsciiDoc vers `office/` ou `OSS/` selon licence.
 '''
 == â EPIC CDX-6 â IntÃ©gration OSS/CSS + routing licence (P1-22) â Cadrage S-077 â TERMINÃ S-089
 
-_Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-22.
+_Source_ : `PLAN_GLOBAL.adoc`  P1-22.
 _Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-6.
 
 PDF Apache/Creative Commons â `OSS/`, PDF copyright â `office/`.
@@ -1041,7 +1041,7 @@ PDF Apache/Creative Commons â `OSS/`, PDF copyright â `office/`.
 '''
 == â EPIC CDX-7 â Tests unitaires + intÃ©gration (P1-23) â Cadrage S-077 â TERMINÃ S-092
 
-_Source_ : `PLAN_GLOBAL.adoc` `[[p1-codex-enrichment]]` P1-23.
+_Source_ : `PLAN_GLOBAL.adoc`  P1-23.
 _Doc cadrage_ : `CADRAGE_EPIC_P1_CORPUS_ENRICHMENT.adoc` Â§ EPIC CDX-7.
 
 ExtractTextTask, TypographicAnalyzer, MarkdownConverter, SemanticChunker
@@ -1181,30 +1181,30 @@ test-only destructeur).
 
 | CB-STORE-UNIFY-0
 | Cadrage EPIC (gouvernance pure) â audit consommateurs rÃ©siduels de
-|   `codebase.rag.VectorStore`, mapping schÃ©ma `code-index` vs
-|   `codex_documents`/`codex_chunks`, plan de migration/cleanup.
+  `codebase.rag.VectorStore`, mapping schÃ©ma `code-index` vs
+  `codex_documents`/`codex_chunks`, plan de migration/cleanup.
 | â TERMINÃ (S-105)
 | 1
 
 | CB-STORE-UNIFY-1
 | Migration des consommateurs rÃ©siduels vers `RagVectorStore` (API
-|   identique `searchBlocking`). Characterization tests. Gate non-
-|   rÃ©gression.
+  identique `searchBlocking`). Characterization tests. Gate non-
+  rÃ©gression.
 | â CADUQUE (S-206 â APIs trÃ¨s diffÃ©rentes, usages sÃ©mantiquement
-|  distincts, migration non-triviale aurait cassÃ© l'indexation du code
-|  source)
+ distincts, migration non-triviale aurait cassÃ© l'indexation du code
+ source)
 | 2
 
 | CB-STORE-UNIFY-2
 | Suppression `codebase.rag.VectorStore` + schÃ©ma `code-index` (DROP
-|   CASCADE destructif retirÃ©). `check` VERT codebase. ZÃ©ro rÃ©gression.
+  CASCADE destructif retirÃ©). `check` VERT codebase. ZÃ©ro rÃ©gression.
 | â CADUQUE (S-206 â store legacy lÃ©gitime, domaine code source distinct.
-|  Hardening ciblÃ© : `initSchema()` non-destructeur + `clean()` test-only)
+ Hardening ciblÃ© : `initSchema()` non-destructeur + `clean()` test-only)
 | 2
 
 | CB-STORE-UNIFY-3
 | Cucumber BDD â scÃ©narios retrieval sur store unifiÃ© (fake in-memory).
-|   Pure BDD.
+  Pure BDD.
 | â CADUQUE (S-206 â pas de store unifiÃ©, deux stores lÃ©gitimes distincts)
 | 1
 |===
