@@ -4,13 +4,13 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.33"
-    id("education.cccp.build.publishing") version "0.0.33"
-    id("education.cccp.build.lint") version "0.0.33"
-    id("education.cccp.build.kover") version "0.0.33"
-    id("education.cccp.build.cucumber") version "0.0.33"
+    id("education.cccp.build.gradle-plugin") version "0.0.35"
+    id("education.cccp.build.publishing") version "0.0.35"
+    id("education.cccp.build.lint") version "0.0.35"
+    id("education.cccp.build.kover") version "0.0.35"
+    id("education.cccp.build.cucumber") version "0.0.35"
     // GBL-019 US-4 — deliverable smoke (usable chunks.json, @Tag("smoke"), never in check).
-    id("education.cccp.build.smoke") version "0.0.33"
+    id("education.cccp.build.smoke") version "0.0.35"
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
@@ -173,6 +173,11 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    // CNV-20 pilot — the generic published-pin guard replaces the stale literal
+    // check: expected version is injected from the published workspace catalogue.
+    publishedPinArtifact = "codex-plugin"
+    publishedPinExpectedVersion = ws.versions.codex.plugin.get()
+    publishedPinPluginId = "education.cccp.codex"
     pomName = gradlePlugin.plugins.getByName("codexDocPipeline").displayName
     pomDescription = gradlePlugin.plugins.getByName("codexDocPipeline").description
 }
