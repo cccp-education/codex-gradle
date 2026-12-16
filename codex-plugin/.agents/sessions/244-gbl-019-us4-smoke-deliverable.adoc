@@ -1,0 +1,64 @@
+= Session 244 — GBL-019 US-4 : smoke de livrable `codex` (pilote)
+:session: 244
+:date: 2026-12-16
+:epic: GBL-019 (owner MEMPHIS) — US-4 livrée
+:statut: ✅ TERMINÉ (smoke livré ; preuve CI = run du push)
+
+== Contexte
+
+GBL-019 : `chunks.json` peut être produit et rester inutilisable (corpus vide,
+provenance de page non jointe, doute perdu au transport). Le smoke de livrable
+vérifie l'**usage** de l'artefact d'acquisition, pas la tâche qui l'écrit.
+
+== Fait
+
+. `build.gradle.kts` : 5 conventions repinnées `0.0.32 → 0.0.33` +
+  `id("education.cccp.build.smoke") version "0.0.33"` ; `smoke { deliverable = "chunks" }`.
+   `functionalTestImplementation` enrichi de la sortie `main` (le smoke appelle
+   le domaine de production in-process).
+. `src/functionalTest/resources/smoke/book.md` — fixture **versionnée** de
+  3 pages, la seconde portant le **défaut du domaine** : le marqueur OCR
+   `[ILLISIBLE]`.
+. `src/functionalTest/resources/smoke/toc.adoc` — TOC au format
+   `Référence | Titre | Page | Fichier` (le contrat de fichier que codex LIT,
+   jamais `office/`).
+. `src/functionalTest/kotlin/codex/smoke/CodexSmokeTest.kt` — `@Tag("smoke")`.
+   Rejoue la **production** : `SemanticChunker.chunk` (chunks),
+   `TocNoiseDetector.markDoubt` (doute OCR + pollution TOC),
+   `TocPageIndex.parse` (TOC → sections/pages),
+   `PageProvenanceResolver.resolve` + `joinRate` (jointure page). Écrit
+   `chunks.json` au **format exact** de `ChunkDocumentTask` (même `Json`
+   *prettyPrint*), puis le relit.
+   Checks TSV : `chunks-produced`, `doubt-transported` (≥ 1 chunk douteux),
+   `page-join-rate` (≥ 0,80), `chunks-json-roundtrip` (ids identiques),
+   `doubt-traceable-to-page` (un chunk douteux **résout sa page** — la chaîne
+   DOUBT-BRIDGE / CB-PAGE-PROVENANCE).
+   Le fichier de checks est écrit même si le harness casse (`finally`).
+. `kover` exclut `smokeTest` de l'instrumentation (`disabledForTestTasks`) —
+   sinon kover, qui agrège toutes les tâches `Test`, ramenait `smokeTest` dans
+   `check` (patron MEMPHIS `e2eTest`, S-299). Vérifié : `check --dry-run`
+   ne contient que `verifySmokeCoverage`.
+. `ci/run.sh smoke` + job CI **`Smoke (deliverable chunks.json)`** dans
+   `test.yml` (aucun binaire externe : domaine JVM pur).
+
+== Preuves (Local = Build)
+
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin` VERTS,
+  `validatePlugins` VERT, `ktlintCheck` VERT (source set `functionalTest` inclus),
+  `verifySmokeCoverage` VERT, `check --dry-run` = `verifySmokeCoverage` seul.
+* Preuve d'exécution = CI du push (job `Smoke (deliverable chunks.json)`).
+
+== Reste
+
+* Rollout `conventions 0.0.33` : ce dépôt est repiné (pilote GBL-019) ; les
+  autres dépôts restent en `0.0.32` (session dédiée).
+
+== Note de gouvernance
+
+`.agents/INDEX.adoc` **n'a pas été mis à jour** : ce fichier portait déjà, avant
+cette session, 6 WARNINGs (`section title out of sequence`) et 2 ERRORs
+AsciiDoc (`dropping cells from incomplete row`, lignes 131 et 185 — lignes de
+tableau tronquées). La règle « 0 ERROR / 0 WARNING » sur tout `.adoc` modifié
+interdit de l'éditer sans traiter cette dette ; le traitement exige une décision
+(contenu des lignes tronquées), hors périmètre de cette session. La clôture est
+donc portée par `PROMPT_REPRISE.adoc` + ce rapport.
