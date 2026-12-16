@@ -1,0 +1,7 @@
+|===
+| Référence | Titre | Page | Fichier
+
+| 1.0 | Page One | 1 | 001.adoc
+| 2.0 | Page Two | 2 | 002.adoc
+| 3.0 | Page Three | 3 | 003.adoc
+|===

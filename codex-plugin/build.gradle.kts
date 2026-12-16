@@ -4,11 +4,13 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.kover") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.33"
+    id("education.cccp.build.publishing") version "0.0.33"
+    id("education.cccp.build.lint") version "0.0.33"
+    id("education.cccp.build.kover") version "0.0.33"
+    id("education.cccp.build.cucumber") version "0.0.33"
+    // GBL-019 US-4 — deliverable smoke (usable chunks.json, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke") version "0.0.33"
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
@@ -305,4 +307,29 @@ cucumberConventions {
                 alwaysRerun = true,
             ),
         )
+}
+
+// GBL-019 US-4 — the deliverable smoke drives the production acquisition domain
+// in-process (SemanticChunker, TocNoiseDetector, PageProvenanceResolver), so the
+// functional test classpath needs the plugin's own classes (same seam the
+// document and capsule pilots use).
+configurations.named("functionalTestImplementation") {
+    dependencies.add(project.dependencies.create(project.files(sourceSets.main.get().output)))
+}
+
+// GBL-019 US-4 — the deliverable is a *usable* `chunks.json` (non-empty, page
+// provenance joined, doubt transported), proven by the @Tag("smoke")
+// CodexSmokeTest. Declaring the deliverable enables `verifySmokeCoverage`.
+smoke {
+    deliverable = "chunks"
+}
+
+// GBL-019 US-4 — kover aggregates every Test task into its total report, which
+// would drag `smokeTest` back into `check` (the smoke convention forbids it).
+plugins.withId("org.jetbrains.kotlinx.kover") {
+    extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+        currentProject {
+            instrumentation { disabledForTestTasks.add("smokeTest") }
+        }
+    }
 }

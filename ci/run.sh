@@ -13,9 +13,15 @@ case "$job" in
     ./gradlew publishToMavenLocal -Pchannel="$channel" --no-daemon --console=plain
     ./gradlew check -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  smoke)
+    # GBL-019 US-4 — the deliverable smoke: the reduced fixture is chunked,
+    # doubted and joined to its pages through the production domain, then
+    # `chunks.json` is asserted usable. Deliberately outside `check`.
+    ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
+    ;;
   *)
     printf 'unsupported job for codex-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test\n' >&2
+    printf 'supported: fast | test | smoke\n' >&2
     exit 2
     ;;
 esac

@@ -28,3 +28,34 @@ jobs:
         run: ci/run.sh test
         env:
           CI: "true"
+
+  # GBL-019 US-4 — the deliverable smoke: the reduced versioned fixture is
+  # chunked, doubted and joined to its pages through the production domain, and
+  # the resulting `chunks.json` is asserted *usable*. No external binary is
+  # needed (pure JVM); deliberately kept out of `check`.
+  smoke:
+    name: Smoke (deliverable chunks.json)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Deliverable smoke (smokeTest)
+        run: ci/run.sh smoke
+        env:
+          CI: "true"
+
+      - name: Upload smoke report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-report
+          path: codex-plugin/build/smoke/
