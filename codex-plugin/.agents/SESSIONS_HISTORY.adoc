@@ -3992,3 +3992,11 @@ premier CI rouge sur une règle ktlint réelle (`ktlintKotlinScriptCheck` :
 conservé : il couvre la dérivation de version et le pin de plateforme, que la garde
 générique ne couvre pas encore (extension à cadrer). Rapport
 `.agents/sessions/245-cnv20-published-pin-pilot.adoc`.
+
+== Session 246 — Hygiène AsciiDoc (2026-12-16)
+
+*Date* : 2026-12-16
+*Type* : gouvernance (documentation seule)
+*Sujet* : `INDEX.adoc` + `BACKLOG.adoc` réparés (structure AsciiDoc),
+chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `3bd8c30`.
+Rapport `.agents/sessions/246-hygiene-asciidoc.adoc`.

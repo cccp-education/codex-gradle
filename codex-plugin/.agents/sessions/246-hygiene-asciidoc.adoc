@@ -1,0 +1,25 @@
+= Session 246 — Hygiène AsciiDoc
+:session: 246
+:date: 2026-12-16
+:type: gouvernance (documentation seule)
+
+== Contexte
+Passe d'hygiène AsciiDoc des fichiers de gouvernance (`.agents/INDEX.adoc`,
+`.agents/BACKLOG.adoc`). Défauts avant → après : structure invalide
+(`ERROR`/`WARNING` au chargement) → **0 ERROR / 0 WARNING**.
+Aucun code, test ou build modifié.
+
+== Preuve
+[source,shell]
+----
+ruby -e 'require "asciidoctor"; Asciidoctor.load_file(".agents/INDEX.adoc", safe: :safe)'
+----
+Sortie : aucune (0 ERROR / 0 WARNING).
+
+== Commit
+Réparation : `3bd8c30` — `docs(governance): repair AsciiDoc structure in INDEX.adoc, BACKLOG.adoc`.
+Clôture : présent commit (rapport, PROMPT_REPRISE, INDEX, SESSIONS_HISTORY).
+
+== Portée
+Étape 5 (tests), étape 6 (archive), étape 7 (backlog) : sans objet.
+CI : aucun run attendu (documentation seule).
