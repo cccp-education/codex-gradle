@@ -1,28 +1,4 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 244
+:session: 245
 :date: 2026-12-16
-:etat: ✅ S-244 — **GBL-019 US-4** : smoke de livrable `chunks.json` (`@Tag("smoke")`, domaine d'acquisition de production, TOC réelle, doute + provenance de page) ; CI **verte** `49832942743` (`Build & Test` + `Smoke (deliverable chunks.json)`).
-:epic_actif: aucun (publication/maintenance + GBL-019 US-4 livrée)
-:epic_suivant: rollout `conventions 0.0.33` (session dédiée) ; sinon rien de bloquant.
-
-== Session 244 — GBL-019 US-4 : smoke de livrable (2026-12-16)
-
-* Convention `education.cccp.build.smoke` adoptée (`0.0.33`) ; 5 conventions
-  repinnées `0.0.32 → 0.0.33` ; `smoke { deliverable = "chunks" }`.
-* Fixture **versionnée** : `smoke/book.md` (3 pages, la 2ᵉ en `[ILLISIBLE]`) +
-  `smoke/toc.adoc` (table `Référence | Titre | Page | Fichier` — le contrat de
-  fichier que codex LIT ; jamais `office/`).
-* Smoke : `SemanticChunker` → `TocNoiseDetector.markDoubt` → `TocPageIndex.parse`
-  → `PageProvenanceResolver.resolve`/`joinRate` (production, in-process) ;
-  `chunks.json` écrit au format exact de `ChunkDocumentTask` puis relu.
-  Checks : `chunks-produced`, `doubt-transported`, `page-join-rate` (≥ 0,80),
-  `chunks-json-roundtrip`, `doubt-traceable-to-page`.
-* `kover` exclut `smokeTest` (`disabledForTestTasks`) — sinon kover ramenait le
-  smoke dans `check` (patron MEMPHIS `e2eTest`, S-299). `check --dry-run` ne
-  contient que `verifySmokeCoverage`.
-* `ci/run.sh smoke` + job CI `Smoke (deliverable chunks.json)`.
-* Rapport `.agents/sessions/244-gbl-019-us4-smoke-deliverable.adoc`.
-
-== Règles dures
-
-* Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
+:etat: ✅ S-245 — **pilote CNV-20** : adoption de `verifyPublishedPin` (conventions `0.0.35`) dans `check`, `PUBLISHED PIN OK: codex-plugin == 0.0.12` ; 6 pins `0.0.33 → 0.0.35` ; rouge ktlint réel corrigé ; CI verte `49865547906`.

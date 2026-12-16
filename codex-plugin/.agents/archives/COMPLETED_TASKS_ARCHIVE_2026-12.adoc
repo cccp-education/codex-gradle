@@ -3,3 +3,14 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `codex-gradle/codex-plugin/.agents/sessions/243-conventions-adoption.adoc`.
+
+== Session 245 — 2026-12-16 — pilote CNV-20 (`verifyPublishedPin`)
+
+=== Fait
+* Adoption de `verifyPublishedPin` (conventions `0.0.35`) : artefact, version
+  injectée, plugin id ; pins `0.0.33 → 0.0.35`.
+* `PUBLISHED PIN OK: codex-plugin == 0.0.12` ; ktlint réel corrigé ; CI verte.
+
+=== Motif
+Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
+« à faire » dans l'ouverture suivante.

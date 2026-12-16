@@ -3978,3 +3978,17 @@ secret. Rapport `.agents/sessions/241-gbl-014-5-channel-rollout.adoc`.
 == Session 388 — maintenance transverse (2026-12-12)
 
 BUMP-KLG-3 : `langchain4j 1.22.0` / beta + `koog 1.3.0` ; CI verte.
+
+== Session 245 — Pilote CNV-20 : adoption de `verifyPublishedPin` (2026-12-16)
+
+Pins de convention `0.0.33 → 0.0.35` (6 plugins) et adoption de la garde générique
+`verifyPublishedPin` (CNV-20 US-1) : `publishedPinArtifact = "codex-plugin"`,
+`publishedPinExpectedVersion = ws.versions.codex.plugin.get()` (version **injectée**
+depuis le catalogue workspace publié, aucun arbre voisin), `publishedPinPluginId =
+"education.cccp.codex"`. Preuve locale `PUBLISHED PIN OK: codex-plugin == 0.0.12` ;
+premier CI rouge sur une règle ktlint réelle (`ktlintKotlinScriptCheck` :
+`Expected newline before '.'`, `chain-method-continuation` sur `.get()`) corrigé
+(`25e75b1`) ; CI `Test` **verte `49865547906`**. `CodexPluginPublicationTest` est
+conservé : il couvre la dérivation de version et le pin de plateforme, que la garde
+générique ne couvre pas encore (extension à cadrer). Rapport
+`.agents/sessions/245-cnv20-published-pin-pilot.adoc`.

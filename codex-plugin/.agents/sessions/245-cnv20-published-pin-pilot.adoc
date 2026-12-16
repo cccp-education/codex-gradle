@@ -1,0 +1,46 @@
+= Session 245 — Pilote CNV-20 : adoption de `verifyPublishedPin`
+:session: 245
+:date: 2026-12-16
+:epic: CNV-20 (GBL-018) — adoption pilote
+:statut: ✅ vert en CI
+
+== Contexte
+
+Première adoption réelle de la garde générique `verifyPublishedPin` (conventions
+`0.0.35`) pour remplacer la classe de bug « littéral de version périmé » que
+chaque borough recopiait dans son `*PluginPublicationTest`.
+
+== Fait
+
+* Pins de convention `0.0.33 → 0.0.35` (6 plugins : gradle-plugin, publishing,
+  lint, kover, cucumber, smoke), commit `f49c89a`.
+* `publishingConventions { publishedPinArtifact = "codex-plugin" ;
+  publishedPinExpectedVersion = ws.versions.codex.plugin.get() ;
+  publishedPinPluginId = "education.cccp.codex" }` — la version attendue est
+  **injectée depuis le catalogue workspace publié** ; aucun arbre voisin lu
+  (D5-RACE).
+* Preuve locale : `PUBLISHED PIN OK: codex-plugin == 0.0.12`.
+* Premier CI **rouge** sur une règle ktlint réelle (`ktlintKotlinScriptCheck` :
+  `Expected newline before '.'` — `chain-method-continuation` sur
+  `.get()`) ; corrigé (`25e75b1`), CI verte.
+
+== Preuves
+
+* CI codex `Test` **verte `49865547906`** (commit `25e75b1`).
+* Garde exécutée dans `check` : `verifyPublishedPin` échouerait sur tout littéral
+  `education.cccp:codex-plugin:<x>` / `com.github…:codex-plugin:<x>` /
+  `id("education.cccp.codex") version "<x>"` différent de `0.0.12`.
+
+== Limite assumée
+
+`CodexPluginPublicationTest` est **conservé** : il couvre deux invariants que la
+garde générique ne couvre pas encore — la dérivation `version = ws.versions…`
+(absence de littéral) et le pin de plateforme `workspace-bom`. La suppression
+complète demande d'étendre `verifyPublishedPin` (US ultérieure) : on ne supprime
+pas la copie en perdant la couverture.
+
+== Reste
+
+* Décider l'extension de `verifyPublishedPin` (dérivation + platform pin) puis
+  supprimer la copie.
+* Rollout `0.0.35` sur les autres boroughs (session dédiée).
