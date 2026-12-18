@@ -1,0 +1,27 @@
+= Session 248 — Issue #5 : frontière kotlin-stdlib
+:session: 248
+:borough: Brooklyn — codex-gradle
+:date: 2026-12-18
+:commit: ef3d47a
+
+== Mission
+Rollout du correctif issue #5 (capsule S-244 / codebase S-292) : `codex-plugin`
+publiait la plateforme BOM (contrainte `kotlin-stdlib 2.5.0`) et le stdlib
+transitif de `codebase-plugin` → `.kts` Gradle 9.9.4/Kotlin 2.4.21 ne chargeait
+pas le plugin. Développement **sans publication**.
+
+== Correctif
+* BOM → `compileOnly(platform(...))` + `testImplementation(platform(...))`.
+* Défaut `kotlin-stdlib` du plugin Kotlin supprimé (`compileOnly(kotlin("stdlib"))`).
+* `codebase-plugin` : exclusion de `kotlin-stdlib`/`jdk7`/`jdk8`.
+* Garde `codex.PublishedKotlinStdBoundaryTest`.
+
+== Vérifications
+* POM/`.module` : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`
+  (uniquement des exclusions). Compiles VERTS.
+* CI `test.yml` `50243678894` : **success**.
+* Zéro test local, zéro publication.
+
+== Suites
+Release au train `0.0.249` (le correctif n'atteint les consommateurs qu'après
+publication).
