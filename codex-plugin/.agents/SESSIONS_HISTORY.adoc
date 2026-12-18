@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — codex-gradle
 
+== Session 250 — 2026-12-18
+
+Titre:: Release 0.0.13 (train 0.0.250)
+Correctif issue #5 publié Central + Portal (bundle 02c4a05d), tag v0.0.13 ; CI 50277465781 et guards 50283425333 vertes.
+
 Historique des sessions de developpement du plugin codex-gradle.
 
 '''

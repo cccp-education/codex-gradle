@@ -1,0 +1,22 @@
+= Session 250 — Release 0.0.13 (train 0.0.250)
+:session: 250
+:borough: Brooklyn — codex-gradle
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 (frontière `kotlin-stdlib`) au train `0.0.250`.
+
+== Livré
+* Re-pin catalogue/BOM `0.0.249 → 0.0.250` ; toml local `codex-plugin 0.0.12 → 0.0.13`.
+* `codex-plugin 0.0.13` publié **Central** (bundle `02c4a05d`) + **Portal**,
+  tag `v0.0.13`.
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`
+  (exclusions uniquement) — frontière issue #5 effective.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test.yml` `50277465781` ✅ (rerun après 429 catalogue) ;
+  `scope=guards` `50283425333` ✅.
+
+== Reste
+* Adopter `0.0.250` côté consommateurs (fait pour codex).

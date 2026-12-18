@@ -1,6 +1,9 @@
 = INDEX — codex-gradle
+
 :toc:
 
+
+_Derniere mise a jour_ : 2026-12-18 — Session 250 — Release 0.0.13 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle 02c4a05d), tag v0.0.13 ; CI 50277465781 et guards 50283425333 vertes.
 _Regles absolues_ : voir `AGENT.adoc`
 _Ontologie spatiale_ : voir `configuration/.agents/AGENT_GOVERNANCE.adoc`
 _Derniere mise a jour_ : 2026-12-16 — Session 246 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`, `BACKLOG.adoc`)._

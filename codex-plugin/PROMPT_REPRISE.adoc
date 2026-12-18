@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Codex — Session 241
-:session: 241
+:session: 250
 :date: 2026-11-15
 :status: PRET
 :etat: S-241 — **GBL-014-5 rollout + GBL-014-4 + GBL-013-10** ✅ — settings channel-conditionnels (`-Pchannel`, défaut `jitpack`), shim conventions `0.0.19`, hygiène du DRM (`939b05e`), actions `node24`-natives, image `cccp-ci-base` Node 26.13.1. CI `Test` verte sur les 5 commits.
@@ -62,3 +62,8 @@ git status --porcelain -- src/    # vide ? → règle EAGER
 * `.agents/sessions/240-eager-publication-jitpack-only.adoc`
 * `.agents/CADRAGE_EPIC_GBL_014_DUAL_CHANNEL.adoc` (racine workspace)
 * `.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc` (racine workspace)
+
+== Clôture S-250 — Release 0.0.13 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle 02c4a05d), tag v0.0.13 ; CI 50277465781 et guards 50283425333 vertes.
+Rapport : `.agents/sessions/250-release-0.0.13-train-0.0.250.adoc`.
