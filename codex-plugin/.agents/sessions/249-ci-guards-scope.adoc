@@ -1,0 +1,16 @@
+= Session 249 — CI scopée : guards (GBL-021-4)
+:session: 249
+:borough: Brooklyn — codex-gradle
+:date: 2026-12-18
+
+== Livré
+* `.github/workflows/test.yml` : `scope=all|guards` (défaut `all`) ; `guards`
+  saute le job smoke.
+* `guardsTest` (Jupiter-only, `includeEngines("junit-jupiter")`) : le moteur
+  Cucumber Suite ignore `--tests` et exécutait les 11 runners BDD (constat CI) ;
+  la tâche filtre `*PluginPublicationTest` + `*PublishedKotlinStdBoundaryTest`.
+* `ci/run.sh guards`.
+
+== Preuves
+* `guardsTest --dry-run` VERT ; CI `scope=guards` `50283425333` **success**
+  (5 guards, 0 BDD).
