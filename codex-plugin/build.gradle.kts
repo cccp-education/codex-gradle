@@ -144,6 +144,31 @@ tasks.test {
     )
 }
 
+// GBL-021-4 — fast guard scope: Jupiter tests only (the Cucumber suite engine
+// ignores the `--tests` selector and would run every BDD suite).
+val guardsTest =
+    tasks.register<Test>("guardsTest") {
+        group = "verification"
+        description = "GBL-021-4 — publication and stdlib boundary guards only."
+        testClassesDirs = sourceSets["test"].output.classesDirs
+        classpath = sourceSets["test"].runtimeClasspath
+        useJUnitPlatform { includeEngines("junit-jupiter") }
+        filter {
+            includeTestsMatching("*PluginPublicationTest")
+            includeTestsMatching("*PublishedKotlinStdBoundaryTest")
+        }
+        systemProperty(
+            "codex.publishedCatalog.codexVersion",
+            ws.versions.codex.plugin
+                .get(),
+        )
+        systemProperty(
+            "codex.publishedCatalog.bomVersion",
+            ws.versions.workspace.bom
+                .get(),
+        )
+    }
+
 // EPIC CDX-RAG-3: adding `codebase-plugin` as implementation triggers
 // `pluginUnderTestMetadata` and `validatePlugins` validation errors
 // (java-gradle-plugin complains about the implicit dependency on the jar
