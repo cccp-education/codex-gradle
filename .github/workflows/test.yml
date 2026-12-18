@@ -10,6 +10,14 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      scope:
+        description: "all = full gate; guards = publication + stdlib boundary only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - guards
 
 jobs:
   test:
@@ -30,7 +38,14 @@ jobs:
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh test`
       # publishes the plugin locally, then runs `check` in the same daemon.
       - name: Check codex-plugin
-        run: ci/run.sh test
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.scope }}" = "guards" ]; then
+            ci/run.sh guards
+          else
+            ci/run.sh test
+          fi
         env:
           CI: "true"
 
@@ -40,6 +55,7 @@ jobs:
   # needed (pure JVM); deliberately kept out of `check`.
   smoke:
     name: Smoke (deliverable chunks.json)
+    if: ${{ github.event.inputs.scope != 'guards' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:

@@ -13,6 +13,11 @@ case "$job" in
     ./gradlew publishToMavenLocal -Pchannel="$channel" --no-daemon --console=plain
     ./gradlew check -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  guards)
+    # GBL-021-4 — fast scope: publication + stdlib boundary guards only.
+    ./gradlew test -Pchannel="$channel" --no-daemon --console=plain \
+      --tests '*PluginPublicationTest' --tests '*PublishedKotlinStdBoundaryTest'
+    ;;
   smoke)
     # GBL-019 US-4 — the deliverable smoke: the reduced fixture is chunked,
     # doubted and joined to its pages through the production domain, then
@@ -21,7 +26,7 @@ case "$job" in
     ;;
   *)
     printf 'unsupported job for codex-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test | smoke\n' >&2
+    printf 'supported: fast | test | guards | smoke\n' >&2
     exit 2
     ;;
 esac
