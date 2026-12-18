@@ -44,11 +44,20 @@ dependencies {
     // (rewritten as plain dependencies, no module metadata), so the platform
     // stays on the last Maven Central release; the guard's injected value is the
     // same literal (no drift).
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
     }
+
+    // Issue #5 — the Kotlin plugin adds `kotlin-stdlib` to `implementation` by
+    // default; declaring it compileOnly suppresses that default (the Gradle
+    // runtime provides the stdlib), so it is not published.
+    compileOnly(kotlin("stdlib"))
 
     implementation(libs.kotlinx.serialization.json)
 
@@ -73,7 +82,13 @@ dependencies {
 
     // N1 codebase socle — RAG store (RagVectorStore + StoreStatements + RetrieveResult + DocumentChunk + IngestIndexing).
     // EPIC CDX-RAG-3: codex delegates the vector store to the N1 socle (single N2->N1 edge).
-    implementation(ws.codebase.plugin)
+    implementation(ws.codebase.plugin) {
+        // Issue #5 — codebase-plugin publishes kotlin-stdlib-jdk8:2.5.0; exclude it
+        // so codex consumers keep the Gradle-embedded Kotlin.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
 
     // N0 runtime contracts — SessionMemoryContract + LearnerProfile (CDX-RC-04 pont RAG session memory)
     implementation(ws.runtime.contracts)
