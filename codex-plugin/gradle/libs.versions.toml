@@ -1,6 +1,6 @@
 [versions]
 # ── Versions du plugin Codex ──────────────────────────────────────────────────
-codex-plugin = "0.0.12"
+codex-plugin = "0.0.13"
 codebase = "0.0.18"
 codebase-plugin = "0.0.18"
 ocr-contracts = "0.0.136"
