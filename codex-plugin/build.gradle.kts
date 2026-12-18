@@ -45,7 +45,7 @@ dependencies {
     // stays on the last Maven Central release; the guard's injected value is the
     // same literal (no drift).
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.140"))
+        implementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
         implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
     }
