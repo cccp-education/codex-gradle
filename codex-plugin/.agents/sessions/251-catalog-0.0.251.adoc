@@ -1,0 +1,21 @@
+= Session 251 — Re-pin catalogue/BOM 0.0.251
+
+:date: 2026-12-19
+:statut: ✅ TERMINÉ (consommateur, aucune publication)
+
+== Mission
+
+Suivre le train `0.0.251` (bakery `0.0.85`) et aligner les pins du borough.
+
+== Livré
+
+* Catalogue `education.cccp:workspace-catalog:0.0.250 → 0.0.251`.
+* Plateforme BOM `education.cccp:workspace-bom:0.0.250 → 0.0.251`
+  (projection JitPack alignée quand elle est déclarée).
+* `./gradlew help` VERT (résolution catalogue + BOM).
+* Aucun code production/test modifié ; aucune publication.
+
+== Notes
+
+* Train MEMPHIS `0.0.251` : 28 artefacts, tags 28/28, propagation 28/28 à 200.
+* Prochain delta bakery `0.0.86` uniquement si la surface change.

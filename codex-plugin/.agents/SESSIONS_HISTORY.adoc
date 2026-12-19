@@ -4005,3 +4005,5 @@ générique ne couvre pas encore (extension à cadrer). Rapport
 *Sujet* : `INDEX.adoc` + `BACKLOG.adoc` réparés (structure AsciiDoc),
 chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `3bd8c30`.
 Rapport `.agents/sessions/246-hygiene-asciidoc.adoc`.
+
+[2026-12-19] Session 251 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/251-catalog-0.0.251.adoc`.

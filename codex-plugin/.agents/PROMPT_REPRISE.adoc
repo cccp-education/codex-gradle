@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 250
-:date: 2026-12-16
-:etat: ✅ S-246 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc, BACKLOG.adoc). ✅ S-245 — **pilote CNV-20** : adoption de `verifyPublishedPin` (conventions `0.0.35`) dans `check`, `PUBLISHED PIN OK: codex-plugin == 0.0.12` ; 6 pins `0.0.33 → 0.0.35` ; rouge ktlint réel corrigé ; CI verte `49865547906`.
+:session: 252
+:date: 2026-12-19
+:etat: ✅ S-251 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 
 == Session 246 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `BACKLOG.adoc`).
