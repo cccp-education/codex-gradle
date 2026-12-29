@@ -1454,3 +1454,9 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 **OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.
 
 * [x] Adoption convention CNV-19 (pins `0.0.25`) — S-243.
+
+== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
+* Périmètre : `codex-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
+* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).

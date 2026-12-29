@@ -1,0 +1,42 @@
+= Cadrage CNV-21-5 — Adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+:date: 2026-12-29
+:statut: 🟡 PLANIFIÉ
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: codex-gradle
+:plugin: codex-plugin
+
+== Contexte
+
+Le borough `codex-gradle` reste sur les conventions `0.0.35` et le catalogue workspace `0.0.251`
+(hors vague CNV-21-2 qui a migré 10 boroughs). La généralisation du settings plugin
+`education.cccp.build.workspace` (conventions 0.0.57) et du catalogue 0.0.268 est planifiée ici.
+* Adopte `verifyPublishedPin` ; garde `CodexPluginPublicationTest` à conserver/aligner.
+
+== Objectif
+
+. Migrer `codex-plugin/settings.gradle.kts` vers le settings plugin `education.cccp.build.workspace` `0.0.57` :
+  * bootstrap `pluginManagement { repositories { ... } }` (résolution du settings plugin lui-même) ;
+  * plugins externes (`foojay`, `nmcp.settings`) conservés ; conserver le bloc `nmcpSettings` tolérant existant ;
+  * bloc `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = ...; jitpackConventionsVersion = "0.0.19"; projectName = "codex-plugin" }` ;
+  * supprimer le canal, les dépôts DRM, le catalogue `ws`, le shim `useModule` et `rootProject.name` délégués au plugin ;
+  * conserver en données du dépôt tout dépôt/plugin tiers requis (le plugin impose `PREFER_SETTINGS`) ;
+  * si le repo est multi-projet (build racine), migrer aussi le `settings.gradle.kts` racine.
+. Aligner les pins `education.cccp.build.*` → `0.0.57` et le catalogue/BOM workspace → `0.0.268` (branche JitPack conservée en donnée).
+. Déclarer les plugins `education.cccp.build.*` **sans version** (classpath settings) ; retirer aussi la version des plugins embarqués sur ce classpath (`org.jetbrains.kotlin.jvm`, `org.jetbrains.kotlinx.kover`) ; conserver versionnés les plugins absents du classpath (plugin-publish, node-gradle, foojay, nmcp, serialization, etc.).
+. Adapter les gardes locales qui lisent le texte de `settings.gradle.kts` (assertions workspace-catalog) vers les données `workspaceConventions`.
+. Vérifs locales (Local = Build, AUCUN test local) : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` si présent, `ktlintCheck`, `validatePlugins`, `verifyPublishedPin` si configuré — VERTS ; zéro secret ; aucun bump/publication/tag ; surface consommateur non modifiée.
+. Si un workflow `workflow_dispatch` existe, déclencher la CI manuelle (`gh workflow run test.yml --repo cccp-education/codex-gradle`, ou `ci.yml`) et consigner le run.
+. Clôture session (8 étapes) : rapport `.agents/sessions/NNN-*.adoc`, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc` si test modifié, archive mensuelle, backlog synchronisé, ligne « surface consommateur modifiée ? non ».
+. Commit/push conventionnel autorisé (repos publics) — un commit par borough (+ clôture).
+
+== Pièges
+
+* Bump catalogue `0.0.251` → `0.0.268` : `document-plugin 2.0.0` / `codebase-plugin 0.0.20` peuvent introduire des ruptures API ; si compilation rouge, corriger le consommateur minimal ou documenter le blocage (ne pas forcer).
+* `PREFER_SETTINGS` : les dépôts projet ajoutés par des plugins tiers sont ignorés (déclarer en settings si nécessaire).
+* Plugins sur classpath settings : ids sans version obligatoires, sinon « already on the classpath with an unknown version ».
+* Aucun `./gradlew test`/`check`/`build` local, aucune publication, aucun tag.
+
+== Critères d'acceptation
+
+* `settings.gradle.kts` factorisé, ids conventions sans version, compiles + ktlint + validatePlugins VERTS.
+* Gardes alignées, CI manuelle verte si workflow, clôture governance poussée, arbre propre.
