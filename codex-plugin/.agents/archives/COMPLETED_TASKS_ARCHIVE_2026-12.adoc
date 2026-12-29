@@ -1,5 +1,15 @@
 
 
+== Session 252 — 2026-12-29 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+
+=== Fait
+* `settings.gradle.kts` migré vers le settings plugin `build.workspace` `0.0.57`
+  (bootstrap + `nmcpSettings` tolérant + `workspaceConventions` catalogue `0.0.268`,
+  JitPack `0.0.136`/`0.0.19`, `projectName = "codex-plugin"`).
+* Plugins `education.cccp.build.*` sans version ; BOM centrale `0.0.268`.
+* Vérifs locales : compiles, `ktlintCheck`, `validatePlugins`, `verifyPublishedPin` VERTS ;
+  CI manuelle run `52463193900`. Aucune publication, aucun bump. Surface consommateur modifiée ? non.
+
 == Session 251 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait

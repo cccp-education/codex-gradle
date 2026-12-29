@@ -1,0 +1,49 @@
+= Session 252 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (consommateur, aucune publication)
+:epic: CNV-21 (vague 2)
+:borough: codex-gradle
+:plugin: codex-plugin
+
+== Mission
+
+Exécuter le cadrage `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
+
+== Livré
+
+* `codex-plugin/settings.gradle.kts` migré vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` :
+  - bootstrap `pluginManagement` conservé (`mavenLocal`, `gradlePluginPortal`, `mavenCentral`) ;
+  - `foojay-resolver-convention` `1.0.0`, `nmcp.settings` `1.5.0`, `workspace` `0.0.57` ;
+  - bloc `nmcpSettings` tolérant (`?: ""`) conservé ;
+  - `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "codex-plugin" }` ;
+  - canal, dépôts DRM, catalogue `ws`, shim `useModule` et `rootProject.name` délégués au plugin.
+* `codex-plugin/build.gradle.kts` : plugins `education.cccp.build.*` sans version
+  (classpath settings, y compris `smoke`/`kover`/`cucumber`) ; plateforme BOM
+  centrale alignée `0.0.251 → 0.0.268` (branche JitPack `0.0.136` conservée en
+  donnée) ; `publishingConventions` `publishedPin*` conservé ; plugins versionnés
+  absents du classpath conservés (`plugin-publish`, `serialization`, `codebase`).
+* `CodexPluginPublicationTest` : KDoc D4 aligné sur `workspaceConventions` ; aucune
+  assertion de lecture de `settings.gradle.kts` à adapter ; garde conservée.
+* Aucun code métier modifié, aucun bump, aucune publication, aucun tag.
+
+== Vérifs locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins verifyPublishedPin --no-daemon --console=plain
+----
+
+* `verifyPublishedPin` : `PUBLISHED PIN OK: codex-plugin == 0.0.13`.
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+  `validatePlugins` VERTS — `BUILD SUCCESSFUL in 2m`.
+* Zéro secret.
+
+== CI manuelle
+
+* `gh workflow run test.yml --repo cccp-education/codex-gradle` — run `52463193900`
+  (commit `66cdb53`).
+
+== Surface consommateur modifiée ?
+
+non — settings/build internes seulement, aucune API ni artefact publié modifié.

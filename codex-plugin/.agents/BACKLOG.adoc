@@ -1455,8 +1455,9 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 
 * [x] Adoption convention CNV-19 (pins `0.0.25`) — S-243.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` — ✅ TERMINÉ (S-252)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
 * Périmètre : `codex-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
+* Livré S-252 : settings migré (`workspaceConventions` catalogue `0.0.268`, JitPack `0.0.136`/`0.0.19`, `projectName = "codex-plugin"`), plugins conventions sans version, BOM `0.0.268`, `CodexPluginPublicationTest` conservé/KDoc aligné, vérifs locales + `verifyPublishedPin` VERTS, CI `52463193900`. Aucune publication, aucun bump. Surface consommateur modifiée ? non.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).

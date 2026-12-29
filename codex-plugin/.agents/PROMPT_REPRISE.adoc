@@ -1,17 +1,59 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 252
-:date: 2026-12-19
-:etat: ✅ S-251 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:session: 253
+:date: 2026-12-29
+:etat: ✅ S-252 — CNV-21-5 : conventions 0.0.57 + settings plugin `education.cccp.build.workspace` ; catalogue/BOM 0.0.268 ; CI `52463193900` ; aucune publication.
 
-== Session 246 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `BACKLOG.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
+== Session 252 — CNV-21-5 (TERMINÉE)
 
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `ecfbe36`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+* `settings.gradle.kts` migré vers le settings plugin `education.cccp.build.workspace`
+  `0.0.57` : bootstrap `pluginManagement`, `nmcpSettings` tolérant conservé,
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "codex-plugin" }`.
+* Canal, dépôts DRM, catalogue `ws`, shim `useModule`, `rootProject.name` délégués au plugin.
+* `build.gradle.kts` : plugins `education.cccp.build.*` sans version ; BOM centrale
+  `0.0.251 → 0.0.268` (branche JitPack `0.0.136` conservée en donnée) ;
+  `publishingConventions` `publishedPin*` conservé ; `CodexPluginPublicationTest` conservé.
+* Vérifs locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `verifyPublishedPin` VERTS
+  (`PUBLISHED PIN OK: codex-plugin == 0.0.13`).
+* CI manuelle `test.yml` : run `52463193900` (commit `66cdb53`).
+* Surface consommateur modifiée ? **non** — aucune publication, aucun bump, aucun tag.
+* Rapport : `.agents/sessions/252-cnv-21-5-settings-plugin-conventions-0-0-57.adoc`.
 
-== Clôture S-250 — Release 0.0.13 (train 0.0.250)
+== État acquis
 
-Correctif issue #5 publié Central + Portal (bundle 02c4a05d), tag v0.0.13 ; CI 50277465781 et guards 50283425333 vertes.
-Rapport : `.agents/sessions/250-release-0.0.13-train-0.0.250.adoc`.
+* Build autonome `cd codex-plugin && ./gradlew …` (JDK 25), Gradle 9.9.4.
+* Version locale `0.0.13`. Conventions `0.0.57` (settings plugin `build.workspace`).
+  Catalogue workspace central `0.0.268`, JitPack catalogue `0.0.136`, shim `0.0.19`.
+* `check` = projet racine `codex-plugin`, runners Cucumber dédiés.
+* Canal = propriété `-Pchannel` (`central` défaut), jamais une branche.
+
+== Prochaine session (253)
+
+* Aucun EPIC ouvert — maintenance/publication à la demande du pilote.
+* Suivre le prochain train catalogue/BOM si la surface change.
+* Candidats : re-pin catalogue (aligner `workspaceConventions.catalogVersion` +
+  `workspace-bom` dans `build.gradle.kts`), dette éventuelle release codex.
+
+== Règles absolues
+
+* Local = Build, Tests = CI : compiler/builder en local seulement ;
+  `test`/`cucumberTest`/`check`/`build` s'exécutent en CI après push.
+* Baby-step TDD/BDD/DDD strict (RED → GREEN → REFACTOR).
+* Git autorisé — zéro secret commité. Aucune publication/tag sans instruction.
+* Vérifier le working tree avant toute mission (`git status`).
+* Hors scope : EPICs de traduction engageant un LLM (consigne pilote).
+
+== Pièges
+
+* `PREFER_SETTINGS` : les dépôts projet tiers sont ignorés (déclarer en settings si nécessaire).
+* Plugins sur classpath settings : ids conventions sans version (= « already on the classpath » sinon).
+* Garde `CodexPluginPublicationTest` : version injectée par Gradle (`ws.versions.*`),
+  ne jamais lire le repo voisin `workspace-bom`.
+* `verifyPublishedPin` = preuve locale de cohérence catalogue publié.
+
+== Références
+
+* `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` (cadre S-252)
+* `.agents/sessions/252-cnv-21-5-settings-plugin-conventions-0-0-57.adoc`
+* `.agents/sessions/251-catalog-0.0.251.adoc`
+* `.agents/sessions/250-release-0.0.13-train-0.0.250.adoc`

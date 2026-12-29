@@ -1,4 +1,13 @@
 = TEST_COVERAGE_ANALYSIS — codex-gradle
+:date: 2026-12-29
+:session: 252
+
+== Session 252 — CNV-21-5 adoption conventions 0.0.57
+
+*Aucun nouveau test* — seul le KDoc D4 de `CodexPluginPublicationTest` est aligné
+sur `workspaceConventions` (le guard ne lisait pas `settings.gradle.kts`).
+`compileTestKotlin` VERT ; tests = CI manuelle (`test.yml`, run `52463193900`).
+
 :date: 2026-10-02
 :session: 233
 
