@@ -42,7 +42,8 @@ Exécuter le cadrage `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`
 == CI manuelle
 
 * `gh workflow run test.yml --repo cccp-education/codex-gradle` — run `52463193900`
-  (commit `66cdb53`).
+  (commit `66cdb53`) : **✅ success** — jobs `Build & Test` ✅ et
+  `Smoke (deliverable chunks.json)` ✅.
 
 == Surface consommateur modifiée ?
 
