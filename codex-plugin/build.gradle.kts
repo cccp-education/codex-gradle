@@ -4,13 +4,13 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.35"
-    id("education.cccp.build.publishing") version "0.0.35"
-    id("education.cccp.build.lint") version "0.0.35"
-    id("education.cccp.build.kover") version "0.0.35"
-    id("education.cccp.build.cucumber") version "0.0.35"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
+    id("education.cccp.build.kover")
+    id("education.cccp.build.cucumber")
     // GBL-019 US-4 — deliverable smoke (usable chunks.json, @Tag("smoke"), never in check).
-    id("education.cccp.build.smoke") version "0.0.35"
+    id("education.cccp.build.smoke")
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
@@ -47,8 +47,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.251"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.251"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))

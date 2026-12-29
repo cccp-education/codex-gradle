@@ -10,7 +10,8 @@ import kotlin.text.Charsets.UTF_8
  *
  * D3: the plugin self version is derived from the version catalog — the ws
  * catalog (`ws.versions.codex.plugin.get()`) is the cross-borough source of truth.
- * D4: the borough pins the catalog once in settings.gradle.kts.
+ * D4: the borough pins the catalog once in `settings.gradle.kts`
+ * (`workspaceConventions.catalogVersion`, supplied by the workspace settings plugin).
  * D5 hygiene: the local toml self version and the ws catalog version must agree,
  * and the platform pin must match the ws catalog BOM version.
  */
