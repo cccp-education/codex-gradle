@@ -1,26 +1,24 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 254
+:session: 255
 :date: 2026-12-29
-:etat: ✅ S-253 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, locking) ; CI `test.yml` scope=all run `52470371761` verte ; aucune publication.
+:etat: ✅ S-254 — GBL-030 : remédiation CVE `tika 3.4.0` + `jackson 2.21.10` ; lockfile régénéré ; gates locales VERTS ; aucune publication.
 
-== Session 253 — CNV-21-4 (TERMINÉE)
+== Session 254 — GBL-030 remédiation CVE (TERMINÉE)
 
-* `build.gradle.kts` : `id("education.cccp.build.quality")` ajouté (conventions
-  gelées `0.0.57` : `allWarningsAsErrors`, `-Xexplicit-api=strict`, ABI,
-  `lockAllConfigurations`).
-* API publique explicite : 265 diagnostics corrigés dans les 58 fichiers
-  `src/main/kotlin/codex/**` (256 `public` + 9 types explicites) ;
-  2 warnings Kotlin corrigés (`OntologyDeriver` `getOrPut`, `CodexSmokeTest`
-  `@OptIn(ExperimentalSerializationApi::class)`).
-* Générés : `api/codex-plugin.api` (1016 lignes), `gradle.lockfile`
-  (750 lignes), `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
+* `gradle/libs.versions.toml` : `tika = "3.1.0"` → `"3.4.0"` (GHSA-f58c-gq56-vjjf,
+  CRITICAL XXE), `jackson = "2.21.2"` → `"2.21.10"`.
+* `gradle.lockfile` régénéré (`dependencies --write-locks`) : Tika `3.4.0`,
+  Jackson effectif `2.23.0` (tiré par Tika 3.4.0, au-dessus du pin `2.21.10`).
+* Toml racine `codex-gradle/gradle/libs.versions.toml` versionless (inchangé),
+  aucun littéral dans `build.gradle.kts`/`src` ; versions plugin `education.cccp`
+  et `workspace-bom` non touchées.
 * Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
   `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
-  `checkKotlinAbi`, `verifyPublishedPin` VERTS
-  (`PUBLISHED PIN OK: codex-plugin == 0.0.13`).
-* Garde `CodexPluginPublicationTest` non modifiée.
-* Surface consommateur modifiée ? **non** — aucune publication, aucun bump, aucun tag.
-* Rapport : `.agents/sessions/253-cnv-21-4-quality-adoption.adoc`.
+  `checkKotlinAbi` VERTS (aucune rupture d'API Tika 3.4).
+* Aucun bump de version plugin (`0.0.13`), aucun tag, aucune publication.
+* Surface consommateur modifiée ? **oui (POM tika/jackson)** → candidat release
+  + train MEMPHIS.
+* Rapport : `.agents/sessions/254-gbl-030-cve-bump-tika-jackson.adoc`.
 
 == État acquis
 
@@ -28,13 +26,16 @@
 * Version locale `0.0.13`. Conventions `0.0.57` (settings plugin `build.workspace`
   + convention `quality`). Catalogue workspace central `0.0.268`, JitPack
   catalogue `0.0.136`, shim `0.0.19`.
+* Dépendances CVE : Tika `3.4.0`, Jackson effectif `2.23.0` (pin toml `2.21.10`).
 * `check` = projet racine `codex-plugin`, runners Cucumber dédiés.
 * Canal = propriété `-Pchannel` (`central` défaut), jamais une branche.
 
-== Prochaine session (254)
+== Prochaine session (255)
 
-* Aucun EPIC ouvert — maintenance/publication à la demande du pilote.
-* Suivre le prochain train catalogue/BOM si la surface change.
+* Suite GBL-030 : release `codex-plugin` (bump version + publication via le train)
+  pour diffuser la remédiation CVE (tika/jackson) aux consommateurs.
+* Train MEMPHIS si la surface publiée change (catalogue/BOM).
+* CI manuelle `test.yml` (`scope=all`) sur le commit poussé (preuve verte).
 * Candidats : re-pin catalogue (aligner `workspaceConventions.catalogVersion` +
   `workspace-bom` dans `build.gradle.kts`), dette éventuelle release codex.
 
@@ -58,9 +59,12 @@
   déclaration publique `main` exige `public` + type explicite) ; `allWarningsAsErrors`
   sur toutes les compilations ; dump ABI à régénérer (`updateKotlinAbi`) si l'API
   publique change.
+* Bump `tika` : vérifier la résolution effective au lockfile (Tika 3.4.0 tire
+  Jackson 2.23.0, au-dessus du pin explicite).
 
 == Références
 
+* `.agents/sessions/254-gbl-030-cve-bump-tika-jackson.adoc` (S-254)
 * `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` (cadre S-253)
 * `.agents/sessions/253-cnv-21-4-quality-adoption.adoc`
 * `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` (cadre S-252)

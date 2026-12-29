@@ -67,3 +67,8 @@ git status --porcelain -- src/    # vide ? → règle EAGER
 
 Correctif issue #5 publié Central + Portal (bundle 02c4a05d), tag v0.0.13 ; CI 50277465781 et guards 50283425333 vertes.
 Rapport : `.agents/sessions/250-release-0.0.13-train-0.0.250.adoc`.
+
+== Clôture S-254 — GBL-030 remédiation CVE (tika 3.4.0 + jackson 2.21.10)
+
+Bump `tika` `3.1.0 → 3.4.0` (GHSA-f58c-gq56-vjjf) et `jackson` `2.21.2 → 2.21.10` ; lockfile régénéré (Tika 3.4.0, Jackson effectif 2.23.0) ; gates locales VERTS ; aucune publication, aucun bump de version. Surface consommateur modifiée ? oui (POM tika/jackson) → candidat release + train MEMPHIS.
+Rapport : `.agents/sessions/254-gbl-030-cve-bump-tika-jackson.adoc`.

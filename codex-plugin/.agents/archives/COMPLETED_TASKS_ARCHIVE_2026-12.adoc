@@ -47,3 +47,11 @@
 === Motif
 Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
 « à faire » dans l'ouverture suivante.
+
+== Session 254 — 2026-12-29 — GBL-030 remédiation CVE : Tika 3.4.0 + Jackson 2.21.10
+
+=== Fait
+* `gradle/libs.versions.toml` : `tika 3.1.0 → 3.4.0`, `jackson 2.21.2 → 2.21.10`.
+* `gradle.lockfile` régénéré (`--write-locks`) : Tika `3.4.0`, Jackson effectif `2.23.0`.
+* Gates : compiles, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS.
+* Aucune publication, aucun bump, aucun tag. Surface consommateur modifiée ? **oui (POM tika/jackson)** → candidat release + train MEMPHIS.

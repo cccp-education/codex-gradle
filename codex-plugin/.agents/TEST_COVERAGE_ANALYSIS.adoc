@@ -1,5 +1,17 @@
 = TEST_COVERAGE_ANALYSIS — codex-gradle
 :date: 2026-12-29
+:session: 254
+
+== Session 254 — GBL-030 remédiation CVE (Tika 3.4.0 + Jackson 2.21.10)
+
+*Aucun nouveau test* — bump de dépendances uniquement (`tika` `3.1.0 → 3.4.0`,
+`jackson` `2.21.2 → 2.21.10`, lockfile régénéré ; Jackson effectif `2.23.0`
+tiré par Tika 3.4.0). Aucun code source modifié, aucune rupture d'API Tika 3.4.
+`compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/
+`validatePlugins`/`checkKotlinAbi` VERTS ; aucun test local (Local = Build,
+Tests = CI).
+
+:date: 2026-12-29
 :session: 253
 
 == Session 253 — CNV-21-4 adoption convention `quality`
