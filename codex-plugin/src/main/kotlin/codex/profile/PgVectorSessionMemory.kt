@@ -37,7 +37,7 @@ import reactor.core.publisher.Mono
  *
  * @property config configuration de connexion pgvector
  */
-class PgVectorSessionMemory(
+public class PgVectorSessionMemory(
     private val config: ProfileConfig = ProfileConfig(),
 ) : SessionMemoryContract {
     private val model: AllMiniLmL6V2EmbeddingModel by lazy { AllMiniLmL6V2EmbeddingModel() }
@@ -47,7 +47,7 @@ class PgVectorSessionMemory(
      * Initialise le schéma `codex_learner_profiles` si nécessaire.
      * Idempotent — safe à appeler avant chaque save.
      */
-    fun initSchema() =
+    public fun initSchema(): Unit =
         runBlocking {
             val factory = createFactory()
             val conn = factory.create().awaitFirst()
@@ -60,7 +60,7 @@ class PgVectorSessionMemory(
             }
         }
 
-    override fun save(profile: LearnerProfile) =
+    override fun save(profile: LearnerProfile): Unit =
         runBlocking {
             val factory = createFactory()
             val conn = factory.create().awaitFirst()

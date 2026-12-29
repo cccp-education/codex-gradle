@@ -6,12 +6,12 @@ package codex.ocr
  * L'implémentation par défaut ([DiskCacheStorage]) persiste les entrées
  * sur disque (JSON). En test, une implémentation in-memory suffit.
  */
-interface CacheStorage {
+public interface CacheStorage {
     /** Lit l'entrée de cache pour une page, ou null si absente. */
-    fun read(pageId: String): CacheEntry?
+    public fun read(pageId: String): CacheEntry?
 
     /** Écrit (ou écrase) l'entrée de cache pour une page. */
-    fun write(
+    public fun write(
         pageId: String,
         entry: CacheEntry,
     )
@@ -24,7 +24,7 @@ interface CacheStorage {
  * @property sourceHash hash SHA-256 du contenu de l'image source
  * @property result le [OcrResult] produit par le pipeline OCR
  */
-data class CacheEntry(
+public data class CacheEntry(
     val sourceHash: String,
     val result: OcrResult,
 )
@@ -46,7 +46,7 @@ data class CacheEntry(
  * d'erreur de stockage (disque plein, permissions), le cache
  * dégrade silencieusement en miss (pas de crash du pipeline).
  */
-class OcrResultCache(
+public class OcrResultCache(
     private val storage: CacheStorage,
 ) {
     /**
@@ -55,7 +55,7 @@ class OcrResultCache(
      * @return le [OcrResult] si cache hit (hash match), null sinon
      *         (miss, pageId inconnu, hash différent, ou erreur stockage)
      */
-    fun lookup(
+    public fun lookup(
         pageId: String,
         sourceHash: String,
     ): OcrResult? {
@@ -74,7 +74,7 @@ class OcrResultCache(
      * En cas d'erreur de stockage, l'écriture est silencieusement ignorée
      * (dégradé — le pipeline continuera sans cache, pas de crash).
      */
-    fun store(
+    public fun store(
         pageId: String,
         sourceHash: String,
         result: OcrResult,
@@ -91,7 +91,7 @@ class OcrResultCache(
      *
      * @return true si [lookup] retournerait un résultat non-null
      */
-    fun isReusable(
+    public fun isReusable(
         pageId: String,
         sourceHash: String,
     ): Boolean = lookup(pageId, sourceHash) != null

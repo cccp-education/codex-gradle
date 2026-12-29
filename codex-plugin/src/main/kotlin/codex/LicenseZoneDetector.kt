@@ -7,7 +7,7 @@ package codex
  * @property CSS Proprietary license (closed-source code under foundry/private/)
  * @property UNKNOWN Unrecognized zone
  */
-enum class LicenseZone { OSS, CSS, UNKNOWN }
+public enum class LicenseZone { OSS, CSS, UNKNOWN }
 
 /**
  * Detects the license zone from the project's physical path.
@@ -17,7 +17,7 @@ enum class LicenseZone { OSS, CSS, UNKNOWN }
  * OSS zones are systematically tagged Apache-2.0,
  * CSS zones are tagged PROPRIETARY.
  */
-object LicenseZoneDetector {
+public object LicenseZoneDetector {
     /**
      * Detects the license zone from a project directory path.
      *
@@ -26,7 +26,7 @@ object LicenseZoneDetector {
      *         [LicenseZone.CSS] if "foundry/private/",
      *         [LicenseZone.UNKNOWN] otherwise
      */
-    fun detect(projectDir: String): LicenseZone {
+    public fun detect(projectDir: String): LicenseZone {
         val normalized = projectDir.replace("\\", "/")
         return when {
             normalized.contains("/foundry/public/") -> LicenseZone.OSS
@@ -41,7 +41,7 @@ object LicenseZoneDetector {
      * @param zone the license zone to convert
      * @return "Apache-2.0" for OSS, "PROPRIETARY" for CSS, "UNKNOWN" otherwise
      */
-    fun toLicenseName(zone: LicenseZone): String =
+    public fun toLicenseName(zone: LicenseZone): String =
         when (zone) {
             LicenseZone.OSS -> "Apache-2.0"
             LicenseZone.CSS -> "PROPRIETARY"

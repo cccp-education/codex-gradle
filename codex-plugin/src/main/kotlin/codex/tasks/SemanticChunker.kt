@@ -18,13 +18,13 @@ import java.security.MessageDigest
  * `ChunkDocumentTask` and `CodexPipelineTask` delegate to it (the
  * former since CDX-7-3, the latter since EPIC CDX-UNIFY).
  */
-object SemanticChunker {
+public object SemanticChunker {
     /**
      * A parsed heading section : heading line, numeric level, title, and
      * accumulated content lines. Public so tests can construct sections
      * directly for `buildSectionPath` verification.
      */
-    data class Section(
+    public data class Section(
         val headingLine: String,
         val headingLevel: Int,
         val headingText: String,
@@ -42,7 +42,7 @@ object SemanticChunker {
      * @param sourceDocument name of the source document (used in chunk ids + sectionPath)
      * @param license license tag to apply to all chunks
      */
-    fun chunk(
+    public fun chunk(
         text: String,
         sourceDocument: String,
         license: String,
@@ -52,7 +52,7 @@ object SemanticChunker {
      * Builds a hierarchical section path for the section at [currentIndex]
      * by walking ancestors with a strictly lower heading level.
      */
-    fun buildSectionPath(
+    public fun buildSectionPath(
         sections: List<Section>,
         currentIndex: Int,
     ): String {
@@ -77,7 +77,7 @@ object SemanticChunker {
      * non-code-fence lines of [lines]. Returns `null` when no usable
      * text is found.
      */
-    fun extractFirstTwoSentences(lines: List<String>): String? {
+    public fun extractFirstTwoSentences(lines: List<String>): String? {
         val textLines =
             lines.filter { l ->
                 val t = l.trim()

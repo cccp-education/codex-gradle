@@ -30,33 +30,33 @@ import org.gradle.work.DisableCachingByDefault
  * @property outputFile JSON output file
  */
 @DisableCachingByDefault(because = "ONNX pgvector search (R2DBC) — external dependencies, non-cacheable")
-abstract class CodexRetrieveTask : DefaultTask() {
+public abstract class CodexRetrieveTask : DefaultTask() {
     @get:Input
-    abstract val query: Property<String>
+    public abstract val query: Property<String>
 
     @get:Input
-    abstract val topK: Property<String>
+    public abstract val topK: Property<String>
 
     @get:Input
-    abstract val pgHost: Property<String>
+    public abstract val pgHost: Property<String>
 
     @get:Input
-    abstract val pgPort: Property<String>
+    public abstract val pgPort: Property<String>
 
     @get:Input
-    abstract val pgDatabase: Property<String>
+    public abstract val pgDatabase: Property<String>
 
     @get:Input
-    abstract val pgUser: Property<String>
+    public abstract val pgUser: Property<String>
 
     @get:Input
-    abstract val pgPassword: Property<String>
+    public abstract val pgPassword: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun retrieve() {
+    public fun retrieve() {
         val q = query.get()
         val k = topK.get().toInt()
 

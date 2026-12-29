@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
  * @property detail discriminating evidence (confidence value, missing image path); `null` when self-evident
  */
 @Serializable
-data class PageDoubt(
+public data class PageDoubt(
     val page: Int,
     val reason: OcrQualityReason,
     val detail: String? = null,
@@ -39,7 +39,7 @@ data class PageDoubt(
  * @property doubtful true when at least one resolved page carries an acquisition doubt
  */
 @Serializable
-data class ChunkPageProvenance(
+public data class ChunkPageProvenance(
     val chunkId: String,
     val sectionPath: String,
     val pages: List<Int> = emptyList(),

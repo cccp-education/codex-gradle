@@ -19,7 +19,7 @@ import kotlinx.serialization.Serializable
  * @property chunks per-chunk provenance, in chunk order
  */
 @Serializable
-data class PageProvenanceReport(
+public data class PageProvenanceReport(
     val sourceDocument: String,
     val chunkCount: Int,
     val resolvedCount: Int,
@@ -34,9 +34,9 @@ data class PageProvenanceReport(
         require(joinRate in 0.0..1.0) { "joinRate must be in [0.0, 1.0], got: $joinRate" }
     }
 
-    companion object {
+    public companion object {
         /** Builds the report from a resolved provenance list (derives the counts). */
-        fun of(
+        public fun of(
             sourceDocument: String,
             provenance: List<ChunkPageProvenance>,
         ): PageProvenanceReport {

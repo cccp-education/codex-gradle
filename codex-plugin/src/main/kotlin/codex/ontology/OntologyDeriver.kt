@@ -16,7 +16,7 @@ import codex.tasks.LddNode
  * The deriver is deterministic and side-effect free: the same inputs
  * always yield the same [OntologyMapping].
  */
-object OntologyDeriver {
+public object OntologyDeriver {
     private val createTableRegex =
         Regex("""CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)\s*\((.*?)\)\s*;""", RegexOption.DOT_MATCHES_ALL)
 
@@ -40,7 +40,7 @@ object OntologyDeriver {
      * @return an immutable [OntologyMapping] with the three computed
      *         views.
      */
-    fun derive(
+    public fun derive(
         lddNodes: List<LddNode>,
         sqlScript: String,
     ): OntologyMapping {
@@ -123,7 +123,9 @@ object OntologyDeriver {
     ): List<BoundedContext> {
         val tableNames = tables.keys
         val adjacency = mutableMapOf<String, MutableSet<String>>()
-        for (t in tableNames) adjacency.getOrPut(t) { mutableSetOf() }
+        for (t in tableNames) {
+            if (t !in adjacency) adjacency[t] = mutableSetOf()
+        }
         for ((from, targets) in outgoingFks) {
             for (to in targets) {
                 adjacency.getOrPut(from) { mutableSetOf() }.add(to)

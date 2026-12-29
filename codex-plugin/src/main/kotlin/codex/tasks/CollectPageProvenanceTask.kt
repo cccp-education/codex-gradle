@@ -40,14 +40,14 @@ import org.gradle.work.DisableCachingByDefault
  * - [pageProvenanceFile] `page-provenance.json` ([PageProvenanceReport])
  */
 @DisableCachingByDefault(because = "derived join over acquisition artefacts — cheap, non-cacheable")
-abstract class CollectPageProvenanceTask : DefaultTask() {
+public abstract class CollectPageProvenanceTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val chunksFile: RegularFileProperty
+    public abstract val chunksFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val tocFile: RegularFileProperty
+    public abstract val tocFile: RegularFileProperty
 
     /**
      * Optional acquisition-quality report (`OcrQualityReport`). Absent by
@@ -57,15 +57,15 @@ abstract class CollectPageProvenanceTask : DefaultTask() {
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val qualityReportFile: RegularFileProperty
+    public abstract val qualityReportFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val pageProvenanceFile: RegularFileProperty
+    public abstract val pageProvenanceFile: RegularFileProperty
 
     private val json = Json { ignoreUnknownKeys = true }
 
     @TaskAction
-    fun collectPageProvenance() {
+    public fun collectPageProvenance() {
         val chunksInput = chunksFile.asFile.get()
         val tocInput = tocFile.asFile.get()
         val output = pageProvenanceFile.asFile.get()

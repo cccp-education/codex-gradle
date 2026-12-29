@@ -22,7 +22,7 @@ import codex.ocr.OcrQualityReport
  * missing TOC, an unresolved section, or a non-numeric issue page never throws
  * — the chunk simply carries no page and no doubt.
  */
-object PageProvenanceResolver {
+public object PageProvenanceResolver {
     /**
      * Resolves the page provenance of every chunk.
      *
@@ -31,7 +31,7 @@ object PageProvenanceResolver {
      * @param qualityReport the optional acquisition report (page → doubt); `null` degrades to no doubt
      * @return one [ChunkPageProvenance] per input chunk, in input order
      */
-    fun resolve(
+    public fun resolve(
         chunks: List<DocumentChunk>,
         tocSections: List<TocSection>,
         qualityReport: OcrQualityReport?,
@@ -56,7 +56,7 @@ object PageProvenanceResolver {
      * `0.0` for an empty provenance (degraded silent). Used to measure the
      * TOC ↔ chunk join rate on the real corpus (cadrage risk).
      */
-    fun joinRate(provenance: List<ChunkPageProvenance>): Double {
+    public fun joinRate(provenance: List<ChunkPageProvenance>): Double {
         if (provenance.isEmpty()) return 0.0
         return provenance.count { it.pages.isNotEmpty() }.toDouble() / provenance.size.toDouble()
     }

@@ -22,22 +22,22 @@ import org.gradle.api.provider.Property
  * @property pgvectorUser PostgreSQL username (default: "codex")
  * @property pgvectorPassword PostgreSQL password (default: "codex")
  */
-abstract class CodexExtension {
-    abstract val zone: Property<LicenseZone>
+public abstract class CodexExtension {
+    public abstract val zone: Property<LicenseZone>
 
-    abstract val pgvectorHost: Property<String>
-    abstract val pgvectorPort: Property<String>
-    abstract val pgvectorDatabase: Property<String>
-    abstract val pgvectorUser: Property<String>
-    abstract val pgvectorPassword: Property<String>
+    public abstract val pgvectorHost: Property<String>
+    public abstract val pgvectorPort: Property<String>
+    public abstract val pgvectorDatabase: Property<String>
+    public abstract val pgvectorUser: Property<String>
+    public abstract val pgvectorPassword: Property<String>
 
-    abstract val ocrLanguage: Property<String>
+    public abstract val ocrLanguage: Property<String>
 
     /**
      * OCR-QUALITY-2 — real-confidence threshold below which an acquired page is
      * flagged `LOW_CONFIDENCE` in the quality report (default: 0.5).
      */
-    abstract val ocrLowConfidenceThreshold: Property<Double>
+    public abstract val ocrLowConfidenceThreshold: Property<Double>
 
     /**
      * When `true`, `transformCorpusToPdf` routes its output to `OSS/` or
@@ -45,7 +45,7 @@ abstract class CodexExtension {
      * `false` (default), the output goes to the configured `outputFile`
      * (backward compat).
      */
-    abstract val licenceRouting: Property<Boolean>
+    public abstract val licenceRouting: Property<Boolean>
 
     /**
      * CDX-DOUBT-BRIDGE-2 — when `true`, `generateCompositeContext` drops the
@@ -53,5 +53,5 @@ abstract class CodexExtension {
      * of annotating them. Default `false` — doubtful chunks are kept and
      * annotated with the `[DOUBTFUL confidence=…]` marker (backward compat).
      */
-    abstract val excludeDoubtfulDocs: Property<Boolean>
+    public abstract val excludeDoubtfulDocs: Property<Boolean>
 }

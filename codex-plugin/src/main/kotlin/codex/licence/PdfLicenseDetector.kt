@@ -21,7 +21,7 @@ import java.io.File
  *
  * The detection is case-insensitive and does not modify its inputs.
  */
-object PdfLicenseDetector {
+public object PdfLicenseDetector {
     private val ossPatterns: List<Regex> =
         listOf(
             Regex("""(?i)apache\s+license\s+2\.0"""),
@@ -48,7 +48,7 @@ object PdfLicenseDetector {
      * @return the detected [LicenseZone], or [LicenseZone.UNKNOWN] when no
      *         license marker is found.
      */
-    fun detect(text: String): LicenseZone {
+    public fun detect(text: String): LicenseZone {
         if (text.isBlank()) return LicenseZone.UNKNOWN
         if (ossPatterns.any { it.containsMatchIn(text) }) return LicenseZone.OSS
         if (cssPatterns.any { it.containsMatchIn(text) }) return LicenseZone.CSS
@@ -68,7 +68,7 @@ object PdfLicenseDetector {
      * @return the detected [LicenseZone], or [LicenseZone.UNKNOWN] on any
      *         error or absence of license marker.
      */
-    fun detect(pdfFile: File): LicenseZone {
+    public fun detect(pdfFile: File): LicenseZone {
         if (!pdfFile.exists() || !pdfFile.isFile) return LicenseZone.UNKNOWN
         return runCatching {
             Loader.loadPDF(pdfFile).use { doc ->

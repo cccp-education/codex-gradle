@@ -10,4 +10,4 @@ package codex.ocr
  * codebase (N1) without a N1→N2 dependency. Existing `codex.ocr.OcrResult`
  * imports resolve transparently (constructor + `of` companion factory).
  */
-typealias OcrResult = contracts.ocr.OcrResult
+public typealias OcrResult = contracts.ocr.OcrResult

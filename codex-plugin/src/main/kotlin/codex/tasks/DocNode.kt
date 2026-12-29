@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
  * @property children nested child nodes
  */
 @Serializable
-data class LddNode(
+public data class LddNode(
     val title: String = "",
     val level: Int = 0,
     val type: String? = null,
@@ -33,7 +33,7 @@ data class LddNode(
  * @property level section depth (-1 for paragraphs)
  * @property children mutable list of nested child nodes
  */
-data class DocNode(
+public data class DocNode(
     val title: String,
     val level: Int,
     val children: MutableList<DocNode> = mutableListOf(),
@@ -43,7 +43,7 @@ data class DocNode(
 }
 
 /** Converts this [LddNode] (serializable) to a mutable [DocNode]. */
-fun LddNode.toDocNode(): DocNode =
+public fun LddNode.toDocNode(): DocNode =
     if (type == "paragraph" || text != null) {
         DocNode(title = text ?: "", level = -1)
     } else {
@@ -52,7 +52,7 @@ fun LddNode.toDocNode(): DocNode =
     }
 
 /** Converts this [DocNode] (mutable) to a serializable [LddNode]. */
-fun DocNode.toLddNode(): LddNode {
+public fun DocNode.toLddNode(): LddNode {
     if (isParagraph) {
         return LddNode(type = "paragraph", text = title)
     }

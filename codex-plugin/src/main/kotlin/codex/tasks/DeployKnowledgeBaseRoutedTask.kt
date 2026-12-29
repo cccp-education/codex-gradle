@@ -33,18 +33,18 @@ import org.gradle.work.DisableCachingByDefault
  * location before delegating.
  */
 @DisableCachingByDefault(because = "Knowledge base routed export — non-cacheable (license detection + multi-format write)")
-abstract class DeployKnowledgeBaseRoutedTask : ExportKnowledgeBaseTask() {
+public abstract class DeployKnowledgeBaseRoutedTask : ExportKnowledgeBaseTask() {
     /** Source PDF scanned for license markers (Apache/CC/copyright). */
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val pdfFile: RegularFileProperty
+    public abstract val pdfFile: RegularFileProperty
 
     /**
      * Base directory under which zone subdirectories (`OSS/`, `office/`)
      * are resolved by [LicenseRouter].
      */
     @get:org.gradle.api.tasks.OutputDirectory
-    abstract val baseDir: DirectoryProperty
+    public abstract val baseDir: DirectoryProperty
 
     /**
      * Fallback license zone used when the PDF content yields
@@ -53,7 +53,7 @@ abstract class DeployKnowledgeBaseRoutedTask : ExportKnowledgeBaseTask() {
      */
     @get:org.gradle.api.tasks.Input
     @get:Optional
-    abstract val fallbackZone: Property<LicenseZone>
+    public abstract val fallbackZone: Property<LicenseZone>
 
     override fun export() {
         val pdf = pdfFile.asFile.get()

@@ -13,7 +13,7 @@ import java.io.File
  * The TOC is the source of truth for the section → page mapping. Parsing is
  * pure and deterministic — no file is mutated (Loi de l'Économie d'Encre).
  */
-object TocPageIndex {
+public object TocPageIndex {
     private val REF_PATTERN = Regex("""^\d+(\.\d+)*$""")
 
     /**
@@ -22,7 +22,7 @@ object TocPageIndex {
      * @return the sections (one per TOC row, pages expanded inline); empty if
      *   the file is missing, empty, or contains no valid data row.
      */
-    fun parse(tocFile: File): List<TocSection> {
+    public fun parse(tocFile: File): List<TocSection> {
         if (!tocFile.exists() || !tocFile.isFile) return emptyList()
         return parse(tocFile.readText())
     }
@@ -34,7 +34,7 @@ object TocPageIndex {
      * with fewer than four cells and rows without a numeric page are skipped
      * (degraded silent — an unpolluted TOC never fails).
      */
-    fun parse(content: String): List<TocSection> {
+    public fun parse(content: String): List<TocSection> {
         val sections = mutableListOf<TocSection>()
         for (rawLine in content.lineSequence()) {
             val line = rawLine.trim()
@@ -69,7 +69,7 @@ object TocPageIndex {
      * normalizing to empty are dropped; duplicate titles union their pages in
      * order.
      */
-    fun pageIndex(sections: List<TocSection>): Map<String, List<Int>> {
+    public fun pageIndex(sections: List<TocSection>): Map<String, List<Int>> {
         val index = linkedMapOf<String, MutableList<Int>>()
         for (section in sections) {
             val key = ProvenanceTitleNormalizer.normalize(section.title)

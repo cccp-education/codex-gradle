@@ -25,7 +25,7 @@ package codex.enrichment
  *
  * The normalizer is deterministic, side-effect free and idempotent.
  */
-object SectionTitleNormalizer {
+public object SectionTitleNormalizer {
     private val htmlEntity = Regex("""&(#[0-9]+|#x[0-9a-fA-F]+|[a-zA-Z]+[0-9]*);""")
     private val footnoteMacro = Regex("""footnote:\[\d+]""")
     private val htmlTag = Regex("""<[^>]*>""")
@@ -37,7 +37,7 @@ object SectionTitleNormalizer {
      * Returns the canonical form of [title], or the empty string for
      * blank or dot-leader-only titles.
      */
-    fun normalize(raw: String): String {
+    public fun normalize(raw: String): String {
         var s = unescape(raw)
         s = s.replace(footnoteMacro, "")
         s = s.replace(htmlTag, "")

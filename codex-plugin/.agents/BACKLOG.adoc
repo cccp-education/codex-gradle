@@ -1461,3 +1461,10 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 * Périmètre : `codex-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
 * Livré S-252 : settings migré (`workspaceConventions` catalogue `0.0.268`, JitPack `0.0.136`/`0.0.19`, `projectName = "codex-plugin"`), plugins conventions sans version, BOM `0.0.268`, `CodexPluginPublicationTest` conservé/KDoc aligné, vérifs locales + `verifyPublishedPin` VERTS, CI `52463193900`. Aucune publication, aucun bump. Surface consommateur modifiée ? non.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+
+== ✅ CNV-21-4 — Adoption de la convention `quality` (warnings-as-errors, explicit API, ABI, locking) — ✅ TERMINÉ (S-253)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `codex-plugin` — `id("education.cccp.build.quality")` dans `build.gradle.kts`, API publique explicite du `main` (58 fichiers `codex.*`), warnings main/test/functionalTest, dump ABI `api/codex-plugin.api`, lockfiles `gradle.lockfile` + `settings-gradle.lockfile`, gardes `CodexPluginPublicationTest` + `verifyPublishedPin` conservées.
+* Livré S-253 : plugin `quality` ajouté (conventions `0.0.57`) ; API explicite (265 diagnostics : 256 `public` + 9 types explicites, comportement identique) ; 2 warnings Kotlin corrigés (`OntologyDeriver` `getOrPut`, `CodexSmokeTest` opt-in sérialisation) ; `api/codex-plugin.api` (1016 lignes), `gradle.lockfile` (750 lignes), `settings-gradle.lockfile` (`workspace-catalog:0.0.268`) ; compiles/ktlint/validatePlugins/checkKotlinAbi/verifyPublishedPin VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`) ; CI manuelle `test.yml` (`scope=all`). Aucune publication, aucun bump, aucun tag. Surface consommateur modifiée ? **non**.
+* Priorité : P1 (généralisation CNV-21-4, vague 2 — pilotes `bureau`/`document`).

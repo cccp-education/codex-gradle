@@ -20,16 +20,16 @@ import org.gradle.work.DisableCachingByDefault
  * @property markdownFile output Markdown file
  */
 @DisableCachingByDefault(because = "AsciiDoc → Markdown conversion — pure computation, non-cacheable")
-abstract class ConvertToMarkdownTask : DefaultTask() {
+public abstract class ConvertToMarkdownTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val adocFile: RegularFileProperty
+    public abstract val adocFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val markdownFile: RegularFileProperty
+    public abstract val markdownFile: RegularFileProperty
 
     @TaskAction
-    fun convert() {
+    public fun convert() {
         val input = adocFile.asFile.get()
         val output = markdownFile.asFile.get()
 

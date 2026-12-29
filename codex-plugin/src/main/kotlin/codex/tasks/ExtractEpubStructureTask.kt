@@ -18,16 +18,16 @@ import java.io.FileInputStream
 import javax.xml.parsers.DocumentBuilderFactory
 
 @DisableCachingByDefault(because = "Apache Tika EPUB extraction — external process, non-cacheable")
-abstract class ExtractEpubStructureTask : DefaultTask() {
+public abstract class ExtractEpubStructureTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val epubFile: RegularFileProperty
+    public abstract val epubFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun extract() {
+    public fun extract() {
         val input = epubFile.asFile.get()
         val output = outputFile.asFile.get()
 

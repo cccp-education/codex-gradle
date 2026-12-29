@@ -10,4 +10,4 @@ package codex.ocr
  * without a N1→N2 dependency. Existing `codex.ocr.OcrEngine` imports
  * resolve transparently.
  */
-typealias OcrEngine = contracts.ocr.OcrEngine
+public typealias OcrEngine = contracts.ocr.OcrEngine

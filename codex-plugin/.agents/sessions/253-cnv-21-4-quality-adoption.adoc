@@ -1,0 +1,77 @@
+= Session 253 — CNV-21-4 : adoption de la convention `quality` (explicit API, ABI, locking)
+
+:session: 253
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (consommateur, aucune publication)
+:epic: CNV-21 (vague 2)
+:borough: codex-gradle
+:plugin: codex-plugin
+
+== Mission
+
+Exécuter le cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` — adopter la
+convention gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
+`codex-plugin`, selon le pattern pilote (`bureau-gradle`, `document-gradle`).
+
+== Livré
+
+* `codex-plugin/build.gradle.kts` : `id("education.cccp.build.quality")` ajouté
+  dans le bloc `plugins {}` (seule modification du build ; aucun autre knob).
+* **API publique explicite** (`-Xexplicit-api=strict` sur `compileKotlin`) :
+  - 256 diagnostics de visibilité `public` corrigés dans les 58 fichiers
+    `src/main/kotlin/codex/**` (classes, objets, interfaces, fonctions,
+    propriétés, `const val` — insertion mécanique de `public` aux positions
+    signalées par le compilateur) ;
+  - 9 types explicites ajoutés (`FontStyle.isMonospace/isBold/isItalic : Boolean`,
+    `TocNoiseDetector.TOC_NOISE_CONFIDENCE : Double`,
+    `OcrQualityAnalyzer.SHORT_THRESHOLD : Int` /
+    `DEFAULT_LOW_CONFIDENCE : Double`,
+    `PgVectorSessionMemory.initSchema() : Unit` / `save(...) : Unit`,
+    `CodexIngestTask.ingest() : Unit`) ;
+  - total : **265 diagnostics explicit-API corrigés**, comportement identique.
+* **Warnings Kotlin résolus** (`allWarningsAsErrors = true` sur toutes les
+  compilations) :
+  - `main` : 1 warning — `OntologyDeriver.kt` (`Unused return value of
+    'getOrPut'`) → initialisation `adjacency` par test d'appartenance ;
+  - `functionalTest` : 1 warning — `CodexSmokeTest.kt`
+    (`prettyPrintIndent` expérimental) → `@OptIn(ExperimentalSerializationApi::class)` ;
+  - `test` : 0 warning.
+* **Dump ABI** : `codex-plugin/api/codex-plugin.api` généré par
+  `./gradlew updateKotlinAbi` (1016 lignes).
+* **Lockfiles** :
+  - `codex-plugin/gradle.lockfile` (750 lignes, configurations compile/runtime/
+    test/functionalTest/outils) généré par `./gradlew dependencies --write-locks` ;
+  - `codex-plugin/settings-gradle.lockfile` (`workspace-catalog:0.0.268`)
+    généré dans la même passe.
+* Garde locale `CodexPluginPublicationTest` **non modifiée** (aucun impact) ;
+  `verifyPublishedPin` conservé et VERT.
+
+== Vérifications locales (Local = Build, Tests = CI)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck validatePlugins checkKotlinAbi verifyPublishedPin \
+  --no-daemon --console=plain
+----
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` : VERT.
+* `ktlintCheck` : VERT.
+* `validatePlugins` : VERT.
+* `checkKotlinAbi` : VERT.
+* `verifyPublishedPin` : `PUBLISHED PIN OK: codex-plugin == 0.0.13`.
+* Aucune suite de tests lancée en local (`test`/`check`/`build`/`functionalTest`/
+  `cucumberTest` jamais exécutés). Zéro secret, zéro Python.
+
+== Garde / surface
+
+* Garde `CodexPluginPublicationTest` non modifiée.
+* Surface consommateur modifiée ? **non** — convention de build interne ; l'API
+  publique est rendue explicite à l'identique (aucun changement de signature
+  binaire ni de comportement).
+
+== Preuve CI
+
+* CI manuelle `gh workflow run test.yml --repo cccp-education/codex-gradle
+  -f scope=all -f note="CNV-21-4 quality adoption"` : à compléter (run id +
+  conclusion) après exécution.
+* Aucun bump de version, aucune publication, aucun tag.

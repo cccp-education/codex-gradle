@@ -1,5 +1,19 @@
 = TEST_COVERAGE_ANALYSIS — codex-gradle
 :date: 2026-12-29
+:session: 253
+
+== Session 253 — CNV-21-4 adoption convention `quality`
+
+*Aucun nouveau test* — seul `CodexSmokeTest` (functionalTest) a reçu
+`@OptIn(ExperimentalSerializationApi::class)` pour satisfaire
+`allWarningsAsErrors` (warning `prettyPrintIndent` expérimental, comportement
+inchangé). L'API publique `main` est rendue explicite (265 diagnostics) sans
+modification de comportement ; dump ABI `api/codex-plugin.api` généré
+(`checkKotlinAbi` VERT). `compileKotlin`/`compileTestKotlin`/
+`compileFunctionalTestKotlin` VERTS ; tests = CI manuelle (`test.yml`,
+`scope=all`).
+
+:date: 2026-12-29
 :session: 252
 
 == Session 252 — CNV-21-5 adoption conventions 0.0.57

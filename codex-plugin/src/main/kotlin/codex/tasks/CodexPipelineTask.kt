@@ -32,7 +32,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 import codex.Metadata as CodexMetadata
 
 @Serializable
-data class PipelineResult(
+public data class PipelineResult(
     val sourceDocument: String,
     val format: String,
     val license: String,
@@ -42,36 +42,36 @@ data class PipelineResult(
 )
 
 @DisableCachingByDefault(because = "PDF/Tika/ONNX extraction pipeline — external processes, non-cacheable")
-abstract class CodexPipelineTask : DefaultTask() {
+public abstract class CodexPipelineTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Optional
     @get:Input
-    abstract val licenseName: Property<String>
+    public abstract val licenseName: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @get:Input
-    abstract val pgHost: Property<String>
+    public abstract val pgHost: Property<String>
 
     @get:Input
-    abstract val pgPort: Property<String>
+    public abstract val pgPort: Property<String>
 
     @get:Input
-    abstract val pgDatabase: Property<String>
+    public abstract val pgDatabase: Property<String>
 
     @get:Input
-    abstract val pgUser: Property<String>
+    public abstract val pgUser: Property<String>
 
     @get:Input
-    abstract val pgPassword: Property<String>
+    public abstract val pgPassword: Property<String>
 
     @get:Optional
     @get:Input
-    abstract val batchSize: Property<String>
+    public abstract val batchSize: Property<String>
 
     /**
      * When `true`, the pipeline routes its output to `baseDir/OSS/` or
@@ -80,7 +80,7 @@ abstract class CodexPipelineTask : DefaultTask() {
      * the output is written to [outputFile] (backward compat).
      */
     @get:Input
-    abstract val licenceRouting: Property<Boolean>
+    public abstract val licenceRouting: Property<Boolean>
 
     /**
      * Base directory under which zone subdirectories (`OSS/`, `office/`)
@@ -89,7 +89,7 @@ abstract class CodexPipelineTask : DefaultTask() {
     @get:Optional
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val baseDir: DirectoryProperty
+    public abstract val baseDir: DirectoryProperty
 
     /**
      * Fallback license zone used when the PDF content yields
@@ -98,7 +98,7 @@ abstract class CodexPipelineTask : DefaultTask() {
      */
     @get:Optional
     @get:Input
-    abstract val fallbackZone: Property<LicenseZone>
+    public abstract val fallbackZone: Property<LicenseZone>
 
     init {
         // Backward compat : licenceRouting defaults to false.
@@ -108,7 +108,7 @@ abstract class CodexPipelineTask : DefaultTask() {
     }
 
     @TaskAction
-    fun pipeline() {
+    public fun pipeline() {
         val file = sourceFile.asFile.get()
         val format =
             when {

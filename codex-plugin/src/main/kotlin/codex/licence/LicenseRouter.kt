@@ -14,7 +14,7 @@ import java.io.File
  * create directories on disk — callers are responsible for materializing the
  * resolved directory.
  */
-object LicenseRouter {
+public object LicenseRouter {
     /**
      * Resolves the output directory for the given license zone.
      *
@@ -22,7 +22,7 @@ object LicenseRouter {
      * @param baseDir the base directory under which zone subdirectories live.
      * @return the resolved target directory (not created on disk).
      */
-    fun route(
+    public fun route(
         zone: LicenseZone,
         baseDir: File,
     ): File =

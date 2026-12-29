@@ -7,6 +7,7 @@ import codex.provenance.PageProvenanceResolver
 import codex.provenance.TocPageIndex
 import codex.tasks.SemanticChunker
 import codex.tasks.TocNoiseDetector
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Tag
@@ -39,6 +40,7 @@ class CodexSmokeTest {
     @field:TempDir
     lateinit var workDir: File
 
+    @OptIn(ExperimentalSerializationApi::class)
     private val json =
         Json {
             prettyPrint = true

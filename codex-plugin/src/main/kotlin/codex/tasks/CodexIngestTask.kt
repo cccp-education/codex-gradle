@@ -62,10 +62,10 @@ import org.gradle.work.DisableCachingByDefault
  * @property batchSize number of chunks per batch (default: 32)
  */
 @DisableCachingByDefault(because = "ONNX embeddings + pgvector (R2DBC) — external dependencies, non-cacheable")
-abstract class CodexIngestTask : DefaultTask() {
+public abstract class CodexIngestTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val chunksFile: RegularFileProperty
+    public abstract val chunksFile: RegularFileProperty
 
     /**
      * Optional page provenance sidecar (`page-provenance.json`, a
@@ -78,23 +78,23 @@ abstract class CodexIngestTask : DefaultTask() {
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val pageProvenanceFile: ConfigurableFileCollection
+    public abstract val pageProvenanceFile: ConfigurableFileCollection
 
-    @get:Input abstract val pgHost: Property<String>
+    @get:Input public abstract val pgHost: Property<String>
 
-    @get:Input abstract val pgPort: Property<String>
+    @get:Input public abstract val pgPort: Property<String>
 
-    @get:Input abstract val pgDatabase: Property<String>
+    @get:Input public abstract val pgDatabase: Property<String>
 
-    @get:Input abstract val pgUser: Property<String>
+    @get:Input public abstract val pgUser: Property<String>
 
-    @get:Input abstract val pgPassword: Property<String>
+    @get:Input public abstract val pgPassword: Property<String>
 
     @get:Optional @get:Input
-    abstract val batchSize: Property<String>
+    public abstract val batchSize: Property<String>
 
     @TaskAction
-    fun ingest() =
+    public fun ingest(): Unit =
         runBlocking {
             val input = chunksFile.asFile.get()
             val host = pgHost.get()

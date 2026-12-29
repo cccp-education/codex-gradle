@@ -11,6 +11,8 @@ plugins {
     id("education.cccp.build.cucumber")
     // GBL-019 US-4 — deliverable smoke (usable chunks.json, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
+    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
+    id("education.cccp.build.quality")
 }
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────

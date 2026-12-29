@@ -29,8 +29,8 @@ import org.gradle.work.DisableCachingByDefault
  * @property outputFile output JSON ontology mapping file.
  */
 @DisableCachingByDefault(because = "SQL LMD → ontology mapping — deterministic pure computation, non-cacheable")
-abstract class DeriveOntologyTask : DefaultTask() {
-    companion object {
+public abstract class DeriveOntologyTask : DefaultTask() {
+    public companion object {
         // `prettyPrintIndent` is still experimental in kotlinx.serialization
         // (no stable equivalent preserves the 2-space indent), so the format
         // is opted-in once here and reused — pattern AsciiDocToJsonLddTask.
@@ -44,17 +44,17 @@ abstract class DeriveOntologyTask : DefaultTask() {
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sqlFile: RegularFileProperty
+    public abstract val sqlFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val jsonFile: RegularFileProperty
+    public abstract val jsonFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun derive() {
+    public fun derive() {
         val sqlInput = sqlFile.asFile.get()
         val lddInput = jsonFile.asFile.get()
         val output = outputFile.asFile.get()

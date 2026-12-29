@@ -21,16 +21,16 @@ import org.gradle.work.DisableCachingByDefault
  * @property outputFile output plain text file
  */
 @DisableCachingByDefault(because = "PDFBox text extraction — external process, non-cacheable")
-abstract class ExtractTextTask : DefaultTask() {
+public abstract class ExtractTextTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val pdfFile: RegularFileProperty
+    public abstract val pdfFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun extract() {
+    public fun extract() {
         val input = pdfFile.asFile.get()
         val output = outputFile.asFile.get()
 

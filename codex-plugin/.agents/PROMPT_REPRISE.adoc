@@ -1,33 +1,37 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 253
+:session: 254
 :date: 2026-12-29
-:etat: ✅ S-252 — CNV-21-5 : conventions 0.0.57 + settings plugin `education.cccp.build.workspace` ; catalogue/BOM 0.0.268 ; CI `52463193900` ; aucune publication.
+:etat: ✅ S-253 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, locking) ; CI `test.yml` scope=all verte ; aucune publication.
 
-== Session 252 — CNV-21-5 (TERMINÉE)
+== Session 253 — CNV-21-4 (TERMINÉE)
 
-* `settings.gradle.kts` migré vers le settings plugin `education.cccp.build.workspace`
-  `0.0.57` : bootstrap `pluginManagement`, `nmcpSettings` tolérant conservé,
-  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "codex-plugin" }`.
-* Canal, dépôts DRM, catalogue `ws`, shim `useModule`, `rootProject.name` délégués au plugin.
-* `build.gradle.kts` : plugins `education.cccp.build.*` sans version ; BOM centrale
-  `0.0.251 → 0.0.268` (branche JitPack `0.0.136` conservée en donnée) ;
-  `publishingConventions` `publishedPin*` conservé ; `CodexPluginPublicationTest` conservé.
-* Vérifs locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
-  `ktlintCheck`, `validatePlugins`, `verifyPublishedPin` VERTS
+* `build.gradle.kts` : `id("education.cccp.build.quality")` ajouté (conventions
+  gelées `0.0.57` : `allWarningsAsErrors`, `-Xexplicit-api=strict`, ABI,
+  `lockAllConfigurations`).
+* API publique explicite : 265 diagnostics corrigés dans les 58 fichiers
+  `src/main/kotlin/codex/**` (256 `public` + 9 types explicites) ;
+  2 warnings Kotlin corrigés (`OntologyDeriver` `getOrPut`, `CodexSmokeTest`
+  `@OptIn(ExperimentalSerializationApi::class)`).
+* Générés : `api/codex-plugin.api` (1016 lignes), `gradle.lockfile`
+  (750 lignes), `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
+* Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`, `verifyPublishedPin` VERTS
   (`PUBLISHED PIN OK: codex-plugin == 0.0.13`).
-* CI manuelle `test.yml` : run `52463193900` (commit `66cdb53`).
+* Garde `CodexPluginPublicationTest` non modifiée.
 * Surface consommateur modifiée ? **non** — aucune publication, aucun bump, aucun tag.
-* Rapport : `.agents/sessions/252-cnv-21-5-settings-plugin-conventions-0-0-57.adoc`.
+* Rapport : `.agents/sessions/253-cnv-21-4-quality-adoption.adoc`.
 
 == État acquis
 
 * Build autonome `cd codex-plugin && ./gradlew …` (JDK 25), Gradle 9.9.4.
-* Version locale `0.0.13`. Conventions `0.0.57` (settings plugin `build.workspace`).
-  Catalogue workspace central `0.0.268`, JitPack catalogue `0.0.136`, shim `0.0.19`.
+* Version locale `0.0.13`. Conventions `0.0.57` (settings plugin `build.workspace`
+  + convention `quality`). Catalogue workspace central `0.0.268`, JitPack
+  catalogue `0.0.136`, shim `0.0.19`.
 * `check` = projet racine `codex-plugin`, runners Cucumber dédiés.
 * Canal = propriété `-Pchannel` (`central` défaut), jamais une branche.
 
-== Prochaine session (253)
+== Prochaine session (254)
 
 * Aucun EPIC ouvert — maintenance/publication à la demande du pilote.
 * Suivre le prochain train catalogue/BOM si la surface change.
@@ -50,10 +54,14 @@
 * Garde `CodexPluginPublicationTest` : version injectée par Gradle (`ws.versions.*`),
   ne jamais lire le repo voisin `workspace-bom`.
 * `verifyPublishedPin` = preuve locale de cohérence catalogue publié.
+* Convention `quality` : `-Xexplicit-api=strict` sur `compileKotlin` (toute nouvelle
+  déclaration publique `main` exige `public` + type explicite) ; `allWarningsAsErrors`
+  sur toutes les compilations ; dump ABI à régénérer (`updateKotlinAbi`) si l'API
+  publique change.
 
 == Références
 
+* `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` (cadre S-253)
+* `.agents/sessions/253-cnv-21-4-quality-adoption.adoc`
 * `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc` (cadre S-252)
 * `.agents/sessions/252-cnv-21-5-settings-plugin-conventions-0-0-57.adoc`
-* `.agents/sessions/251-catalog-0.0.251.adoc`
-* `.agents/sessions/250-release-0.0.13-train-0.0.250.adoc`

@@ -59,8 +59,8 @@ import java.security.MessageDigest
  *   When both [outputDir] and [outputFile] are set, both are written.
  */
 @DisableCachingByDefault(because = "LLM OCR call — external metered API, non-cacheable (Loi de l'Économie d'Encre)")
-abstract class CollectOcrTask : DefaultTask() {
-    companion object {
+public abstract class CollectOcrTask : DefaultTask() {
+    public companion object {
         // `prettyPrintIndent` is still experimental in kotlinx.serialization
         // (no stable equivalent preserves the 2-space indent), so the format
         // is opted-in once here and reused — pattern AsciiDocToJsonLddTask.
@@ -74,7 +74,7 @@ abstract class CollectOcrTask : DefaultTask() {
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val inputDir: DirectoryProperty
+    public abstract val inputDir: DirectoryProperty
 
     /**
      * Primary output directory for OCR results.
@@ -90,15 +90,15 @@ abstract class CollectOcrTask : DefaultTask() {
      */
     @get:OutputDirectory
     @get:Optional
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:OutputFile
     @get:Optional
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     // US-CDX-13-1 : cache disque optionnel pour éviter de re-OCRoiser
     // les images dont le hash n'a pas changé (Loi de l'Économie d'Encre).
@@ -106,7 +106,7 @@ abstract class CollectOcrTask : DefaultTask() {
     @get:InputDirectory
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val cacheDir: DirectoryProperty
+    public abstract val cacheDir: DirectoryProperty
 
     // CDX-OCR-1 : port AI OCR injectable (boundary rule — AI-assisted OCR is
     // actioned by the codebase socle, not by codex). The port is the existing
@@ -114,7 +114,7 @@ abstract class CollectOcrTask : DefaultTask() {
     // codebase) is wired by the composition root. Unset by default → degraded
     // Tesseract-only mode (functional, backward compatible).
     @get:Internal
-    abstract val aiEngine: Property<OcrEngine>
+    public abstract val aiEngine: Property<OcrEngine>
 
     // OCR-QUALITY-2 : optional acquisition-quality report. When set, the task
     // analyses each page (illisible marker, too-short body, real confidence
@@ -123,14 +123,14 @@ abstract class CollectOcrTask : DefaultTask() {
     // can target the doubtful pages. Unset by default → zero behaviour change.
     @get:OutputFile
     @get:Optional
-    abstract val qualityReportFile: RegularFileProperty
+    public abstract val qualityReportFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val lowConfidenceThreshold: Property<Double>
+    public abstract val lowConfidenceThreshold: Property<Double>
 
     @TaskAction
-    fun collectOcr() {
+    public fun collectOcr() {
         val input = inputDir.asFile.get()
         val lang = language.getOrElse("fr")
 

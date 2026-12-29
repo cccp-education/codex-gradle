@@ -17,9 +17,9 @@ private val ocrResultMapper: ObjectMapper =
         .registerModule(KotlinModule.Builder().build())
         .enable(SerializationFeature.INDENT_OUTPUT)
 
-fun readOcrResultFromJsonFile(file: File): OcrResult = ocrResultMapper.readValue(file, OcrResult::class.java)
+public fun readOcrResultFromJsonFile(file: File): OcrResult = ocrResultMapper.readValue(file, OcrResult::class.java)
 
-fun writeOcrResultToJsonFile(
+public fun writeOcrResultToJsonFile(
     dir: File,
     result: OcrResult,
 ): File {

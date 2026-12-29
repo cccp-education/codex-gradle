@@ -16,7 +16,7 @@ package codex.profile
  * @property username PostgreSQL username (default: "codex")
  * @property password PostgreSQL password (default: "codex")
  */
-data class ProfileConfig(
+public data class ProfileConfig(
     val host: String = "localhost",
     val port: Int = 5432,
     val database: String = "codex",

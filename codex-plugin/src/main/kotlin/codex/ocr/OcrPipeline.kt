@@ -23,7 +23,7 @@ package codex.ocr
  *
  * @property engines ordered list of OCR engines (fallback chain)
  */
-class OcrPipeline(
+public class OcrPipeline(
     private val engines: List<OcrEngine>,
 ) {
     /**
@@ -31,7 +31,7 @@ class OcrPipeline(
      *
      * @return the first [OcrResult] with non-empty text, or an empty result if all engines fail
      */
-    fun process(request: OcrRequest): OcrResult {
+    public fun process(request: OcrRequest): OcrResult {
         for (engine in engines) {
             val result = engine.process(request)
             if (result.structuredText.isNotEmpty()) {

@@ -28,8 +28,8 @@ import java.io.File
  * @property jsonFile output JSON LDD file
  */
 @DisableCachingByDefault(because = "AsciidoctorJ AST parsing — external process, non-cacheable")
-abstract class AsciiDocToJsonLddTask : DefaultTask() {
-    companion object {
+public abstract class AsciiDocToJsonLddTask : DefaultTask() {
+    public companion object {
         @OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
         private val jsonFormat =
             Json {
@@ -40,13 +40,13 @@ abstract class AsciiDocToJsonLddTask : DefaultTask() {
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val adocFile: RegularFileProperty
+    public abstract val adocFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val jsonFile: RegularFileProperty
+    public abstract val jsonFile: RegularFileProperty
 
     @TaskAction
-    fun convert() {
+    public fun convert() {
         val input = adocFile.asFile.get()
         val output = jsonFile.asFile.get()
 

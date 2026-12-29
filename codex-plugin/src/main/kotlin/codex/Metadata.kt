@@ -20,7 +20,7 @@ import java.time.Instant
  * @property version artifact version string
  * @property dependencies list of upstream boroughs this artifact depends on
  */
-data class Metadata(
+public data class Metadata(
     val source: String,
     val type: String,
     val sessions: Int,
@@ -29,7 +29,7 @@ data class Metadata(
     val version: String,
     val dependencies: List<String>,
 ) {
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             ObjectMapper()
                 .registerModule(KotlinModule.Builder().build())
@@ -42,7 +42,7 @@ data class Metadata(
          * @param metadata the metadata to persist
          * @return the created [File] handle
          */
-        fun writeTo(
+        public fun writeTo(
             dir: File,
             metadata: Metadata,
         ): File {
@@ -61,7 +61,7 @@ data class Metadata(
          * @param dependencies upstream borough dependencies (default: ["queens"])
          * @return a new [Metadata] with source set to "brooklyn"
          */
-        fun forBrooklyn(
+        public fun forBrooklyn(
             type: String = "pipeline",
             model: String = "onnx-local",
             sessions: Int = 0,

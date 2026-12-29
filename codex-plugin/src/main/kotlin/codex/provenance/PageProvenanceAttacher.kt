@@ -20,7 +20,7 @@ import codebase.store.DocumentChunk
  * unmatched id or an empty page list leaves the chunk untouched (Économie
  * d'Encre — a sidecar that adds nothing is not even allocated around).
  */
-object PageProvenanceAttacher {
+public object PageProvenanceAttacher {
     /**
      * Attaches to every chunk the page(s) the sidecar resolves for its
      * `id`, preserving the pages already carried.
@@ -31,7 +31,7 @@ object PageProvenanceAttacher {
      * @return the chunks with their resolved pages; the **same** list instance
      *   when the sidecar adds nothing (no needless allocation)
      */
-    fun attach(
+    public fun attach(
         chunks: List<DocumentChunk>,
         report: PageProvenanceReport?,
     ): List<DocumentChunk> {

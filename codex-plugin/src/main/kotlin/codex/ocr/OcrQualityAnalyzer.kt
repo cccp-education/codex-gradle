@@ -13,7 +13,7 @@ import java.io.File
  * only codex has the real [OcrResult.confidence] (OCR-QUALITY-1).
  */
 @Serializable
-enum class OcrQualityReason {
+public enum class OcrQualityReason {
     /** The vision engine could not read the page (marker emitted in the text). */
     ILLISIBLE,
 
@@ -36,7 +36,7 @@ enum class OcrQualityReason {
  * @property detail discriminating evidence (confidence value, missing image path); `null` when self-evident
  */
 @Serializable
-data class OcrQualityIssue(
+public data class OcrQualityIssue(
     val pageId: String,
     val imageFile: String,
     val reason: OcrQualityReason,
@@ -50,12 +50,12 @@ data class OcrQualityIssue(
  * @property issues all localised issues, in page order
  */
 @Serializable
-data class OcrQualityReport(
+public data class OcrQualityReport(
     val imagesScanned: Int,
     val issues: List<OcrQualityIssue>,
 ) {
     /** Counts issues per reason (reasons with zero issues are absent). */
-    fun issueCountByReason(): Map<OcrQualityReason, Int> = issues.groupingBy { it.reason }.eachCount()
+    public fun issueCountByReason(): Map<OcrQualityReason, Int> = issues.groupingBy { it.reason }.eachCount()
 }
 
 /**
@@ -73,9 +73,9 @@ data class OcrQualityReport(
  * Pure, deterministic, read-only (Loi de l'Économie d'Encre — no mutation).
  * Unit-testable without Gradle or I/O beyond an optional filesystem probe.
  */
-object OcrQualityAnalyzer {
-    const val SHORT_THRESHOLD = 40
-    const val DEFAULT_LOW_CONFIDENCE = 0.5
+public object OcrQualityAnalyzer {
+    public const val SHORT_THRESHOLD: Int = 40
+    public const val DEFAULT_LOW_CONFIDENCE: Double = 0.5
 
     private val ILLISIBLE_MARKERS = listOf("[ILLISIBLE]", "[ILLISIBL")
 
@@ -84,7 +84,7 @@ object OcrQualityAnalyzer {
     // that a block-only regex would silently skip).
     private val IMAGE_DIRECTIVE = Regex("""image::?([^\[\s]+)\[""")
 
-    fun analyze(
+    public fun analyze(
         pageId: String,
         imageFile: String,
         text: String,

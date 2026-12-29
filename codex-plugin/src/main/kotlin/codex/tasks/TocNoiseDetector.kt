@@ -29,9 +29,9 @@ import codebase.store.DoubtfulChunk
  *
  * Pure object — no I/O, no Gradle, unit-testable in isolation.
  */
-object TocNoiseDetector {
+public object TocNoiseDetector {
     /** Doubtful TOC chunks carry zero confidence — pure typographic noise. */
-    const val TOC_NOISE_CONFIDENCE = 0.0
+    public const val TOC_NOISE_CONFIDENCE: Double = 0.0
 
     private val HEADING_PATTERN = Regex("""^#{1,6}\s+.+$""")
     private val DOT_LEADER_PATTERN = Regex("""\.{4,}""")
@@ -40,7 +40,7 @@ object TocNoiseDetector {
      * True when [line] is a Markdown heading whose text carries a dot leader
      * (a run of four or more dots).
      */
-    fun isTocHeading(line: String): Boolean {
+    public fun isTocHeading(line: String): Boolean {
         val trimmed = line.trim()
         if (!HEADING_PATTERN.matches(trimmed)) return false
         return DOT_LEADER_PATTERN.containsMatchIn(trimmed)
@@ -49,14 +49,14 @@ object TocNoiseDetector {
     /**
      * True when any heading line of [chunk] is a TOC entry.
      */
-    fun isTocNoise(chunk: DocumentChunk): Boolean = chunk.content.lineSequence().any { isTocHeading(it) }
+    public fun isTocNoise(chunk: DocumentChunk): Boolean = chunk.content.lineSequence().any { isTocHeading(it) }
 
     /**
      * Derives the doubt metadata for [chunk]: a TOC-polluted chunk is doubtful
      * with zero confidence, every other chunk keeps the default full
      * confidence.
      */
-    fun doubtFor(chunk: DocumentChunk): DoubtMetadata =
+    public fun doubtFor(chunk: DocumentChunk): DoubtMetadata =
         if (isTocNoise(chunk)) {
             DoubtMetadata(confidence = TOC_NOISE_CONFIDENCE, doubtful = true)
         } else {
@@ -73,7 +73,7 @@ object TocNoiseDetector {
      * concern — the N1 socle stays agnostic and no codebase publication is
      * required.
      */
-    fun markDoubt(chunks: List<DocumentChunk>): List<DoubtfulChunk> =
+    public fun markDoubt(chunks: List<DocumentChunk>): List<DoubtfulChunk> =
         chunks.map { chunk ->
             val doubt = if (isTocNoise(chunk)) doubtFor(chunk) else DoubtPolicy.derive(chunk)
             DoubtfulChunk(chunk = chunk, doubt = doubt)

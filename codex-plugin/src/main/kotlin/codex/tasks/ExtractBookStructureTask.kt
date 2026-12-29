@@ -13,16 +13,16 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "PDFBox extraction + font analysis — external process, non-cacheable")
-abstract class ExtractBookStructureTask : DefaultTask() {
+public abstract class ExtractBookStructureTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val pdfFile: RegularFileProperty
+    public abstract val pdfFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun extract() {
+    public fun extract() {
         val input = pdfFile.asFile.get()
         val output = outputFile.asFile.get()
 
@@ -68,7 +68,7 @@ abstract class ExtractBookStructureTask : DefaultTask() {
         range: Double,
     ): HeaderThresholds = TypographicAnalyzer.computeThresholds(avg, max, min, range)
 
-    data class PositionedLine(
+    public data class PositionedLine(
         val text: String,
         val fontSize: Float,
         val fontStyle: FontStyle,

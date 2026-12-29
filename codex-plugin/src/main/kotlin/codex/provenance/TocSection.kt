@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
  *   deduplicated), possibly several when a section spans multiple scans
  */
 @Serializable
-data class TocSection(
+public data class TocSection(
     val ref: String,
     val title: String,
     val pages: List<Int>,

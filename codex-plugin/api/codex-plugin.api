@@ -1,0 +1,1016 @@
+public abstract class codex/CodexExtension {
+	public fun <init> ()V
+	public abstract fun getExcludeDoubtfulDocs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLicenceRouting ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOcrLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOcrLowConfidenceThreshold ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgvectorDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgvectorHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgvectorPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgvectorPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgvectorUser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getZone ()Lorg/gradle/api/provider/Property;
+}
+
+public final class codex/CodexPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class codex/LicenseZone : java/lang/Enum {
+	public static final field CSS Lcodex/LicenseZone;
+	public static final field OSS Lcodex/LicenseZone;
+	public static final field UNKNOWN Lcodex/LicenseZone;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodex/LicenseZone;
+	public static fun values ()[Lcodex/LicenseZone;
+}
+
+public final class codex/LicenseZoneDetector {
+	public static final field INSTANCE Lcodex/LicenseZoneDetector;
+	public final fun detect (Ljava/lang/String;)Lcodex/LicenseZone;
+	public final fun toLicenseName (Lcodex/LicenseZone;)Ljava/lang/String;
+}
+
+public final class codex/Metadata {
+	public static final field Companion Lcodex/Metadata$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcodex/Metadata;
+	public static synthetic fun copy$default (Lcodex/Metadata;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/Metadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Ljava/util/List;
+	public final fun getGeneratedAt ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getSessions ()I
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codex/Metadata$Companion {
+	public final fun forBrooklyn (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)Lcodex/Metadata;
+	public static synthetic fun forBrooklyn$default (Lcodex/Metadata$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lcodex/Metadata;
+	public final fun writeTo (Ljava/io/File;Lcodex/Metadata;)Ljava/io/File;
+}
+
+public final class codex/enrichment/EnrichedLddNode {
+	public static final field Companion Lcodex/enrichment/EnrichedLddNode$Companion;
+	public fun <init> (Lcodex/tasks/LddNode;Ljava/util/List;Ljava/util/List;DLjava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Lcodex/tasks/LddNode;Ljava/util/List;Ljava/util/List;DLjava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcodex/tasks/LddNode;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()D
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Lcodex/tasks/LddNode;Ljava/util/List;Ljava/util/List;DLjava/util/List;Ljava/util/List;)Lcodex/enrichment/EnrichedLddNode;
+	public static synthetic fun copy$default (Lcodex/enrichment/EnrichedLddNode;Lcodex/tasks/LddNode;Ljava/util/List;Ljava/util/List;DLjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcodex/enrichment/EnrichedLddNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getEntities ()Ljava/util/List;
+	public final fun getGraphifyNodes ()Ljava/util/List;
+	public final fun getLdd ()Lcodex/tasks/LddNode;
+	public final fun getRagChunks ()Ljava/util/List;
+	public final fun getSemanticDensity ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/enrichment/EnrichedLddNode$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/enrichment/EnrichedLddNode$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/enrichment/EnrichedLddNode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/enrichment/EnrichedLddNode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/enrichment/EnrichedLddNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/enrichment/GraphifyFileResolver : codex/enrichment/GraphifyResolver {
+	public fun <init> (Ljava/io/File;)V
+	public fun resolve (Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract interface class codex/enrichment/GraphifyResolver {
+	public abstract fun resolve (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class codex/enrichment/GraphifySectionBuilder {
+	public static final field INSTANCE Lcodex/enrichment/GraphifySectionBuilder;
+	public final fun build (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class codex/enrichment/JsonLddEnricher {
+	public static final field INSTANCE Lcodex/enrichment/JsonLddEnricher;
+	public final fun enrich (Ljava/util/List;Ljava/util/List;Lcodex/enrichment/GraphifyResolver;)Ljava/util/List;
+}
+
+public final class codex/enrichment/SectionTitleNormalizer {
+	public static final field INSTANCE Lcodex/enrichment/SectionTitleNormalizer;
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codex/licence/LicenseRouter {
+	public static final field INSTANCE Lcodex/licence/LicenseRouter;
+	public final fun route (Lcodex/LicenseZone;Ljava/io/File;)Ljava/io/File;
+}
+
+public final class codex/licence/PdfLicenseDetector {
+	public static final field INSTANCE Lcodex/licence/PdfLicenseDetector;
+	public final fun detect (Ljava/io/File;)Lcodex/LicenseZone;
+	public final fun detect (Ljava/lang/String;)Lcodex/LicenseZone;
+}
+
+public final class codex/ocr/CacheEntry {
+	public fun <init> (Ljava/lang/String;Lcontracts/ocr/OcrResult;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcontracts/ocr/OcrResult;
+	public final fun copy (Ljava/lang/String;Lcontracts/ocr/OcrResult;)Lcodex/ocr/CacheEntry;
+	public static synthetic fun copy$default (Lcodex/ocr/CacheEntry;Ljava/lang/String;Lcontracts/ocr/OcrResult;ILjava/lang/Object;)Lcodex/ocr/CacheEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResult ()Lcontracts/ocr/OcrResult;
+	public final fun getSourceHash ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class codex/ocr/CacheStorage {
+	public abstract fun read (Ljava/lang/String;)Lcodex/ocr/CacheEntry;
+	public abstract fun write (Ljava/lang/String;Lcodex/ocr/CacheEntry;)V
+}
+
+public final class codex/ocr/DiskCacheStorage : codex/ocr/CacheStorage {
+	public fun <init> (Ljava/io/File;)V
+	public fun read (Ljava/lang/String;)Lcodex/ocr/CacheEntry;
+	public fun write (Ljava/lang/String;Lcodex/ocr/CacheEntry;)V
+}
+
+public final class codex/ocr/OcrPipeline {
+	public fun <init> (Ljava/util/List;)V
+	public final fun process (Lcontracts/ocr/OcrRequest;)Lcontracts/ocr/OcrResult;
+}
+
+public final class codex/ocr/OcrQualityAnalyzer {
+	public static final field DEFAULT_LOW_CONFIDENCE D
+	public static final field INSTANCE Lcodex/ocr/OcrQualityAnalyzer;
+	public static final field SHORT_THRESHOLD I
+	public final fun analyze (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/io/File;D)Ljava/util/List;
+	public static synthetic fun analyze$default (Lcodex/ocr/OcrQualityAnalyzer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/io/File;DILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class codex/ocr/OcrQualityIssue {
+	public static final field Companion Lcodex/ocr/OcrQualityIssue$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcodex/ocr/OcrQualityReason;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcodex/ocr/OcrQualityReason;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcodex/ocr/OcrQualityReason;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcodex/ocr/OcrQualityReason;Ljava/lang/String;)Lcodex/ocr/OcrQualityIssue;
+	public static synthetic fun copy$default (Lcodex/ocr/OcrQualityIssue;Ljava/lang/String;Ljava/lang/String;Lcodex/ocr/OcrQualityReason;Ljava/lang/String;ILjava/lang/Object;)Lcodex/ocr/OcrQualityIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getImageFile ()Ljava/lang/String;
+	public final fun getPageId ()Ljava/lang/String;
+	public final fun getReason ()Lcodex/ocr/OcrQualityReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ocr/OcrQualityIssue$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ocr/OcrQualityIssue$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ocr/OcrQualityIssue;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ocr/OcrQualityIssue;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ocr/OcrQualityIssue$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ocr/OcrQualityReason : java/lang/Enum {
+	public static final field Companion Lcodex/ocr/OcrQualityReason$Companion;
+	public static final field ILLISIBLE Lcodex/ocr/OcrQualityReason;
+	public static final field IMAGE_MISSING Lcodex/ocr/OcrQualityReason;
+	public static final field LOW_CONFIDENCE Lcodex/ocr/OcrQualityReason;
+	public static final field TOO_SHORT Lcodex/ocr/OcrQualityReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcodex/ocr/OcrQualityReason;
+	public static fun values ()[Lcodex/ocr/OcrQualityReason;
+}
+
+public final class codex/ocr/OcrQualityReason$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ocr/OcrQualityReport {
+	public static final field Companion Lcodex/ocr/OcrQualityReport$Companion;
+	public fun <init> (ILjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lcodex/ocr/OcrQualityReport;
+	public static synthetic fun copy$default (Lcodex/ocr/OcrQualityReport;ILjava/util/List;ILjava/lang/Object;)Lcodex/ocr/OcrQualityReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getImagesScanned ()I
+	public final fun getIssues ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun issueCountByReason ()Ljava/util/Map;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ocr/OcrQualityReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ocr/OcrQualityReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ocr/OcrQualityReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ocr/OcrQualityReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ocr/OcrQualityReport$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ocr/OcrRequestJsonKt {
+	public static final fun readOcrRequestFromJsonFile (Ljava/io/File;)Lcontracts/ocr/OcrRequest;
+	public static final fun writeOcrRequestToJsonFile (Ljava/io/File;Lcontracts/ocr/OcrRequest;)Ljava/io/File;
+}
+
+public final class codex/ocr/OcrResultCache {
+	public fun <init> (Lcodex/ocr/CacheStorage;)V
+	public final fun isReusable (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun lookup (Ljava/lang/String;Ljava/lang/String;)Lcontracts/ocr/OcrResult;
+	public final fun store (Ljava/lang/String;Ljava/lang/String;Lcontracts/ocr/OcrResult;)V
+}
+
+public final class codex/ocr/OcrResultJsonKt {
+	public static final fun readOcrResultFromJsonFile (Ljava/io/File;)Lcontracts/ocr/OcrResult;
+	public static final fun writeOcrResultToJsonFile (Ljava/io/File;Lcontracts/ocr/OcrResult;)Ljava/io/File;
+}
+
+public final class codex/ocr/OllamaProbe {
+	public static final field INSTANCE Lcodex/ocr/OllamaProbe;
+	public final fun findReadyPort (Ljava/lang/String;Lkotlin/ranges/IntRange;)I
+	public static synthetic fun findReadyPort$default (Lcodex/ocr/OllamaProbe;Ljava/lang/String;Lkotlin/ranges/IntRange;ILjava/lang/Object;)I
+	public final fun isModelAvailable (Ljava/lang/String;ILjava/lang/String;)Z
+	public static synthetic fun isModelAvailable$default (Lcodex/ocr/OllamaProbe;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Z
+	public final fun isReady (Ljava/lang/String;I)Z
+	public static synthetic fun isReady$default (Lcodex/ocr/OllamaProbe;Ljava/lang/String;IILjava/lang/Object;)Z
+}
+
+public final class codex/ocr/ParsedTesseractConfidence {
+	public fun <init> (DI)V
+	public final fun component1 ()D
+	public final fun component2 ()I
+	public final fun copy (DI)Lcodex/ocr/ParsedTesseractConfidence;
+	public static synthetic fun copy$default (Lcodex/ocr/ParsedTesseractConfidence;DIILjava/lang/Object;)Lcodex/ocr/ParsedTesseractConfidence;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMeanConfidence ()D
+	public final fun getWordCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codex/ocr/TesseractOcrEngine : contracts/ocr/OcrEngine {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun process (Lcontracts/ocr/OcrRequest;)Lcontracts/ocr/OcrResult;
+}
+
+public final class codex/ocr/TesseractTsvParser {
+	public static final field INSTANCE Lcodex/ocr/TesseractTsvParser;
+	public final fun parse (Ljava/lang/String;)Lcodex/ocr/ParsedTesseractConfidence;
+}
+
+public final class codex/ontology/Aggregate {
+	public static final field Companion Lcodex/ontology/Aggregate$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcodex/ontology/Aggregate;
+	public static synthetic fun copy$default (Lcodex/ontology/Aggregate;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/ontology/Aggregate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependentTables ()Ljava/util/List;
+	public final fun getRootTable ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ontology/Aggregate$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ontology/Aggregate$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ontology/Aggregate;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ontology/Aggregate;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/Aggregate$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/BoundedContext {
+	public static final field Companion Lcodex/ontology/BoundedContext$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcodex/ontology/BoundedContext;
+	public static synthetic fun copy$default (Lcodex/ontology/BoundedContext;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/ontology/BoundedContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTables ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ontology/BoundedContext$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ontology/BoundedContext$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ontology/BoundedContext;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ontology/BoundedContext;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/BoundedContext$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/OntologyDeriver {
+	public static final field INSTANCE Lcodex/ontology/OntologyDeriver;
+	public final fun derive (Ljava/util/List;Ljava/lang/String;)Lcodex/ontology/OntologyMapping;
+}
+
+public final class codex/ontology/OntologyMapping {
+	public static final field Companion Lcodex/ontology/OntologyMapping$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lcodex/ontology/OntologyMapping;
+	public static synthetic fun copy$default (Lcodex/ontology/OntologyMapping;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcodex/ontology/OntologyMapping;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAggregates ()Ljava/util/List;
+	public final fun getBoundedContexts ()Ljava/util/List;
+	public final fun getValueObjects ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ontology/OntologyMapping$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ontology/OntologyMapping$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ontology/OntologyMapping;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ontology/OntologyMapping;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/OntologyMapping$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/ValueObject {
+	public static final field Companion Lcodex/ontology/ValueObject$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcodex/ontology/ValueObject;
+	public static synthetic fun copy$default (Lcodex/ontology/ValueObject;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/ontology/ValueObject;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColumns ()Ljava/util/List;
+	public final fun getTable ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/ontology/ValueObject$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/ontology/ValueObject$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/ontology/ValueObject;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/ontology/ValueObject;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/ontology/ValueObject$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/profile/PgVectorSessionMemory : contracts/runtime/SessionMemoryContract {
+	public fun <init> ()V
+	public fun <init> (Lcodex/profile/ProfileConfig;)V
+	public synthetic fun <init> (Lcodex/profile/ProfileConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun initSchema ()V
+	public fun load (Ljava/lang/String;Ljava/lang/String;)Lcontracts/runtime/LearnerProfile;
+	public fun save (Lcontracts/runtime/LearnerProfile;)V
+}
+
+public final class codex/profile/ProfileConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcodex/profile/ProfileConfig;
+	public static synthetic fun copy$default (Lcodex/profile/ProfileConfig;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcodex/profile/ProfileConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDatabase ()Ljava/lang/String;
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getPort ()I
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codex/profile/ProfileEmbedding {
+	public static final field INSTANCE Lcodex/profile/ProfileEmbedding;
+	public final fun textToEmbed (Lcontracts/runtime/LearnerProfile;)Ljava/lang/String;
+}
+
+public final class codex/profile/ProfileStatements {
+	public static final field INSTANCE Lcodex/profile/ProfileStatements;
+	public final fun initSchema ()Ljava/util/List;
+	public final fun selectProfile ()Ljava/lang/String;
+	public final fun selectProfileBindCount ()I
+	public final fun updateEmbedding (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun updateEmbeddingBindCount ()I
+	public final fun upsertProfile ()Ljava/lang/String;
+	public final fun upsertProfileBindCount ()I
+}
+
+public final class codex/provenance/ChunkPageProvenance {
+	public static final field Companion Lcodex/provenance/ChunkPageProvenance$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Z)Lcodex/provenance/ChunkPageProvenance;
+	public static synthetic fun copy$default (Lcodex/provenance/ChunkPageProvenance;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ZILjava/lang/Object;)Lcodex/provenance/ChunkPageProvenance;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunkId ()Ljava/lang/String;
+	public final fun getDoubtful ()Z
+	public final fun getDoubts ()Ljava/util/List;
+	public final fun getPages ()Ljava/util/List;
+	public final fun getSectionPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/provenance/ChunkPageProvenance$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/provenance/ChunkPageProvenance$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/provenance/ChunkPageProvenance;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/provenance/ChunkPageProvenance;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/ChunkPageProvenance$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/PageDoubt {
+	public static final field Companion Lcodex/provenance/PageDoubt$Companion;
+	public fun <init> (ILcodex/ocr/OcrQualityReason;Ljava/lang/String;)V
+	public synthetic fun <init> (ILcodex/ocr/OcrQualityReason;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lcodex/ocr/OcrQualityReason;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILcodex/ocr/OcrQualityReason;Ljava/lang/String;)Lcodex/provenance/PageDoubt;
+	public static synthetic fun copy$default (Lcodex/provenance/PageDoubt;ILcodex/ocr/OcrQualityReason;Ljava/lang/String;ILjava/lang/Object;)Lcodex/provenance/PageDoubt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getPage ()I
+	public final fun getReason ()Lcodex/ocr/OcrQualityReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/provenance/PageDoubt$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/provenance/PageDoubt$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/provenance/PageDoubt;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/provenance/PageDoubt;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/PageDoubt$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/PageProvenanceAttacher {
+	public static final field INSTANCE Lcodex/provenance/PageProvenanceAttacher;
+	public final fun attach (Ljava/util/List;Lcodex/provenance/PageProvenanceReport;)Ljava/util/List;
+}
+
+public final class codex/provenance/PageProvenanceReport {
+	public static final field Companion Lcodex/provenance/PageProvenanceReport$Companion;
+	public fun <init> (Ljava/lang/String;IIDLjava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()D
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;IIDLjava/util/List;)Lcodex/provenance/PageProvenanceReport;
+	public static synthetic fun copy$default (Lcodex/provenance/PageProvenanceReport;Ljava/lang/String;IIDLjava/util/List;ILjava/lang/Object;)Lcodex/provenance/PageProvenanceReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunkCount ()I
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getJoinRate ()D
+	public final fun getResolvedCount ()I
+	public final fun getSourceDocument ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/provenance/PageProvenanceReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/provenance/PageProvenanceReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/provenance/PageProvenanceReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/provenance/PageProvenanceReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/PageProvenanceReport$Companion {
+	public final fun of (Ljava/lang/String;Ljava/util/List;)Lcodex/provenance/PageProvenanceReport;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/PageProvenanceResolver {
+	public static final field INSTANCE Lcodex/provenance/PageProvenanceResolver;
+	public final fun joinRate (Ljava/util/List;)D
+	public final fun resolve (Ljava/util/List;Ljava/util/List;Lcodex/ocr/OcrQualityReport;)Ljava/util/List;
+}
+
+public final class codex/provenance/ProvenanceTitleNormalizer {
+	public static final field INSTANCE Lcodex/provenance/ProvenanceTitleNormalizer;
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class codex/provenance/TocPageIndex {
+	public static final field INSTANCE Lcodex/provenance/TocPageIndex;
+	public final fun pageIndex (Ljava/util/List;)Ljava/util/Map;
+	public final fun parse (Ljava/io/File;)Ljava/util/List;
+	public final fun parse (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class codex/provenance/TocSection {
+	public static final field Companion Lcodex/provenance/TocSection$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcodex/provenance/TocSection;
+	public static synthetic fun copy$default (Lcodex/provenance/TocSection;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/provenance/TocSection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPages ()Ljava/util/List;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/provenance/TocSection$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/provenance/TocSection$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/provenance/TocSection;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/provenance/TocSection;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/provenance/TocSection$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class codex/tasks/AsciiDocToJsonLddTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcodex/tasks/AsciiDocToJsonLddTask$Companion;
+	public fun <init> ()V
+	public final fun convert ()V
+	public abstract fun getAdocFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getJsonFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/AsciiDocToJsonLddTask$Companion {
+}
+
+public abstract class codex/tasks/ChunkDocumentTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun chunk ()V
+	public abstract fun getChunksFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getLicenseName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMarkdownFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class codex/tasks/CodexCompositeContextTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcodex/tasks/CodexCompositeContextTask$Companion;
+	public fun <init> ()V
+	public final fun execute ()V
+	public abstract fun getEnrichedJsonFile ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getExcludeDoubtfulDocs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPageProvenanceFile ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getPgDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgUser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getQuery ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStoreOverride ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTopK ()Lorg/gradle/api/provider/Property;
+}
+
+public final class codex/tasks/CodexCompositeContextTask$Companion {
+}
+
+public abstract class codex/tasks/CodexIngestTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getBatchSize ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChunksFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPageProvenanceFile ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getPgDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgUser ()Lorg/gradle/api/provider/Property;
+	public final fun ingest ()V
+}
+
+public abstract class codex/tasks/CodexPipelineTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getBaseDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getBatchSize ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFallbackZone ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLicenceRouting ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLicenseName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPgDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgUser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public final fun pipeline ()V
+}
+
+public abstract class codex/tasks/CodexRetrieveTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPgDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgUser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getQuery ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTopK ()Lorg/gradle/api/provider/Property;
+	public final fun retrieve ()V
+}
+
+public abstract class codex/tasks/CollectOcrTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcodex/tasks/CollectOcrTask$Companion;
+	public fun <init> ()V
+	public final fun collectOcr ()V
+	public abstract fun getAiEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCacheDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getInputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLowConfidenceThreshold ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getQualityReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/CollectOcrTask$Companion {
+}
+
+public abstract class codex/tasks/CollectPageProvenanceTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun collectPageProvenance ()V
+	public abstract fun getChunksFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPageProvenanceFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getQualityReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getTocFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class codex/tasks/ConvertToMarkdownTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun convert ()V
+	public abstract fun getAdocFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getMarkdownFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class codex/tasks/DeployKnowledgeBaseRoutedTask : codex/tasks/ExportKnowledgeBaseTask {
+	public fun <init> ()V
+	public fun export ()V
+	public abstract fun getBaseDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getFallbackZone ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPdfFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class codex/tasks/DeriveOntologyTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcodex/tasks/DeriveOntologyTask$Companion;
+	public fun <init> ()V
+	public final fun derive ()V
+	public abstract fun getJsonFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSqlFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/DeriveOntologyTask$Companion {
+}
+
+public final class codex/tasks/DocNode {
+	public fun <init> (Ljava/lang/String;ILjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;ILjava/util/List;)Lcodex/tasks/DocNode;
+	public static synthetic fun copy$default (Lcodex/tasks/DocNode;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lcodex/tasks/DocNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getLevel ()I
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isParagraph ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codex/tasks/DocNodeKt {
+	public static final fun toDocNode (Lcodex/tasks/LddNode;)Lcodex/tasks/DocNode;
+	public static final fun toLddNode (Lcodex/tasks/DocNode;)Lcodex/tasks/LddNode;
+}
+
+public abstract class codex/tasks/EnrichJsonLddTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lcodex/tasks/EnrichJsonLddTask$Companion;
+	public fun <init> ()V
+	public final fun enrich ()V
+	public abstract fun getChunksFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getGraphifyFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getJsonFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/EnrichJsonLddTask$Companion {
+}
+
+public abstract class codex/tasks/ExportKnowledgeBaseTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public fun export ()V
+	public abstract fun getChunksFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class codex/tasks/ExtractBookStructureTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun extract ()V
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPdfFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/ExtractBookStructureTask$PositionedLine {
+	public fun <init> (Ljava/lang/String;FLcodex/tasks/FontStyle;F)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()F
+	public final fun component3 ()Lcodex/tasks/FontStyle;
+	public final fun component4 ()F
+	public final fun copy (Ljava/lang/String;FLcodex/tasks/FontStyle;F)Lcodex/tasks/ExtractBookStructureTask$PositionedLine;
+	public static synthetic fun copy$default (Lcodex/tasks/ExtractBookStructureTask$PositionedLine;Ljava/lang/String;FLcodex/tasks/FontStyle;FILjava/lang/Object;)Lcodex/tasks/ExtractBookStructureTask$PositionedLine;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFontSize ()F
+	public final fun getFontStyle ()Lcodex/tasks/FontStyle;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class codex/tasks/ExtractEpubStructureTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun extract ()V
+	public abstract fun getEpubFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class codex/tasks/ExtractTextTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun extract ()V
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPdfFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/FontStyle : java/lang/Enum {
+	public static final field BOLD Lcodex/tasks/FontStyle;
+	public static final field BOLD_ITALIC Lcodex/tasks/FontStyle;
+	public static final field ITALIC Lcodex/tasks/FontStyle;
+	public static final field MONOSPACE Lcodex/tasks/FontStyle;
+	public static final field NORMAL Lcodex/tasks/FontStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isBold ()Z
+	public final fun isItalic ()Z
+	public final fun isMonospace ()Z
+	public static fun valueOf (Ljava/lang/String;)Lcodex/tasks/FontStyle;
+	public static fun values ()[Lcodex/tasks/FontStyle;
+}
+
+public final class codex/tasks/FontStyleDetector {
+	public static final field INSTANCE Lcodex/tasks/FontStyleDetector;
+	public final fun detect (Ljava/lang/String;)Lcodex/tasks/FontStyle;
+}
+
+public final class codex/tasks/HeaderThresholds {
+	public fun <init> (DDDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun copy (DDDD)Lcodex/tasks/HeaderThresholds;
+	public static synthetic fun copy$default (Lcodex/tasks/HeaderThresholds;DDDDILjava/lang/Object;)Lcodex/tasks/HeaderThresholds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getH1 ()D
+	public final fun getH2 ()D
+	public final fun getH3 ()D
+	public final fun getH4 ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class codex/tasks/ImportBookSqlTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getJsonFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSqlFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class codex/tasks/LddNode {
+	public static final field Companion Lcodex/tasks/LddNode$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcodex/tasks/LddNode;
+	public static synthetic fun copy$default (Lcodex/tasks/LddNode;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/tasks/LddNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getLevel ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/tasks/LddNode$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/tasks/LddNode$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/tasks/LddNode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/tasks/LddNode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/tasks/LddNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class codex/tasks/PersistLearnerProfileTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getPgDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgUser ()Lorg/gradle/api/provider/Property;
+	public abstract fun getProfileFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public final fun persist ()V
+}
+
+public final class codex/tasks/PipelineResult {
+	public static final field Companion Lcodex/tasks/PipelineResult$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)Lcodex/tasks/PipelineResult;
+	public static synthetic fun copy$default (Lcodex/tasks/PipelineResult;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILjava/lang/Object;)Lcodex/tasks/PipelineResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getLicense ()Ljava/lang/String;
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getSourceDocument ()Ljava/lang/String;
+	public final fun getTotalChunks ()I
+	public final fun getTotalDocuments ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class codex/tasks/PipelineResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcodex/tasks/PipelineResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcodex/tasks/PipelineResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcodex/tasks/PipelineResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/tasks/PipelineResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class codex/tasks/SemanticChunker {
+	public static final field INSTANCE Lcodex/tasks/SemanticChunker;
+	public final fun buildSectionPath (Ljava/util/List;I)Ljava/lang/String;
+	public final fun chunk (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun extractFirstTwoSentences (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class codex/tasks/SemanticChunker$Section {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;)Lcodex/tasks/SemanticChunker$Section;
+	public static synthetic fun copy$default (Lcodex/tasks/SemanticChunker$Section;Ljava/lang/String;ILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcodex/tasks/SemanticChunker$Section;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentLines ()Ljava/util/List;
+	public final fun getHeadingLevel ()I
+	public final fun getHeadingLine ()Ljava/lang/String;
+	public final fun getHeadingText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class codex/tasks/TocNoiseDetector {
+	public static final field INSTANCE Lcodex/tasks/TocNoiseDetector;
+	public static final field TOC_NOISE_CONFIDENCE D
+	public final fun doubtFor (Lcodebase/store/DocumentChunk;)Lcodebase/store/DoubtMetadata;
+	public final fun isTocHeading (Ljava/lang/String;)Z
+	public final fun isTocNoise (Lcodebase/store/DocumentChunk;)Z
+	public final fun markDoubt (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class codex/tasks/TypographicAnalyzer {
+	public static final field INSTANCE Lcodex/tasks/TypographicAnalyzer;
+	public final fun computeThresholds (DDDD)Lcodex/tasks/HeaderThresholds;
+}
+

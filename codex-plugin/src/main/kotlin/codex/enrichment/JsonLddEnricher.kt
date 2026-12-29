@@ -12,12 +12,12 @@ import kotlinx.serialization.Serializable
  * title. The contract is the JSON file — no compile dependency on
  * graphify-gradle.
  */
-fun interface GraphifyResolver {
+public fun interface GraphifyResolver {
     /**
      * Returns the ids of Graphify nodes whose label matches [sectionTitle]
      * (case-insensitive). Empty list when no match.
      */
-    fun resolve(sectionTitle: String): List<String>
+    public fun resolve(sectionTitle: String): List<String>
 }
 
 /**
@@ -34,7 +34,7 @@ fun interface GraphifyResolver {
  * @property entities capitalized words extracted from title and text.
  */
 @Serializable
-data class EnrichedLddNode(
+public data class EnrichedLddNode(
     val ldd: LddNode,
     val ragChunks: List<DocumentChunk>,
     val graphifyNodes: List<String>,
@@ -54,7 +54,7 @@ data class EnrichedLddNode(
  * The enricher is deterministic and side-effect free: the same inputs
  * always yield the same output.
  */
-object JsonLddEnricher {
+public object JsonLddEnricher {
     private val entityRegex = Regex("""\b[A-Z][A-Za-z0-9]+(?:\s+[A-Z][A-Za-z0-9]+)*\b""")
 
     /**
@@ -65,7 +65,7 @@ object JsonLddEnricher {
      * @param graphifyResolver resolver for Graphify node ids by title.
      * @return an immutable list of [EnrichedLddNode], one per input node.
      */
-    fun enrich(
+    public fun enrich(
         lddNodes: List<LddNode>,
         ragChunks: List<DocumentChunk>,
         graphifyResolver: GraphifyResolver,

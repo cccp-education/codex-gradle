@@ -18,7 +18,7 @@ import contracts.runtime.LearnerProfile
  *
  * Pure object (stateless, side-effect free) — unit-testable without ONNX.
  */
-object ProfileEmbedding {
+public object ProfileEmbedding {
     /**
      * Computes the text to embed from a [LearnerProfile].
      *
@@ -30,7 +30,7 @@ object ProfileEmbedding {
      *         acceptable: a profile with neither weak points nor annotations
      *         is not meant to be found by semantic search)
      */
-    fun textToEmbed(profile: LearnerProfile): String {
+    public fun textToEmbed(profile: LearnerProfile): String {
         val weakPointsText = profile.weakPoints.joinToString(separator = " ")
         val annotationsText = profile.annotations.values.joinToString(separator = " ")
         return listOf(weakPointsText, annotationsText)

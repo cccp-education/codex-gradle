@@ -19,7 +19,7 @@ import java.io.File
  * Missing fields are tolerated (degraded to empty results) so that a
  * partial or empty graph does not crash the enrichment pipeline.
  */
-class GraphifyFileResolver(
+public class GraphifyFileResolver(
     private val graphJsonFile: File,
 ) : GraphifyResolver {
     private val json =

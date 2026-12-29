@@ -19,7 +19,7 @@ package codex.enrichment
  * entities belong to other channels and must not leak into the
  * Graphify section.
  */
-object GraphifySectionBuilder {
+public object GraphifySectionBuilder {
     /**
      * Builds the Graphify channel text from the enriched LDD nodes.
      *
@@ -27,7 +27,7 @@ object GraphifySectionBuilder {
      * @return the Graphify channel text, or an empty string when no
      *         section carries any Graphify node.
      */
-    fun build(enrichedNodes: List<EnrichedLddNode>): String {
+    public fun build(enrichedNodes: List<EnrichedLddNode>): String {
         val sections = enrichedNodes.filter { it.graphifyNodes.isNotEmpty() }
         if (sections.isEmpty()) return ""
         return buildString {

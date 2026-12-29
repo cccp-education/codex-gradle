@@ -34,27 +34,27 @@ import org.gradle.work.DisableCachingByDefault
  * @property pgPassword PostgreSQL password
  */
 @DisableCachingByDefault(because = "pgvector persistence (R2DBC) — external state, non-cacheable")
-abstract class PersistLearnerProfileTask : DefaultTask() {
+public abstract class PersistLearnerProfileTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val profileFile: RegularFileProperty
+    public abstract val profileFile: RegularFileProperty
 
-    @get:Input abstract val pgHost: Property<String>
+    @get:Input public abstract val pgHost: Property<String>
 
-    @get:Input abstract val pgPort: Property<String>
+    @get:Input public abstract val pgPort: Property<String>
 
-    @get:Input abstract val pgDatabase: Property<String>
+    @get:Input public abstract val pgDatabase: Property<String>
 
-    @get:Input abstract val pgUser: Property<String>
+    @get:Input public abstract val pgUser: Property<String>
 
-    @get:Input abstract val pgPassword: Property<String>
+    @get:Input public abstract val pgPassword: Property<String>
 
     private val mapper: ObjectMapper =
         ObjectMapper()
             .registerModule(KotlinModule.Builder().build())
 
     @TaskAction
-    fun persist() {
+    public fun persist() {
         val input = profileFile.asFile.get()
         val host = pgHost.get()
         val port = pgPort.get().toInt()

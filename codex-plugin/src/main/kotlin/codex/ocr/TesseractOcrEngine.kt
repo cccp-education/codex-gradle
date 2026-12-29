@@ -25,7 +25,7 @@ import java.time.Instant
  *
  * @param tesseractPath chemin du binaire tesseract (défaut : "tesseract" dans le PATH)
  */
-class TesseractOcrEngine(
+public class TesseractOcrEngine(
     private val tesseractPath: String = "tesseract",
 ) : OcrEngine {
     private val log = LoggerFactory.getLogger(TesseractOcrEngine::class.java)

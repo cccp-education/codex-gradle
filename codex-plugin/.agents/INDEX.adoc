@@ -1,4 +1,5 @@
 = INDEX — codex-gradle
+_Derniere mise a jour_ : 2026-12-29 — Session 253 — **CNV-21-4** : convention `education.cccp.build.quality` (`0.0.57`) adoptée — API explicite (265 diagnostics : 256 `public` + 9 types), 2 warnings Kotlin corrigés, ABI `api/codex-plugin.api`, lockfiles `gradle.lockfile` + `settings-gradle.lockfile` ; compiles/ktlint/validatePlugins/checkKotlinAbi/verifyPublishedPin VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`) ; CI manuelle `test.yml` scope=all. Rapport `.agents/sessions/253-cnv-21-4-quality-adoption.adoc`._
 _Derniere mise a jour_ : 2026-12-29 — Session 252 — **CNV-21-5** : adoption conventions `0.0.57` + settings plugin `education.cccp.build.workspace` (`catalogVersion = "0.0.268"`, `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`, `projectName = "codex-plugin"`) ; plugins conventions sans version ; BOM centrale `0.0.268` ; compiles/ktlint/validatePlugins/verifyPublishedPin VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`) ; CI manuelle run `52463193900` ✅ (Build & Test + Smoke). Rapport `.agents/sessions/252-cnv-21-5-settings-plugin-conventions-0-0-57.adoc`._
 _Derniere mise a jour_ : 2026-12-19 — Session 251 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/251-catalog-0.0.251.adoc`._
 
@@ -221,3 +222,12 @@ Central/Portal retirés. Zéro code. Rapport
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 243 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `codex-gradle/codex-plugin/.agents/sessions/243-conventions-adoption.adoc`.
+
+== Session 253 — CNV-21-4 : convention `quality` (explicit API, ABI, locking)
+
+Adoption de `id("education.cccp.build.quality")` (conventions `0.0.57`) : API
+publique explicite (265 diagnostics), 2 warnings Kotlin corrigés, dump ABI
+`api/codex-plugin.api`, lockfiles `gradle.lockfile` + `settings-gradle.lockfile`.
+Vérifs locales VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`), CI manuelle
+`test.yml` (`scope=all`). Surface consommateur modifiée ? **non**. Rapport
+`.agents/sessions/253-cnv-21-4-quality-adoption.adoc`.

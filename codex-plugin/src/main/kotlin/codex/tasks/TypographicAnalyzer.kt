@@ -8,9 +8,9 @@ package codex.tasks
  * Each header level uses a dynamic formula when the font-size range exceeds a
  * threshold, otherwise falls back to a fraction of the max size.
  */
-object TypographicAnalyzer {
+public object TypographicAnalyzer {
     /** Computes header thresholds from font-size statistics. */
-    fun computeThresholds(
+    public fun computeThresholds(
         avg: Double,
         max: Double,
         min: Double,
@@ -32,7 +32,7 @@ object TypographicAnalyzer {
  * @property h3 threshold for level-3 headings
  * @property h4 threshold for level-4 headings (smallest recognized)
  */
-data class HeaderThresholds(
+public data class HeaderThresholds(
     val h1: Double,
     val h2: Double,
     val h3: Double,

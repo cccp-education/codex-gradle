@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
  *           CREATE TABLE body).
  */
 @Serializable
-data class OntologyMapping(
+public data class OntologyMapping(
     val boundedContexts: List<BoundedContext>,
     val aggregates: List<Aggregate>,
     val valueObjects: List<ValueObject>,
@@ -31,7 +31,7 @@ data class OntologyMapping(
  * @property tables tables belonging to this bounded context.
  */
 @Serializable
-data class BoundedContext(
+public data class BoundedContext(
     val name: String,
     val tables: List<String>,
 )
@@ -46,7 +46,7 @@ data class BoundedContext(
  *           `ON DELETE CASCADE` clause.
  */
 @Serializable
-data class Aggregate(
+public data class Aggregate(
     val rootTable: String,
     val dependentTables: List<String>,
 )
@@ -59,7 +59,7 @@ data class Aggregate(
  * @property columns column names declared in the CREATE TABLE body.
  */
 @Serializable
-data class ValueObject(
+public data class ValueObject(
     val table: String,
     val columns: List<String>,
 )

@@ -22,16 +22,16 @@ import org.gradle.work.DisableCachingByDefault
  * @property sqlFile output SQL script file
  */
 @DisableCachingByDefault(because = "JSON LDD → SQL DDL/INSERT — non-cacheable")
-abstract class ImportBookSqlTask : DefaultTask() {
+public abstract class ImportBookSqlTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val jsonFile: RegularFileProperty
+    public abstract val jsonFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val sqlFile: RegularFileProperty
+    public abstract val sqlFile: RegularFileProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val input = jsonFile.asFile.get()
         val output = sqlFile.asFile.get()
 

@@ -30,19 +30,19 @@ import org.gradle.work.DisableCachingByDefault
  * @property licenseName license tag to apply to all chunks
  */
 @DisableCachingByDefault(because = "Markdown chunking — pure computation, non-cacheable")
-abstract class ChunkDocumentTask : DefaultTask() {
+public abstract class ChunkDocumentTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val markdownFile: RegularFileProperty
+    public abstract val markdownFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val chunksFile: RegularFileProperty
+    public abstract val chunksFile: RegularFileProperty
 
     @get:Input
-    abstract val licenseName: Property<String>
+    public abstract val licenseName: Property<String>
 
     @TaskAction
-    fun chunk() {
+    public fun chunk() {
         val input = markdownFile.asFile.get()
         val output = chunksFile.asFile.get()
 

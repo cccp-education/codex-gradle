@@ -7,14 +7,14 @@ package codex.tasks
  * Monospace detection covers Courier, Consolas, Monaco, Menlo, JetBrains Mono,
  * Source Code Pro, Fira Code, DejaVu Sans Mono, Liberation Mono and similar.
  */
-object FontStyleDetector {
+public object FontStyleDetector {
     /**
      * Detects the font style from a PDF font name string.
      *
      * @param fontName the font name as reported by PDFBox (e.g. "CourierNew-Bold")
      * @return the detected [FontStyle]
      */
-    fun detect(fontName: String): FontStyle {
+    public fun detect(fontName: String): FontStyle {
         val name = fontName.lowercase()
 
         val monospace =
@@ -68,7 +68,7 @@ object FontStyleDetector {
  * @property BOLD_ITALIC combined bold and italic
  * @property MONOSPACE fixed-width font (code blocks)
  */
-enum class FontStyle {
+public enum class FontStyle {
     NORMAL,
     BOLD,
     ITALIC,
@@ -77,11 +77,11 @@ enum class FontStyle {
     ;
 
     /** Returns true if this style represents a monospace font. */
-    fun isMonospace() = this == MONOSPACE
+    public fun isMonospace(): Boolean = this == MONOSPACE
 
     /** Returns true if this style has bold weight. */
-    fun isBold() = this == BOLD || this == BOLD_ITALIC
+    public fun isBold(): Boolean = this == BOLD || this == BOLD_ITALIC
 
     /** Returns true if this style is italic/oblique. */
-    fun isItalic() = this == ITALIC || this == BOLD_ITALIC
+    public fun isItalic(): Boolean = this == ITALIC || this == BOLD_ITALIC
 }

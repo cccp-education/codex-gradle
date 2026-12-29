@@ -10,4 +10,4 @@ package codex.ocr
  * codebase (N1) without a N1→N2 dependency. Existing `codex.ocr.OcrRequest`
  * imports resolve transparently (constructor + equals/hashCode/toString).
  */
-typealias OcrRequest = contracts.ocr.OcrRequest
+public typealias OcrRequest = contracts.ocr.OcrRequest

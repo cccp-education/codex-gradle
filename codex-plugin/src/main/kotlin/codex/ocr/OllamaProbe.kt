@@ -17,7 +17,7 @@ import java.time.Duration
  * La rotation se fait sur la plage 11437-11465 (AGENTS.adoc contrainte
  * globale). Les ports 11434-11436 sont INTERDITS.
  */
-object OllamaProbe {
+public object OllamaProbe {
     private val client: HttpClient =
         HttpClient
             .newBuilder()
@@ -29,7 +29,7 @@ object OllamaProbe {
      *
      * @return true si l'endpoint `/api/tags` répond 200, false sinon
      */
-    fun isReady(
+    public fun isReady(
         host: String = "localhost",
         port: Int = 11437,
     ): Boolean =
@@ -53,7 +53,7 @@ object OllamaProbe {
      * @param modelName nom du modèle (ex: "gpt-oss:120b-cloud")
      * @return true si le modèle est listé dans `/api/tags`
      */
-    fun isModelAvailable(
+    public fun isModelAvailable(
         host: String = "localhost",
         port: Int = 11437,
         modelName: String,
@@ -79,7 +79,7 @@ object OllamaProbe {
      *
      * @return un port prêt (11437-11465), ou -1 si aucun serveur ne répond
      */
-    fun findReadyPort(
+    public fun findReadyPort(
         host: String = "localhost",
         range: IntRange = 11437..11465,
     ): Int {

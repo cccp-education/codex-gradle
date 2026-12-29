@@ -15,7 +15,7 @@ package codex.profile
  * would return the learner profile — noise). Composite key
  * `(learner_id, formation_id)`.
  */
-object ProfileStatements {
+public object ProfileStatements {
     /**
      * DDL d'initialisation du schéma session memory (extension + table dédiée).
      *
@@ -23,7 +23,7 @@ object ProfileStatements {
      * si le pipeline documentaire (`IngestStatements.initSchema`) a déjà tourné
      * sur la même base `codex`.
      */
-    fun initSchema(): List<String> =
+    public fun initSchema(): List<String> =
         listOf(
             "CREATE EXTENSION IF NOT EXISTS vector",
             """
@@ -56,7 +56,7 @@ object ProfileStatements {
      * via [updateEmbedding] (limitation R2DBC pgvector : pas de cast implicite
      * text→vector en SET, le vecteur est inliné comme littéral safe).
      */
-    fun upsertProfile(): String =
+    public fun upsertProfile(): String =
         """
         INSERT INTO codex_learner_profiles (
             learner_id, formation_id, completed_modules, current_module,
@@ -75,7 +75,7 @@ object ProfileStatements {
         """.trimIndent()
 
     /** Nombre de binds attendus pour [upsertProfile]. */
-    fun upsertProfileBindCount(): Int = 9
+    public fun upsertProfileBindCount(): Int = 9
 
     /**
      * UPDATE de l'embedding du profil.
@@ -88,7 +88,7 @@ object ProfileStatements {
      * @param learnerId the learner id (String validated non-blank)
      * @param formationId the formation id (String validated non-blank)
      */
-    fun updateEmbedding(
+    public fun updateEmbedding(
         vectorLiteral: String,
         learnerId: String,
         formationId: String,
@@ -96,14 +96,14 @@ object ProfileStatements {
         "UPDATE codex_learner_profiles SET embedding = '[$vectorLiteral]'::vector, updated_at = NOW() WHERE learner_id = '$learnerId' AND formation_id = '$formationId'"
 
     /** Nombre de binds attendus pour [updateEmbedding] (aucun — littéraux safe). */
-    fun updateEmbeddingBindCount(): Int = 0
+    public fun updateEmbeddingBindCount(): Int = 0
 
     /**
      * SELECT d'un profil par clé composite.
      *
      * Binds (2) : (1=learner_id, 2=formation_id).
      */
-    fun selectProfile(): String =
+    public fun selectProfile(): String =
         """
         SELECT
             learner_id, formation_id, completed_modules, current_module,
@@ -114,5 +114,5 @@ object ProfileStatements {
         """.trimIndent()
 
     /** Nombre de binds attendus pour [selectProfile]. */
-    fun selectProfileBindCount(): Int = 2
+    public fun selectProfileBindCount(): Int = 2
 }

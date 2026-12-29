@@ -56,7 +56,7 @@ import org.gradle.api.Project
  * Configures a [CodexExtension] for pgvector connection parameters.
  * Automatically detects the license zone ([LicenseZoneDetector]) at load time.
  */
-class CodexPlugin : Plugin<Project> {
+public class CodexPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val zone = LicenseZoneDetector.detect(project.projectDir.absolutePath)
         val license = LicenseZoneDetector.toLicenseName(zone)

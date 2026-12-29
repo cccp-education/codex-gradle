@@ -22,7 +22,7 @@ import java.io.File
  * [read] retourne null (dégradé miss) — le pipeline re-OCRoisera
  * l'image plutôt que de crasher.
  */
-class DiskCacheStorage(
+public class DiskCacheStorage(
     private val cacheDir: File,
 ) : CacheStorage {
     private val mapper: ObjectMapper =

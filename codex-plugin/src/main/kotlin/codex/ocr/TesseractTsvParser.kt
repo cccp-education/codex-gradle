@@ -8,7 +8,7 @@ package codex.ocr
  * @property meanConfidence mean word confidence in [0.0, 1.0]
  * @property wordCount number of word-level rows counted (confidence >= 0, non-blank text)
  */
-data class ParsedTesseractConfidence(
+public data class ParsedTesseractConfidence(
     val meanConfidence: Double,
     val wordCount: Int,
 )
@@ -33,12 +33,12 @@ data class ParsedTesseractConfidence(
  *
  * Pure, deterministic, unit-testable.
  */
-object TesseractTsvParser {
+public object TesseractTsvParser {
     private const val WORD_LEVEL = "5"
     private const val CONFIDENCE_COLUMN = 10
     private const val TEXT_COLUMN = 11
 
-    fun parse(tsv: String): ParsedTesseractConfidence {
+    public fun parse(tsv: String): ParsedTesseractConfidence {
         var sum = 0.0
         var count = 0
 

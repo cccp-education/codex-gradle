@@ -32,32 +32,32 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "pgvector RAG + LLM call — external dependencies, non-cacheable")
-abstract class CodexCompositeContextTask : DefaultTask() {
-    companion object {
+public abstract class CodexCompositeContextTask : DefaultTask() {
+    public companion object {
         private val prettyJson = Json { prettyPrint = true }
     }
 
     @get:Input
     @get:Optional
-    abstract val query: Property<String>
+    public abstract val query: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val topK: Property<String>
+    public abstract val topK: Property<String>
 
     // CDX-CR3-2: pg properties exposed and wired from CodexExtension.
     // Before fix, the task instantiated the store with localhost:5432 hardcoded.
     // EPIC CDX-RAG-3: delegates to the codebase.store.RagVectorStore socle
     // (single N2->N1 edge, zero cycle).
-    @get:Input abstract val pgHost: Property<String>
+    @get:Input public abstract val pgHost: Property<String>
 
-    @get:Input abstract val pgPort: Property<String>
+    @get:Input public abstract val pgPort: Property<String>
 
-    @get:Input abstract val pgDatabase: Property<String>
+    @get:Input public abstract val pgDatabase: Property<String>
 
-    @get:Input abstract val pgUser: Property<String>
+    @get:Input public abstract val pgUser: Property<String>
 
-    @get:Input abstract val pgPassword: Property<String>
+    @get:Input public abstract val pgPassword: Property<String>
 
     init {
         pgHost.convention("localhost")
@@ -68,7 +68,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
     }
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     // CDX-DOUBT-BRIDGE-2 : when true, chunks flagged doubtful by the OCR
     // policy are dropped from the Docs channel instead of annotated (mirror
@@ -76,7 +76,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
     // backward compat : doubtful chunks stay, annotated with the marker.
     @get:Input
     @get:Optional
-    abstract val excludeDoubtfulDocs: Property<Boolean>
+    public abstract val excludeDoubtfulDocs: Property<Boolean>
 
     // CDX-4-3 : canal Graphify peuplé depuis le JSON enrichi produit par
     // `enrichJsonLdd` (List<EnrichedLddNode> sérialisée).
@@ -88,7 +88,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
     // existe.
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val enrichedJsonFile: ConfigurableFileCollection
+    public abstract val enrichedJsonFile: ConfigurableFileCollection
 
     /**
      * Test seam — overrides the RAG store so the full [execute] chain can be
@@ -96,7 +96,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
      * real [RagVectorStore] from the pg properties).
      */
     @get:Internal
-    abstract val storeOverride: Property<RagVectorStore>
+    public abstract val storeOverride: Property<RagVectorStore>
 
     /**
      * CDX-PAGE-PROVENANCE-3 — page provenance sidecar
@@ -115,7 +115,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val pageProvenanceFile: ConfigurableFileCollection
+    public abstract val pageProvenanceFile: ConfigurableFileCollection
 
     /**
      * Loads the optional page provenance sidecar into a
@@ -272,7 +272,7 @@ abstract class CodexCompositeContextTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val q = query.orNull ?: "architecture du workspace"
         val k = topK.orNull?.toIntOrNull() ?: 10
 

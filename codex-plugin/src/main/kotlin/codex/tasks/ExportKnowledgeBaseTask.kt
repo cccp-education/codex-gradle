@@ -28,16 +28,16 @@ import org.gradle.work.DisableCachingByDefault
  * @property outputDir output directory for the three knowledge base files
  */
 @DisableCachingByDefault(because = "Knowledge base JSON-LD/Markdown/AsciiDoc export — non-cacheable")
-abstract class ExportKnowledgeBaseTask : DefaultTask() {
+public abstract class ExportKnowledgeBaseTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val chunksFile: RegularFileProperty
+    public abstract val chunksFile: RegularFileProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    open fun export() {
+    public open fun export() {
         val input = chunksFile.asFile.get()
         val output = outputDir.asFile.get()
 

@@ -1,0 +1,67 @@
+= Cadrage CNV-21-4 — Adoption de la convention `quality` (codex-plugin)
+:session: 253
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-253)
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: Brooklyn — codex-gradle
+:plugin: codex-plugin
+
+== Contexte
+
+La convention gelée `education.cccp.build.quality` (conventions `0.0.57`,
+`QualityConventionsPlugin`) applique, sans knob par build :
+
+* `allWarningsAsErrors = true` sur **toutes** les compilations Kotlin ;
+* `-Xexplicit-api=strict` sur `compileKotlin` (API publique explicite du `main`
+  publié : visibilité + types explicites) ;
+* validation ABI Kotlin (`abiValidation()`, dump `api/codex-plugin.api`) ;
+* verrouillage des dépendances (`dependencyLocking.lockAllConfigurations()`).
+
+Les pilotes `bureau-gradle` (commit `f57f6c7`) et `document-gradle`
+(commit `4d7b814`) ont déjà adopté la convention. `codex-plugin` a déjà adopté
+le settings plugin `education.cccp.build.workspace` (`0.0.57`, catalogue `ws`
+`0.0.268`) en session 252.
+
+== Décision
+
+* Ajouter `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  `codex-plugin/build.gradle.kts` (changement minimal, aucun autre knob).
+* Rendre l'API publique du `main` (`src/main/kotlin`, 58 fichiers `codex.*`)
+  explicite : visibilités `public` + types explicites, comportement identique.
+* Corriger tous les warnings Kotlin (main / test / functionalTest) —
+  `allWarningsAsErrors` s'applique à toutes les compilations.
+* Générer le dump ABI (`./gradlew updateKotlinAbi`) et committer
+  `codex-plugin/api/codex-plugin.api`.
+* Générer les lockfiles : `./gradlew dependencies --write-locks`
+  (`gradle.lockfile`) et `./gradlew help --write-locks`
+  (`settings-gradle.lockfile`).
+* Conserver `verifyPublishedPin` VERT (`PUBLISHED PIN OK: codex-plugin == 0.0.13`)
+  et la garde locale `CodexPluginPublicationTest` intacte/verte.
+
+== Périmètre
+
+* `codex-plugin/build.gradle.kts` (ajout du plugin `quality` uniquement).
+* `codex-plugin/src/main/kotlin/codex/**` (API explicite).
+* `codex-plugin/src/test/**` et `codex-plugin/src/functionalTest/**`
+  (warnings éventuels uniquement).
+* `codex-plugin/api/codex-plugin.api`, `codex-plugin/gradle.lockfile`,
+  `codex-plugin/settings-gradle.lockfile` (générés).
+* Gouvernance : cadrage, backlog, rapport session 253, clôture 8 étapes.
+
+== Hors périmètre
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Aucune modification de comportement fonctionnel.
+* Aucune suite de tests lancée en local (Local = Build, Tests = CI) : jamais
+  `test`, `check`, `build`, `functionalTest`, `cucumberTest`.
+
+== Vérifications (Local = Build)
+
+`compileKotlin compileTestKotlin compileFunctionalTestKotlin`, `ktlintCheck`,
+`validatePlugins`, `checkKotlinAbi`, `verifyPublishedPin` (si tâche présente).
+Preuve finale = CI manuelle `test.yml` verte (`scope=all`).
+
+== Surface consommateur
+
+Non modifiée (convention de build interne ; API publique rendue explicite à
+l'identique).

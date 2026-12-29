@@ -34,8 +34,8 @@ import org.gradle.work.DisableCachingByDefault
  * @property outputFile output enriched JSON file.
  */
 @DisableCachingByDefault(because = "LDD enrichment — deterministic pure computation, non-cacheable")
-abstract class EnrichJsonLddTask : DefaultTask() {
-    companion object {
+public abstract class EnrichJsonLddTask : DefaultTask() {
+    public companion object {
         // `prettyPrintIndent` is still experimental in kotlinx.serialization
         // (no stable equivalent preserves the 2-space indent), so the format
         // is opted-in once here and reused — pattern AsciiDocToJsonLddTask.
@@ -49,21 +49,21 @@ abstract class EnrichJsonLddTask : DefaultTask() {
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val jsonFile: RegularFileProperty
+    public abstract val jsonFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val chunksFile: RegularFileProperty
+    public abstract val chunksFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val graphifyFile: RegularFileProperty
+    public abstract val graphifyFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun enrich() {
+    public fun enrich() {
         val lddInput = jsonFile.asFile.get()
         val chunksInput = chunksFile.asFile.get()
         val graphInput = graphifyFile.asFile.get()

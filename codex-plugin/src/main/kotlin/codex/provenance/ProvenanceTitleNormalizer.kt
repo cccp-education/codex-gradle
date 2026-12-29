@@ -24,7 +24,7 @@ import codex.enrichment.SectionTitleNormalizer
  * `PageProvenanceJoinRateTest` (S-223 cadrage risk). Deterministic,
  * side-effect free, idempotent — never fails.
  */
-object ProvenanceTitleNormalizer {
+public object ProvenanceTitleNormalizer {
     private val leadingRef = Regex("""^(?:\d+(?:[-\u2013.]\d+)+\.?\s*|\d+\.?\s+)""")
     private val trailingPunctuation = Regex("""[\s:.\u2026\u00b7]+$""")
 
@@ -32,7 +32,7 @@ object ProvenanceTitleNormalizer {
      * Returns the canonical join form of [raw], or the empty string when it
      * carries no usable title.
      */
-    fun normalize(raw: String): String {
+    public fun normalize(raw: String): String {
         val base = SectionTitleNormalizer.normalize(raw)
         if (base.isEmpty()) return ""
         return trailingPunctuation.replace(leadingRef.replace(base, ""), "").trim()
