@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — codex-plugin
 :session: 254
 :date: 2026-12-29
-:etat: ✅ S-253 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, locking) ; CI `test.yml` scope=all verte ; aucune publication.
+:etat: ✅ S-253 — CNV-21-4 : convention `quality` adoptée (explicit API, ABI, locking) ; CI `test.yml` scope=all run `52470371761` verte ; aucune publication.
 
 == Session 253 — CNV-21-4 (TERMINÉE)
 

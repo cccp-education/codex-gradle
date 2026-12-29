@@ -72,6 +72,8 @@ convention gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
 == Preuve CI
 
 * CI manuelle `gh workflow run test.yml --repo cccp-education/codex-gradle
-  -f scope=all -f note="CNV-21-4 quality adoption"` : à compléter (run id +
-  conclusion) après exécution.
+  -f scope=all -f note="CNV-21-4 quality adoption"` → run **`52470371761`**
+  (commit `f3863f3`) : **✅ success** — jobs `Build & Test` (4m13s, `ci/run.sh
+  test` = `publishToMavenLocal` + `check`) et `Smoke (deliverable chunks.json)`
+  (1m18s, `ci/run.sh smoke`) VERTS.
 * Aucun bump de version, aucune publication, aucun tag.

@@ -12,8 +12,8 @@
   `settings-gradle.lockfile` (`workspace-catalog:0.0.268`).
 * Vérifs locales : compiles, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`,
   `verifyPublishedPin` VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`) ;
-  CI manuelle `test.yml` (`scope=all`). Aucune publication, aucun bump, aucun tag.
-  Surface consommateur modifiée ? **non**.
+  CI manuelle `test.yml` (`scope=all`) run `52470371761` ✅. Aucune publication,
+  aucun bump, aucun tag. Surface consommateur modifiée ? **non**.
 
 == Session 252 — 2026-12-29 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
 
