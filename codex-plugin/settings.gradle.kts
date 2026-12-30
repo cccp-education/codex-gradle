@@ -31,7 +31,7 @@ nmcpSettings {
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.268"
+    catalogVersion = "0.0.277"
     jitpackCatalogVersion = "0.0.136"
     jitpackConventionsVersion = "0.0.19"
     projectName = "codex-plugin"
