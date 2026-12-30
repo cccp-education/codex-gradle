@@ -28,4 +28,5 @@ Vague E du rollout CNV-25 : le settings plugin `education.cccp.build.workspace`
 * `grep -n "nmcpSettings\|globalProps\|com.gradleup.nmcp.settings\|ossrhUsername\|ossrhPassword" settings.gradle.kts` → 0.
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain` → BUILD SUCCESSFUL.
 * `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `test.yml` run `52786145935` (commit `4b5126f`) **verte** (Build & Test + Smoke).
 * Aucun bump, aucune publication, aucun tag. Surface consommateur modifiée ? **non**.

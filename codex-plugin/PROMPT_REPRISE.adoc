@@ -13,6 +13,7 @@
 * `gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`).
 * Gates : compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
   VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `test.yml` run `52786145935` **verte** (commit `4b5126f`).
 * Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
 * Rapport : `.agents/sessions/256-nmcp-centralized-rollout.adoc`.
 
