@@ -1483,3 +1483,9 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 * `gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`) ;
   gates statiques + `verifyCentralPortalCentralized` VERTS ; surface consommateur **non**.
   Rapport `.agents/sessions/256-nmcp-centralized-rollout.adoc`.
+
+== PINS-BOM-5 (S-257, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

@@ -1,4 +1,5 @@
 import build.CucumberTaskSpec
+import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
     alias(libs.plugins.kotlin.serialization)
@@ -39,7 +40,12 @@ version =
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 dependencies {
     // Import BOM — CNV-16: the JitPack BOM POM is not a valid *platform*
@@ -48,13 +54,8 @@ dependencies {
     // same literal (no drift).
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.277"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.277"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
 
     // Issue #5 — the Kotlin plugin adds `kotlin-stdlib` to `implementation` by
     // default; declaring it compileOnly suppresses that default (the Gradle

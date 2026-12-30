@@ -17,7 +17,7 @@ plugins {
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.277"
+    catalogVersion = "0.0.279"
     jitpackCatalogVersion = "0.0.136"
     jitpackConventionsVersion = "0.0.19"
     projectName = "codex-plugin"

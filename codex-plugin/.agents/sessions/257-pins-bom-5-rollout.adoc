@@ -1,0 +1,16 @@
+= Session 257 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+:session: 257
+:date: 2026-12-30
+:statut: ✅ (périmètre dépôt)
+
+* `settings.gradle.kts` : `catalogVersion` → `0.0.279`.
+* `build.gradle.kts` : plateforme BOM dérivée du catalogue `ws` via
+  `WorkspaceCatalogCoordinates.workspaceBomNotation(channel, ws.versions.workspace.bom.get())`
+  (plus de littéral), `compileOnly`/`testImplementation` platform.
+* Littéraux BOM remplacés par le helper channel-aware.
+* Locks rafraîchis (`dependencies --write-locks`) ; garde
+  `./gradlew verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true` →
+  `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin`
+  VERT (Local = Build).
+* Aucun bump de version plugin, aucune publication, aucun tag, aucun test local.
+* Rapport autorité : `workspace-bom/.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.

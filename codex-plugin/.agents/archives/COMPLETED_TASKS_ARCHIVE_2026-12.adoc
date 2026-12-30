@@ -70,3 +70,9 @@ Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
 * `gradle.lockfile` (BOM `0.0.278` sur `functionalTest*`/`test*`) ; gates
   statiques + `verifyCentralPortalCentralized` VERTS ; surface consommateur **non**.
   Rapport `.agents/sessions/256-nmcp-centralized-rollout.adoc`.
+
+
+== Session 257 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
