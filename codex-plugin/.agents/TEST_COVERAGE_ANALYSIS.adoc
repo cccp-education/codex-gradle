@@ -1019,3 +1019,7 @@ PASS vérifié par stash à HEAD puis après stabilisation).
 == Session 242 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 255 (2026-12-30) — Release codex-plugin 0.0.14
+
+Aucun test modifié. CI `Test` run `52693655189` verte ; gates locales compile ×3/ktlint/validatePlugins/checkKotlinAbi vertes.

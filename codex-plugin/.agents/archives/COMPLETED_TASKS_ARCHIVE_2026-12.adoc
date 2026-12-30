@@ -55,3 +55,10 @@ Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
 * `gradle.lockfile` régénéré (`--write-locks`) : Tika `3.4.0`, Jackson effectif `2.23.0`.
 * Gates : compiles, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS.
 * Aucune publication, aucun bump, aucun tag. Surface consommateur modifiée ? **oui (POM tika/jackson)** → candidat release + train MEMPHIS.
+
+== Session 255 (2026-12-30) — Release 0.0.14 + train 0.0.277 (clôture GBL-030)
+
+* `codex-plugin 0.0.14` : tag `v0.0.14`, Central `676c9fbf` + Portal, propagation 200.
+* Train MEMPHIS `0.0.277` (BOM/catalogue `2225228e`, lock `7165983`).
+* Allowlist vide, `workspace.cve.failOn=any` activé, scan 100 composants / 0 vulnérable / 0 bloquant.
+* Rapport `.agents/sessions/255-release-0.0.14-train-0.0.277.adoc`.

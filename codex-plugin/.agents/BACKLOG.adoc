@@ -1469,7 +1469,7 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 * Livré S-253 : plugin `quality` ajouté (conventions `0.0.57`) ; API explicite (265 diagnostics : 256 `public` + 9 types explicites, comportement identique) ; 2 warnings Kotlin corrigés (`OntologyDeriver` `getOrPut`, `CodexSmokeTest` opt-in sérialisation) ; `api/codex-plugin.api` (1016 lignes), `gradle.lockfile` (750 lignes), `settings-gradle.lockfile` (`workspace-catalog:0.0.268`) ; compiles/ktlint/validatePlugins/checkKotlinAbi/verifyPublishedPin VERTS (`PUBLISHED PIN OK: codex-plugin == 0.0.13`) ; CI manuelle `test.yml` (`scope=all`). Aucune publication, aucun bump, aucun tag. Surface consommateur modifiée ? **non**.
 * Priorité : P1 (généralisation CNV-21-4, vague 2 — pilotes `bureau`/`document`).
 
-== ✅ GBL-030 — Remédiation CVE (Tika + Jackson) — ✅ TERMINÉ (S-254)
+== ✅ GBL-030 — Remédiation CVE (Tika + Jackson) — ✅ TERMINÉ (S-254/255) — release 0.0.14 + train 0.0.277
 
 * Périmètre : `codex-plugin` — bump `tika 3.1.0 → 3.4.0` (GHSA-f58c-gq56-vjjf CRITICAL XXE) et `jackson 2.21.2 → 2.21.10` ; lockfile régénéré (`gradle.lockfile`) — Tika `3.4.0`, Jackson effectif `2.23.0` (tiré par Tika 3.4.0).
 * Livré S-254 : toml local bumpé, toml racine versionless inchangé, zéro littéral dans `build.gradle.kts`/`src` ; `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS (aucune rupture d'API Tika 3.4). Aucun bump de version plugin, aucun tag, aucune publication. Surface consommateur modifiée ? **oui (POM tika/jackson)** → candidat release + train MEMPHIS.

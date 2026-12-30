@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — codex-plugin
-:session: 255
-:date: 2026-12-29
-:etat: ✅ S-254 — GBL-030 : remédiation CVE `tika 3.4.0` + `jackson 2.21.10` ; lockfile régénéré ; gates locales VERTS ; aucune publication.
+:session: 256
+:date: 2026-12-30
+:etat: ✅ S-255 — release `codex-plugin 0.0.14` (GBL-030 tika/jackson) + train MEMPHIS `0.0.277` ; alignement catalogue/BOM 0.0.277 + lockfiles ; gates VERTS.
 
-== Session 254 — GBL-030 remédiation CVE (TERMINÉE)
+== Session 255 — Release 0.0.14 + train 0.277 (2026-12-30)
+
+* Bump `codex-plugin 0.0.13 → 0.0.14` (`91e3d12`), CI `52693655189` verte, tag `v0.0.14`, Central `676c9fbf-bc96-41ed-948a-4a628586e9b9` (AUTOMATIC) + Portal, propagation 200.
+* Re-pin catalogue/BOM 0.0.277 + lockfiles, gates VERTS.
+* Train MEMPHIS `0.0.277` (BOM/catalogue `2225228e`, lock `7165983`).
+* GBL-030 clos : allowlist vide, `workspace.cve.failOn=any` activé, scan 100/0/0.
+* Rapport `.agents/sessions/255-release-0.0.14-train-0.0.277.adoc`.
+
+== Session 254 — GBL-030 remédiation CVE (acquis, 2026-12-29)
 
 * `gradle/libs.versions.toml` : `tika = "3.1.0"` → `"3.4.0"` (GHSA-f58c-gq56-vjjf,
   CRITICAL XXE), `jackson = "2.21.2"` → `"2.21.10"`.

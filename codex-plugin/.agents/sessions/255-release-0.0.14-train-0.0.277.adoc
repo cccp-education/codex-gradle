@@ -1,0 +1,31 @@
+= Session 255 — Release `codex-plugin 0.0.14` (GBL-030 tika/jackson) + train MEMPHIS `0.0.277`
+:session: 255
+:date: 2026-12-30
+:borough: BROOKLYN — codex-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `codex-plugin 0.0.14`
+
+* Bump `codex-plugin 0.0.13 → 0.0.14` (`codex-plugin/gradle/libs.versions.toml` + racine), commit `91e3d12`.
+* Re-pin catalogue `0.0.268 → 0.0.277` (`settings.gradle.kts`), pins BOM Central `0.0.277` (`build.gradle.kts`, branche JitPack `0.0.136` conservée), `gradle.lockfile` + `settings-gradle.lockfile` régénérés (`dependencies --write-locks`).
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* CI pré-publication **verte** : `Test` run `52693655189` sur `91e3d12`.
+* Tag annoté **`v0.0.14`** sur `91e3d12` poussé.
+* **Maven Central** (nmcp AUTOMATIC) : bundle `676c9fbf-bc96-41ed-948a-4a628586e9b9` (`education.cccp:codex-plugin:0.0.14` + marker) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.277` (session 471)
+
+* `workspaceBump` (`codex-plugin 0.0.13→0.0.14`, `workspace-bom 0.0.276→0.0.277`) : commit `72b61c5`, tag `v0.0.277` ; Central BOM+catalogue `0.0.277` (bundle `2225228e-fe24-47a5-bb7a-59b318e96e25`), propagation repo1 **200**.
+* Train lock `0.0.277` (commit `7165983`) : 29 artefacts, `codex-plugin` `v0.0.14` / ref `91e3d12` ; gardes vertes.
+
+== GBL-030 clôture
+
+* Dernière entrée allowlist (`tika-core 3.1.0`) retirée ; `workspace.cve.failOn=any` activé en défaut dans `workspace-bom/gradle.properties`.
+* Scan post-release : **100 composants, 0 vulnérable, 0 bloquant**.
+* Surface consommateur modifiée : **oui (POM tika/jackson)** → publiée `0.0.14` et train `0.277` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/255-release-0.0.14-train-0.0.277.adoc`.
