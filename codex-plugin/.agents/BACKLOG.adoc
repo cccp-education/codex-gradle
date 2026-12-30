@@ -1474,3 +1474,12 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 * Périmètre : `codex-plugin` — bump `tika 3.1.0 → 3.4.0` (GHSA-f58c-gq56-vjjf CRITICAL XXE) et `jackson 2.21.2 → 2.21.10` ; lockfile régénéré (`gradle.lockfile`) — Tika `3.4.0`, Jackson effectif `2.23.0` (tiré par Tika 3.4.0).
 * Livré S-254 : toml local bumpé, toml racine versionless inchangé, zéro littéral dans `build.gradle.kts`/`src` ; `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS (aucune rupture d'API Tika 3.4). Aucun bump de version plugin, aucun tag, aucune publication. Surface consommateur modifiée ? **oui (POM tika/jackson)** → candidat release + train MEMPHIS.
 * Priorité : P0 (sécurité — CVE CRITICAL).
+
+== ✅ CNV-25 — Central Portal / nmcp centralisé (TERMINÉ, session 256)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.0.277`, JitPack inchangé).
+* `gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`) ;
+  gates statiques + `verifyCentralPortalCentralized` VERTS ; surface consommateur **non**.
+  Rapport `.agents/sessions/256-nmcp-centralized-rollout.adoc`.

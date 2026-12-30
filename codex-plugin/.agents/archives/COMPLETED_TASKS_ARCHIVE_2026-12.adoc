@@ -62,3 +62,11 @@ Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
 * Train MEMPHIS `0.0.277` (BOM/catalogue `2225228e`, lock `7165983`).
 * Allowlist vide, `workspace.cve.failOn=any` activé, scan 100 composants / 0 vulnérable / 0 bloquant.
 * Rapport `.agents/sessions/255-release-0.0.14-train-0.0.277.adoc`.
+
+== Session 256 (2026-12-30) — CNV-25 : Central Portal / nmcp centralisé
+
+* `settings.gradle.kts` : retrait plugin nmcp/`globalProps`/`nmcpSettings`, bump
+  `build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` conservé.
+* `gradle.lockfile` (BOM `0.0.278` sur `functionalTest*`/`test*`) ; gates
+  statiques + `verifyCentralPortalCentralized` VERTS ; surface consommateur **non**.
+  Rapport `.agents/sessions/256-nmcp-centralized-rollout.adoc`.

@@ -1,9 +1,20 @@
-= PROMPT_REPRISE — Codex — Session 241
-:session: 250
-:date: 2026-11-15
+= PROMPT_REPRISE — Codex — Session 256
+:session: 256
+:date: 2026-12-30
 :status: PRET
-:etat: S-241 — **GBL-014-5 rollout + GBL-014-4 + GBL-013-10** ✅ — settings channel-conditionnels (`-Pchannel`, défaut `jitpack`), shim conventions `0.0.19`, hygiène du DRM (`939b05e`), actions `node24`-natives, image `cccp-ci-base` Node 26.13.1. CI `Test` verte sur les 5 commits.
-:mission: Aucun EPIC ouvert — maintenance à la demande du pilote ; canal = propriété `-Pchannel` (défaut `jitpack`).
+:etat: S-256 — **CNV-25 : Central Portal / nmcp centralisé** (conventions 0.0.61) ✅ — `settings.gradle.kts` sans plugin nmcp/`globalProps`/`nmcpSettings`, BOM `0.0.278` sur les classpaths de test.
+:mission: Aucun EPIC ouvert — maintenance à la demande du pilote ; canal = propriété `-Pchannel` (défaut `central`).
+
+== Session 256 (TERMINÉE) — CNV-25 : Central Portal / nmcp centralisé
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.0.277`, JitPack inchangé).
+* `gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`).
+* Gates : compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+* Rapport : `.agents/sessions/256-nmcp-centralized-rollout.adoc`.
 
 == Session 241 (TERMINÉE) — rollout du canal + Node 26
 
