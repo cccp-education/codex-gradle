@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CNV-20.7 guard deduplication: removed the local `CodexPluginPublicationTest`
+  copy in favour of the convention `verifyPublishedPin` guard;
+  `verifyNoGuardDuplication.enabled=true` is now durably activated in
+  `gradle.properties`.
+
 ### Added
 
 - Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout):
