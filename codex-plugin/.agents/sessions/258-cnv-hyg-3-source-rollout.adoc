@@ -25,6 +25,12 @@ reste `0.0.14`), sans publication, sans tag ni train.
   `test.yml` actions SHA-pinned (`checkout`, `setup-gradle`, `upload-artifact`,
   `verify-gradle-wrapper@040c6a2… # v0.0.61`) + checkout conventions avant
   Gradle dans les jobs `test` et `smoke` ; `.gitignore` `.deps/`.
+* **Fix test révélé par la CI** : `CodexPluginPublicationTest` (PINS-BOM-5
+  préexistant, jamais passé en CI) attendait un littéral `platform("education.cccp:workspace-bom:<v>")`
+  alors que le build dérive la plateforme du catalogue `ws` via
+  `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; garde réécrite
+  (whitespace-insensitive) pour asserter la dérivation + `platform(workspaceBomPlatform)`
+  et la présence de la version injectée.
 
 == Vérifications locales (aucun test local)
 

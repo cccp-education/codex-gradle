@@ -57,9 +57,18 @@ class CodexPluginPublicationTest {
         val buildScript = pluginDir.resolve("build.gradle.kts").readText(UTF_8)
         val wsBomVersion = publishedCatalogVersion("codex.publishedCatalog.bomVersion")
 
-        assertThat(buildScript)
-            .withFailMessage("workspace-bom platform pin must use the ws catalog BOM version ($wsBomVersion)")
-            .contains("""platform("education.cccp:workspace-bom:$wsBomVersion")""")
+        // PINS-BOM-5 — the BOM platform is derived at configuration time from the
+        // published ws catalog through the channel-aware helper (no hardcoded
+        // literal), so the anti-drift guard asserts the derivation and the
+        // presence of the injected published version (whitespace-insensitive,
+        // ktlint chain-method-continuation safe).
+        assertThat(wsBomVersion).isNotBlank()
+        val compact = buildScript.replace(Regex("""\s+"""), "")
+        assertThat(compact)
+            .withFailMessage("workspace-bom platform must derive from the ws catalog BOM version ($wsBomVersion)")
+            .contains("WorkspaceCatalogCoordinates.workspaceBomNotation(")
+            .contains("ws.versions.workspace.bom.get()")
+            .contains("platform(workspaceBomPlatform)")
     }
 
     private fun codexVersionFrom(content: String): String =
