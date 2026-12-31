@@ -1,6 +1,11 @@
 = TEST_COVERAGE_ANALYSIS — codex-gradle
-:date: 2026-12-29
-:session: 254
+:date: 2026-12-31
+:session: 258
+
+== Session 258 — CNV-HYG-3 rollout + fix garde de publication PINS-BOM-5
+
+* `CodexPluginPublicationTest` : garde `workspace bom platform pin matches ws catalog bom version` réécrite (whitespace-insensitive) pour asserter la dérivation `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` + `platform(workspaceBomPlatform)` (le build ne porte plus de littéral `platform("education.cccp:workspace-bom:<v>")`) ; aucun test ajouté/supprimé sur le fond.
+* CI `test.yml` run `52869915354` success (1470 tests, 0 failed) ; aucun test local exécuté (Local = Build, Tests = CI).
 
 == Session 254 — GBL-030 remédiation CVE (Tika 3.4.0 + Jackson 2.21.10)
 
