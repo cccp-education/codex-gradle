@@ -1,5 +1,20 @@
 /home/cheroliv/workspace/foundry/public/codex-gradle/codex-plugin/PROMPT_REPRISE.adoc
 
+= PROMPT_REPRISE — codex-plugin
+
+:session: 259
+:date: 2026-12-31
+:etat: ✅ S-259 — rollout catalogue 0.0.281 + conventions workspace 0.0.62 (locks, gardes, compile, CI verte)
+:prochaine_session: 260
+:date_prochaine: 2026-12-31
+:mission_prochaine: Aucun EPIC ouvert — maintenance/rollout à la demande du pilote ; CI manuelle `test.yml` (`scope=all`) sur le commit poussé.
+
+== Session 259 (TERMINÉE) — Rollout catalogue 0.0.281 + conventions workspace 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* Locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` / `verifyNoGuardDuplication` vertes ; `compileKotlin` / `compileTestKotlin` VERT ; `CHANGELOG.md` mis à jour ; CI `test.yml` verte.
+* Aucun bump/publication/tag/test local ; surface consommateur **non**. Rapport `.agents/sessions/259-rollout-bom-0.0.281.adoc`.
+
 == Session 258 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
 
 * `codex-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.

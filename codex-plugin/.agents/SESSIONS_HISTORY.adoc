@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — codex-gradle
 
+== Session 259 — 2026-12-31
+Titre:: Rollout workspace catalogue 0.0.281 + conventions workspace plugin 0.0.62
+Faits:: `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+Preuves:: gardes `verifyWorkspaceBomPin`/`verifyCentralPortalCentralized`/`verifyNoGuardDuplication` vertes ; `compileKotlin`/`compileTestKotlin` VERT ; CI `test.yml` verte ; aucun bump/publication/tag/test local ; surface consommateur **non**.
+Rapport:: `.agents/sessions/259-rollout-bom-0.0.281.adoc`
+
 == Session 258 — 2026-12-31
 Titre:: CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source
 Faits:: `includeBuild` conditionnel du source conventions ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions (jobs `test`/`smoke`) ; `.gitignore` `.deps/`.

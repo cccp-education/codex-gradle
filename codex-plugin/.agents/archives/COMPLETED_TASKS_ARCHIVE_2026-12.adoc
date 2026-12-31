@@ -84,3 +84,9 @@ Premier consommateur réel de la garde factorisée ; l'archivage évite un faux
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
+
+== Session 259 (2026-12-31) — Rollout workspace catalogue 0.0.281 + conventions workspace plugin 0.0.62
+
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin`/`verifyCentralPortalCentralized`/`verifyNoGuardDuplication` vertes ; `compileKotlin`/`compileTestKotlin` VERT ; CI `test.yml` verte ; aucun bump/publication/tag/test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/259-rollout-bom-0.0.281.adoc`.

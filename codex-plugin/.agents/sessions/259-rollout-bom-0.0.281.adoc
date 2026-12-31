@@ -1,0 +1,23 @@
+= Session 259 — Rollout workspace catalogue 0.0.281 + conventions workspace 0.0.62
+
+:date: 2026-12-31
+:statut: ✅ TERMINÉE
+:surface_consommateur: non
+
+== Fait
+
+* `codex-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace`
+  `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* Locks rafraîchis : `gradle.lockfile` et `settings-gradle.lockfile`
+  (`workspace-bom` `0.279 → 0.281`).
+* Gardes vertes : `verifyWorkspaceBomPin`, `verifyCentralPortalCentralized`,
+  `verifyNoGuardDuplication`.
+* `compileKotlin` / `compileTestKotlin` VERT ; CI `test.yml` verte.
+* `CHANGELOG.md` racine mis à jour (re-pin catalogue 0.0.281 / conventions 0.0.62,
+  locks rafraîchis).
+* Aucun bump de version plugin, aucune publication, aucun tag, aucun test local,
+  zéro secret.
+
+== Rapport
+
+* `.agents/sessions/259-rollout-bom-0.0.281.adoc`
