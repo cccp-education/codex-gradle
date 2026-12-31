@@ -1,0 +1,26 @@
+name: Checkout conventions source
+description: >-
+  CNV-HYG-3 — checks out the public `cccp-education/conventions-gradle`
+  repository into `.deps/conventions-gradle` so the Gradle build substitutes
+  the `education.cccp.build.*` conventions from source (no release or version
+  bump needed). `codex-plugin/settings.gradle.kts` resolves the source tree via
+  `includeBuild` whenever it exists (`.deps/conventions-gradle/conventions-plugin`
+  or `../.deps/conventions-gradle/conventions-plugin`).
+author: cccp-education
+
+inputs:
+  path:
+    description: Checkout path relative to the workspace root.
+    required: false
+    default: ".deps/conventions-gradle"
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout conventions-gradle source
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        repository: cccp-education/conventions-gradle
+        ref: main
+        path: ${{ inputs.path }}
+        persist-credentials: false

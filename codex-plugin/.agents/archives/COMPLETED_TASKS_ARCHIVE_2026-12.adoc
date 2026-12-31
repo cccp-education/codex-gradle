@@ -1,5 +1,13 @@
 
 
+== Session 258 — 2026-12-31 — CNV-HYG-3 rollout (hygiène par substitution source)
+
+=== Fait
+* `codex-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant.
+* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; `test.yml` actions SHA-pinned + checkout conventions (jobs `test`/`smoke`) ; `.gitignore` `.deps/`.
+* Gates locales VERTES (`verifyActionsPinned` 2 fichiers/10 uses/0 warning, `CHANGELOG OK`, `EVALS OK`) ; aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/258-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 253 — 2026-12-29 — CNV-21-4 : adoption de la convention `quality` (explicit API, ABI, locking)
 
 === Fait

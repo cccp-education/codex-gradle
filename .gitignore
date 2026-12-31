@@ -1,5 +1,6 @@
 # Gradle
 .gradle/
+.deps/
 build/
 **/build/
 !src/**/build/

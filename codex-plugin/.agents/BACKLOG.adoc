@@ -1489,3 +1489,8 @@ et hygiÃ¨ne du DRM (`939b05e`). GBL-013-10 : actions `node24`-natives et image
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Littéraux BOM remplacés par le helper channel-aware.
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 258 — 2026-12-31)
+
+* Livré : `includeBuild` conditionnel du source `conventions-gradle` ; `hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; `test.yml` actions SHA-pinned + checkout conventions (jobs `test`/`smoke`) ; `.gitignore` `.deps/`.
+* Vérifs locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 10 uses scanned, 0 warning(s)`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/258-cnv-hyg-3-source-rollout.adoc`.

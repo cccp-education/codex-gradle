@@ -28,12 +28,18 @@ jobs:
       image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # CNV-HYG-3 — source substitution: check out `conventions-gradle` so
+      # `education.cccp.build.hygiene` is resolved from source (no release/bump).
+      - name: Checkout conventions source
+        uses: ./.github/actions/checkout-conventions-source
+
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@040c6a2662445bd04590ca893eb9ddb3b06c99c9 # v0.0.61
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh test`
       # publishes the plugin locally, then runs `check` in the same daemon.
@@ -62,12 +68,17 @@ jobs:
       image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # CNV-HYG-3 — source substitution for the hygiene convention.
+      - name: Checkout conventions source
+        uses: ./.github/actions/checkout-conventions-source
+
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@040c6a2662445bd04590ca893eb9ddb3b06c99c9 # v0.0.61
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Deliverable smoke (smokeTest)
         run: ci/run.sh smoke
@@ -76,7 +87,7 @@ jobs:
 
       - name: Upload smoke report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: smoke-report
           path: codex-plugin/build/smoke/

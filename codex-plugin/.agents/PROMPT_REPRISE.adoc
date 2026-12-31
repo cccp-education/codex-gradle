@@ -1,5 +1,12 @@
 /home/cheroliv/workspace/foundry/public/codex-gradle/codex-plugin/PROMPT_REPRISE.adoc
 
+== Session 258 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+
+* `codex-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.
+* `CHANGELOG.md` racine créé ; action `.github/actions/checkout-conventions-source/action.yml` ; `test.yml` actions SHA-pinned + checkout conventions avant Gradle (jobs `test` / `smoke`) ; `.gitignore` `.deps/`.
+* Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 2 file(s), 10 uses scanned, 0 warning(s)`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/258-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 257 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
